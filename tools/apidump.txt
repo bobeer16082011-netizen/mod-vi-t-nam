@@ -43,3 +43,10 @@ net.minecraft.world.level.block.RenderShape
 net.minecraft.world.item.Items
 net.minecraft.world.item.ItemStack
 net.minecraft.world.item.Rarity
+net.minecraft.world.item.CreativeModeTab$DisplayItemsGenerator
+net.minecraft.world.item.CreativeModeTab$Output
+net.minecraft.world.item.CreativeModeTab$Row
+net.minecraft.world.level.ItemLike
+net.minecraft.world.level.block.entity.BlockEntity
+net.minecraft.sounds.SoundEvents
+net.minecraft.world.level.block.Blocks$Dummy
