@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PPP",
+  " B "
+ ],
+ "key": {
+  "P": "minecraft:bamboo_planks",
+  "B": "minecraft:bowl"
+ },
+ "result": {
+  "id": "vn4:mam_com",
+  "count": 1
+ }
+}

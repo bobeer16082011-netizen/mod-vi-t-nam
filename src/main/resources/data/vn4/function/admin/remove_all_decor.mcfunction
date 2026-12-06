@@ -2,7 +2,7 @@ execute as @e[type=minecraft:interaction,tag=vn_table] at @s run setblock ~ ~ ~ 
 execute as @e[type=minecraft:interaction,tag=vn_cui] at @s if block ~ ~ ~ minecraft:light run setblock ~ ~ ~ minecraft:air
 execute as @e[type=minecraft:interaction,tag=vn_solid] at @s if block ~ ~ ~ minecraft:barrier run setblock ~ ~ ~ minecraft:air
 execute as @e[type=minecraft:interaction,tag=vn_lit] at @s if block ~ ~1 ~ minecraft:light run setblock ~ ~1 ~ minecraft:air
-kill @e[type=minecraft:armor_stand,tag=vn_seat]
+kill @e[type=minecraft:item_display,tag=vn_seat]
 function vn4:odo/leave_all
 function vn4:thuong/leave_all
 function vn4:lan/leave_all

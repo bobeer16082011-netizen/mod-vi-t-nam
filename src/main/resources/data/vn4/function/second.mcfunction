@@ -18,9 +18,16 @@ execute as @e[type=minecraft:interaction,tag=vn_cui] at @s run function vn4:cui/
 function vn4:cui/orphans
 scoreboard players remove @a[scores={vn4use=1..}] vn4use 1
 execute as @e[type=minecraft:interaction,tag=vn_solid] at @s unless block ~ ~ ~ minecraft:barrier run function vn4:decor/orphan
+execute as @e[type=minecraft:item_display,tag=vn_seat] at @s run function vn4:decor/seat_check
 execute as @e[type=minecraft:armor_stand,tag=vn_seat] at @s run function vn4:decor/seat_check
 function vn4:decor/ngu_tick
 execute as @e[type=minecraft:interaction,tag=vn_top] at @s positioned ~-0.3 ~-2 ~-0.3 unless entity @e[type=minecraft:interaction,tag=vn_tbl,dx=0.6,dy=2,dz=0.6] run function vn4:decor/top_orphan
 execute as @e[type=minecraft:interaction,tag=vn_cooking] at @s run function vn4:pot/second
 function vn4:odo/second
 function vn4:lan/second
+# jb-orphan
+execute as @e[type=minecraft:interaction,tag=vn_jb,tag=vn_t_ghe_dau] at @s unless block ~ ~ ~ vn4:ghe_dau run function vn4:decor/orphan
+execute as @e[type=minecraft:interaction,tag=vn_jb,tag=vn_t_ghe_tua] at @s unless block ~ ~ ~ vn4:ghe_tua run function vn4:decor/orphan
+execute as @e[type=minecraft:interaction,tag=vn_jb,tag=vn_t_ban_tra] at @s unless block ~ ~ ~ vn4:ban_tra run function vn4:decor/orphan
+execute as @e[type=minecraft:interaction,tag=vn_jb,tag=vn_t_mam_com] at @s unless block ~ ~ ~ vn4:mam_com run function vn4:decor/orphan
+execute as @e[type=minecraft:interaction,tag=vn_jb,tag=vn_t_bo_ban_ghe] at @s unless block ~ ~ ~ vn4:bo_ban_ghe run function vn4:decor/orphan

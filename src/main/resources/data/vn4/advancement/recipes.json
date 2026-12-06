@@ -12,7 +12,12 @@
    "vn4:chu_loc",
    "vn4:chu_tho",
    "vn4:cau_doi",
-   "vn4:ro_tre"
+   "vn4:ro_tre",
+   "vn4:ghe_dau",
+   "vn4:ghe_tua",
+   "vn4:ban_tra",
+   "vn4:mam_com",
+   "vn4:bo_ban_ghe"
   ]
  }
 }

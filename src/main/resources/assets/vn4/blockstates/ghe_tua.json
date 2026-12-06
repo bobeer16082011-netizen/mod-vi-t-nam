@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "vn4:block/ghe_tua"
+  },
+  "facing=east": {
+   "model": "vn4:block/ghe_tua",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "vn4:block/ghe_tua",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "vn4:block/ghe_tua",
+   "y": 270
+  }
+ }
+}

@@ -35,7 +35,7 @@ public final class DecorBlocks {
             ResourceKey<Item> ikey = ResourceKey.create(Registries.ITEM, id);
             BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
                     .setId(bkey).strength(0.6f).sound(SoundType.WOOD).noOcclusion();
-            Block block = Registry.register(BuiltInRegistries.BLOCK, id, new DecorBlock(props, shapes(e)));
+            Block block = Registry.register(BuiltInRegistries.BLOCK, id, new DecorBlock(props, shapes(e), e.bridge() ? e.id() : null));
             Item item = Registry.register(BuiltInRegistries.ITEM, id,
                     new BlockItem(block, new Item.Properties().setId(ikey).useBlockDescriptionPrefix()));
             ITEMS.add(item);

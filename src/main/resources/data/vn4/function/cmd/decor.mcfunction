@@ -63,23 +63,23 @@ execute if score @s decor matches 105 run function vn4:decor/place_cmd {id:"canh
 execute if score @s decor matches 106 run tellraw @s [{"text":"[Việt Nam] ","color":"red","bold":true},{"text":"Món này đã là khối thật: cầm trên tay rồi chuột phải xuống đất để đặt, đập để nhặt lại.","color":"yellow"}]
 execute if score @s decor matches 107 run function vn4:decor/place_cmd {id:"co_dat"}
 execute if score @s decor matches 108 run function vn4:decor/place_cmd {id:"den_dau"}
-execute if score @s decor matches 109 run function vn4:decor/place_cmd {id:"ghe_dau"}
+execute if score @s decor matches 109 run tellraw @s [{"text":"[Việt Nam] ","color":"red","bold":true},{"text":"Món này đã là khối thật: cầm trên tay rồi chuột phải xuống đất để đặt, đập để nhặt lại.","color":"yellow"}]
 execute if score @s decor matches 110 run function vn4:decor/place_cmd {id:"lich"}
 execute if score @s decor matches 111 run function vn4:decor/place_cmd {id:"mam_ngu_qua"}
 execute if score @s decor matches 112 run function vn4:decor/place_cmd {id:"noi_dat"}
 execute if score @s decor matches 113 run function vn4:decor/place_cmd {id:"pho_dat"}
 execute if score @s decor matches 114 run tellraw @s [{"text":"[Việt Nam] ","color":"red","bold":true},{"text":"Món này đã là khối thật: cầm trên tay rồi chuột phải xuống đất để đặt, đập để nhặt lại.","color":"yellow"}]
 execute if score @s decor matches 115 run function vn4:decor/place_cmd {id:"trong_ech"}
-execute if score @s decor matches 116 run function vn4:decor/place_cmd {id:"ban_tra"}
-execute if score @s decor matches 117 run function vn4:decor/place_cmd {id:"mam_com"}
-execute if score @s decor matches 118 run function vn4:decor/place_cmd {id:"ghe_tua"}
+execute if score @s decor matches 116 run tellraw @s [{"text":"[Việt Nam] ","color":"red","bold":true},{"text":"Món này đã là khối thật: cầm trên tay rồi chuột phải xuống đất để đặt, đập để nhặt lại.","color":"yellow"}]
+execute if score @s decor matches 117 run tellraw @s [{"text":"[Việt Nam] ","color":"red","bold":true},{"text":"Món này đã là khối thật: cầm trên tay rồi chuột phải xuống đất để đặt, đập để nhặt lại.","color":"yellow"}]
+execute if score @s decor matches 118 run tellraw @s [{"text":"[Việt Nam] ","color":"red","bold":true},{"text":"Món này đã là khối thật: cầm trên tay rồi chuột phải xuống đất để đặt, đập để nhặt lại.","color":"yellow"}]
 execute if score @s decor matches 119 run function vn4:decor/place_cmd {id:"ban_tho"}
 execute if score @s decor matches 120 run function vn4:decor/place_cmd {id:"vong"}
 execute if score @s decor matches 121 run function vn4:decor/place_cmd {id:"vong_xanh"}
 execute if score @s decor matches 122 run function vn4:decor/place_cmd {id:"vong_hoa"}
 execute if score @s decor matches 123 run function vn4:decor/place_cmd {id:"vong_la"}
 execute if score @s decor matches 124 run function vn4:decor/place_cmd {id:"vong_luoi"}
-execute if score @s decor matches 125 run function vn4:decor/place_cmd {id:"bo_ban_ghe"}
+execute if score @s decor matches 125 run tellraw @s [{"text":"[Việt Nam] ","color":"red","bold":true},{"text":"Món này đã là khối thật: cầm trên tay rồi chuột phải xuống đất để đặt, đập để nhặt lại.","color":"yellow"}]
 execute if score @s decor matches 126 run function vn4:decor/place_cmd {id:"tho_ngoc"}
 execute if score @s decor matches 127 run function vn4:decor/place_cmd {id:"banh_mi_dat"}
 execute if score @s decor matches 128 run function vn4:decor/place_cmd {id:"banh_tro_dat"}
