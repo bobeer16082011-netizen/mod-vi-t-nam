@@ -34,7 +34,7 @@ jobs:
           grep -v '^#' tools/apidump.txt | while read -r c; do
             [ -z "$c" ] && continue
             echo "===== $c" >> dump/api.txt
-            javap -public -cp "$MC" "$c" >> dump/api.txt 2>&1 || true
+            javap -protected -cp "$MC" "$c" >> dump/api.txt 2>&1 || true
           done
           mkdir -p dump/atlases dump/misc
           cd dump/misc && unzip -o -q "$MC" 'assets/minecraft/atlases/*' 'assets/minecraft/blockstates/oak_stairs.json' 'assets/minecraft/models/block/block.json' 'assets/minecraft/items/oak_stairs.json' 'assets/minecraft/models/item/generated.json' 'assets/minecraft/lang/en_us.json' 2>&1 | head -5 || true
