@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "vn4:block/chu_phuc"
+  },
+  "facing=east": {
+   "model": "vn4:block/chu_phuc",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "vn4:block/chu_phuc",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "vn4:block/chu_phuc",
+   "y": 270
+  }
+ }
+}

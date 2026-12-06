@@ -1,1 +1,1 @@
-give @s minecraft:carrot_on_a_stick[minecraft:custom_name={text:"Câu đối đỏ",color:"aqua",italic:false},minecraft:lore=[{text:"Câu đối treo ngày Tết",color:"gray",italic:false},{text:"Chuột phải để đặt xuống · đánh vào để nhặt lại",color:"gray",italic:false}],minecraft:custom_data={vietnam:"cau_doi",decor:1b},minecraft:custom_model_data={strings:["cau_doi_i"]}]
+give @s vn4:cau_doi

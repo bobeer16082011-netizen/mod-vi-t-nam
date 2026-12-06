@@ -54,6 +54,14 @@ jobs:
               "function vn4:admin/vong_skip_on" \
               "function vn4:admin/vong_skip_off" \
               "weather clear" \
+              "setblock 0 -60 0 vn4:cay_dao[facing=east]" \
+              "setblock 3 -60 0 vn4:chu_phuc[facing=south]" \
+              "execute if block 0 -60 0 vn4:cay_dao[facing=east] run say TEST_BLOCK_OK_cay_dao" \
+              "execute if block 3 -60 0 vn4:chu_phuc[facing=south] run say TEST_BLOCK_OK_chu_phuc" \
+              "setblock 0 -60 0 minecraft:air destroy" \
+              "give @a vn4:cay_dao" \
+              "loot spawn 0 -58 0 loot vn4:blocks/cay_dao" \
+              "data get entity @e[type=minecraft:item,limit=1] Item" \
               "list" ; do
               echo "$c"
               sleep 2

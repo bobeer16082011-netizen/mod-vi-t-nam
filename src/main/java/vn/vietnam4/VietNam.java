@@ -11,6 +11,7 @@ public class VietNam implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		DecorBlocks.init();
 		LOGGER.info("Viet Nam (Java) da nap - datapack vn4 va resource pack 3D di kem trong mod.");
 	}
 

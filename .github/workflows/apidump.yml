@@ -43,7 +43,7 @@ jobs:
       - name: day len nhanh apidump
         run: |
           cd dump
-                    git init -q -b apidump
+          git init -q -b apidump
           git config user.name "build-bot"
           git config user.email "noreply@github.com"
           git add -A
