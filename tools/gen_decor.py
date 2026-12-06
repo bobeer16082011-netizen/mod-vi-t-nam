@@ -27,6 +27,18 @@ PILOT = {
     "ro_tre": "Rổ tre",
 }
 
+# cong thuc tren ban che tao thuong (cung nguyen lieu voi menu Ban che tao Viet Nam).
+# shapeless: danh sach nguyen lieu; shaped: (mau, bang ky hieu)
+RECIPES = {
+    "cay_dao": ("shapeless", ["minecraft:cherry_sapling", "minecraft:flower_pot"]),
+    "cay_mai": ("shapeless", ["minecraft:oak_sapling", "minecraft:yellow_dye", "minecraft:yellow_dye"]),
+    "cau_doi": ("shapeless", ["minecraft:paper", "minecraft:paper", "minecraft:red_dye", "minecraft:red_dye"]),
+    "chu_phuc": ("shaped", ["P", "I", "P"], {"P": "minecraft:paper", "I": "minecraft:ink_sac"}),
+    "chu_loc": ("shaped", ["PIP"], {"P": "minecraft:paper", "I": "minecraft:ink_sac"}),
+    "chu_tho": ("shaped", ["PP", "I "], {"P": "minecraft:paper", "I": "minecraft:ink_sac"}),
+    "ro_tre": ("shaped", ["BB", "BB"], {"B": "minecraft:bamboo"}),
+}
+
 
 def jw(path, obj):
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -86,6 +98,19 @@ def main():
         })
         lang[f"block.{NS}.{pid}"] = name
 
+        r = RECIPES[pid]
+        res = {"id": f"{NS}:{pid}", "count": 1}
+        if r[0] == "shapeless":
+            rec = {"type": "minecraft:crafting_shapeless", "category": "misc", "ingredients": r[1], "result": res}
+        else:
+            rec = {"type": "minecraft:crafting_shaped", "category": "misc", "pattern": r[1], "key": r[2], "result": res}
+        jw(os.path.join(RES, f"data/{NS}/recipe/{pid}.json"), rec)
+
+    # mo khoa cong thuc ngay lan dau vao the gioi de hien trong sach cong thuc
+    jw(os.path.join(RES, f"data/{NS}/advancement/recipes.json"), {
+        "criteria": {"vao_game": {"trigger": "minecraft:tick"}},
+        "rewards": {"recipes": [f"{NS}:{pid}" for pid in PILOT]},
+    })
     lang["itemGroup.vn4"] = "Việt Nam"
     for code in ("en_us", "vi_vn"):
         jw(os.path.join(RES, f"assets/{NS}/lang/{code}.json"), lang)

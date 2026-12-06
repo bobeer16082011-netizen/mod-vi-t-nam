@@ -1,0 +1,18 @@
+{
+ "criteria": {
+  "vao_game": {
+   "trigger": "minecraft:tick"
+  }
+ },
+ "rewards": {
+  "recipes": [
+   "vn4:cay_dao",
+   "vn4:cay_mai",
+   "vn4:chu_phuc",
+   "vn4:chu_loc",
+   "vn4:chu_tho",
+   "vn4:cau_doi",
+   "vn4:ro_tre"
+  ]
+ }
+}

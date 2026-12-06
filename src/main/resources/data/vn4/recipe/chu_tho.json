@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "PP",
+  "I "
+ ],
+ "key": {
+  "P": "minecraft:paper",
+  "I": "minecraft:ink_sac"
+ },
+ "result": {
+  "id": "vn4:chu_tho",
+  "count": 1
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:oak_sapling",
+  "minecraft:yellow_dye",
+  "minecraft:yellow_dye"
+ ],
+ "result": {
+  "id": "vn4:cay_mai",
+  "count": 1
+ }
+}
