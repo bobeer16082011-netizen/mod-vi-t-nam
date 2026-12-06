@@ -33,6 +33,7 @@ jobs:
           view-distance=3
           simulation-distance=3
           max-tick-time=-1
+          pause-when-empty-seconds=-1
           motd=smoke test
           EOF
       - name: chay may chu va gui lenh thu
