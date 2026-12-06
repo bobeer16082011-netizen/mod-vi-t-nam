@@ -74,7 +74,7 @@ jobs:
               "execute as @e[type=minecraft:interaction,tag=vn_t_ban_tra] run data get entity @s Rotation" \
               "execute as @e[type=minecraft:interaction,tag=vn_t_ban_tra] run data get entity @s width" \
               "summon minecraft:item_display 5 100 5 {Tags:[\"vn_seat\",\"vn_seat_new\"],NoGravity:1b}" \
-              "summon minecraft:pig 5 100 5 {Tags:[\"t_pig\"],NoAI:1b}" \
+              "summon minecraft:pig 5 100 5 {Tags:[\"t_pig\"],NoAI:1b,PersistenceRequired:1b}" \
               "ride @e[tag=t_pig,limit=1] mount @e[type=minecraft:item_display,tag=vn_seat_new,limit=1]" \
               "execute as @e[tag=t_pig] on vehicle if entity @s[type=minecraft:item_display,tag=vn_seat] run say TEST_SEAT_OK" \
               "function vn4:second" \
