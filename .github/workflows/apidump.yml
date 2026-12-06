@@ -25,30 +25,25 @@ jobs:
       - name: xuat API
         run: |
           mkdir -p dump
-          find ~/.gradle -name '*.jar' -size +1M > dump/jars.txt
-          MC=""
-          while read -r j; do
-            if unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/world/level/block/Block.class'; then MC="$j"; break; fi
-          done < dump/jars.txt
-          echo "MC jar: $MC" | tee dump/info.txt
+          G=~/.gradle
+          CP=$(find $G/caches/fabric-loom/minecraftMaven -name '*.jar' | tr '\n' ':')$(find $G/caches/modules-2/files-2.1/net.fabricmc.fabric-api -name '*.jar' ! -name '*sources*' | tr '\n' ':')$(find $G/caches/modules-2/files-2.1 -name 'fabric-loader*.jar' ! -name '*sources*' | head -1)
+          echo "$CP" | tr ':' '\n' | sed "s|$G/||" > dump/info.txt
           grep -v '^#' tools/apidump.txt | while read -r c; do
             [ -z "$c" ] && continue
             echo "===== $c" >> dump/api.txt
-            javap -protected -cp "$MC" "$c" >> dump/api.txt 2>&1 || true
+            javap -protected -cp "$CP" "$c" >> dump/api.txt 2>&1 || true
           done
-          mkdir -p dump/atlases dump/misc
-          cd dump/misc && unzip -o -q "$MC" 'assets/minecraft/atlases/*' 'assets/minecraft/blockstates/oak_stairs.json' 'assets/minecraft/models/block/block.json' 'assets/minecraft/items/oak_stairs.json' 'assets/minecraft/models/item/generated.json' 'assets/minecraft/lang/en_us.json' 2>&1 | head -5 || true
+          mkdir -p dump/res && cd dump/res
+          CJ=$G/caches/fabric-loom/26.3/minecraft-client.jar
+          unzip -o -q "$CJ" 'assets/minecraft/atlases/*' 'assets/minecraft/blockstates/oak_leaves.json' 'assets/minecraft/blockstates/oak_stairs.json' 'assets/minecraft/blockstates/glass.json' 'assets/minecraft/models/block/leaves.json' 'assets/minecraft/models/block/block.json' 'assets/minecraft/models/block/cross.json' 'assets/minecraft/items/oak_leaves.json' 'assets/minecraft/items/oak_stairs.json' 'assets/minecraft/models/item/generated.json' 2>&1 | head -5 || true
+          for f in $(find $G/caches/modules-2/files-2.1/net.fabricmc.fabric-api -name '*.jar' ! -name '*sources*'); do
+            unzip -l "$f" | awk '{print $4}' | grep -E 'api/.*(Render|Layer).*\.class$' | sed "s|^|$(basename $f): |" >> ../fabric.txt
+          done
           cd ../..
-          cp -r dump/misc/assets/minecraft/atlases dump/atlases 2>/dev/null || true
-          for f in $(find ~/.gradle -name 'fabric-*creative*.jar' -o -name 'fabric-item-group*.jar' -o -name 'fabric-object-builder*.jar' | grep -v sources | head -4); do
-            echo "##### $f" >> dump/fabric.txt
-            unzip -l "$f" | awk '{print $4}' | grep '\.class$' | head -80 >> dump/fabric.txt
-          done
       - name: day len nhanh apidump
         run: |
           cd dump
-          rm -rf misc/assets/minecraft/lang
-          git init -q -b apidump
+                    git init -q -b apidump
           git config user.name "build-bot"
           git config user.email "noreply@github.com"
           git add -A

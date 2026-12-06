@@ -50,3 +50,6 @@ net.minecraft.world.level.ItemLike
 net.minecraft.world.level.block.entity.BlockEntity
 net.minecraft.sounds.SoundEvents
 net.minecraft.world.level.block.Blocks$Dummy
+net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap
+net.minecraft.client.renderer.chunk.ChunkSectionLayer
+net.minecraft.client.renderer.ItemBlockRenderTypes
