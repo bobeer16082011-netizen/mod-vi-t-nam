@@ -1,0 +1,56 @@
+# Xuat danh sach API that cua Minecraft 26.3 (ten lop trong tools/apidump.txt) de viet code Java dung.
+name: apidump
+on:
+  push:
+    branches: [main]
+    paths: ['tools/apidump.txt', '.github/workflows/apidump.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  dump:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - run: chmod +x ./gradlew
+      - name: build de co jar Minecraft trong cache
+        run: ./gradlew classes --console=plain || true
+      - name: xuat API
+        run: |
+          mkdir -p dump
+          find ~/.gradle -name '*.jar' -size +1M > dump/jars.txt
+          MC=""
+          while read -r j; do
+            if unzip -l "$j" 2>/dev/null | grep -q 'net/minecraft/world/level/block/Block.class'; then MC="$j"; break; fi
+          done < dump/jars.txt
+          echo "MC jar: $MC" | tee dump/info.txt
+          grep -v '^#' tools/apidump.txt | while read -r c; do
+            [ -z "$c" ] && continue
+            echo "===== $c" >> dump/api.txt
+            javap -public -cp "$MC" "$c" >> dump/api.txt 2>&1 || true
+          done
+          mkdir -p dump/atlases dump/misc
+          cd dump/misc && unzip -o -q "$MC" 'assets/minecraft/atlases/*' 'assets/minecraft/blockstates/oak_stairs.json' 'assets/minecraft/models/block/block.json' 'assets/minecraft/items/oak_stairs.json' 'assets/minecraft/models/item/generated.json' 'assets/minecraft/lang/en_us.json' 2>&1 | head -5 || true
+          cd ../..
+          cp -r dump/misc/assets/minecraft/atlases dump/atlases 2>/dev/null || true
+          for f in $(find ~/.gradle -name 'fabric-*creative*.jar' -o -name 'fabric-item-group*.jar' -o -name 'fabric-object-builder*.jar' | grep -v sources | head -4); do
+            echo "##### $f" >> dump/fabric.txt
+            unzip -l "$f" | awk '{print $4}' | grep '\.class$' | head -80 >> dump/fabric.txt
+          done
+      - name: day len nhanh apidump
+        run: |
+          cd dump
+          rm -rf misc/assets/minecraft/lang
+          git init -q -b apidump
+          git config user.name "build-bot"
+          git config user.email "noreply@github.com"
+          git add -A
+          git commit -q -m "API dump tu commit $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apidump

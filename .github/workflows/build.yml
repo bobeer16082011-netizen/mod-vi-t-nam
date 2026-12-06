@@ -21,7 +21,22 @@ jobs:
       - name: make gradle wrapper executable
         run: chmod +x ./gradlew
       - name: build
-        run: ./gradlew build
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew build --console=plain 2>&1 | tee build.log
+      - name: day log build len nhanh buildlog
+        if: always() && github.event_name == 'push'
+        run: |
+          mkdir -p blog
+          cp build.log blog/build.log 2>/dev/null || echo "khong co build.log" > blog/build.log
+          cd blog
+          git init -q -b buildlog
+          git config user.name "build-bot"
+          git config user.email "noreply@github.com"
+          git add build.log
+          git commit -q -m "Log build tu commit $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" buildlog
       - name: capture build artifacts
         uses: actions/upload-artifact@v7
         with:
