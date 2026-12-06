@@ -1,0 +1,20 @@
+package vn.vietnam4;
+
+import net.fabricmc.api.ModInitializer;
+import net.minecraft.resources.Identifier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class VietNam implements ModInitializer {
+	public static final String MOD_ID = "vietnam4";
+	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+
+	@Override
+	public void onInitialize() {
+		LOGGER.info("Viet Nam (Java) da nap - datapack vn4 va resource pack 3D di kem trong mod.");
+	}
+
+	public static Identifier id(String path) {
+		return Identifier.fromNamespaceAndPath("vn4", path);
+	}
+}

@@ -1,0 +1,363 @@
+{
+  "itemSpecific": {
+    "minecraft:angler_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:archer_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:arms_up_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:blade_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:brewer_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:burn_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:cooked_cod": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:danger_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:explorer_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:flow_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:guster_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:heart_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:heartbreak_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:miner_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:mourner_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:prize_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:scrape_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:sheaf_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:shelter_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:skull_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:snort_pottery_sherd": {
+      "kind": "FOOD",
+      "transforms": {
+        "right": {
+          "scale": 1.45,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.45,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:carrot_on_a_stick": {
+      "kind": "FUNCTIONAL_BLOCKS",
+      "armKind": "FUNCTIONAL_BLOCKS",
+      "transforms": {
+        "right": {
+          "scale": 1.5,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.5,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:written_book": {
+      "transforms": {
+        "right": {
+          "scale": 1.4,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.4,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:cod_bucket": {
+      "transforms": {
+        "right": {
+          "scale": 1.4,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.4,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:firework_rocket": {
+      "transforms": {
+        "right": {
+          "scale": 1.4,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.4,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:lantern": {
+      "transforms": {
+        "right": {
+          "scale": 1.4,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.4,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:friend_pottery_sherd": {
+      "transforms": {
+        "right": {
+          "scale": 1.4,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.4,
+          "offY": 0.02
+        }
+      }
+    },
+    "minecraft:howl_pottery_sherd": {
+      "transforms": {
+        "right": {
+          "scale": 1.4,
+          "offY": 0.02
+        },
+        "left": {
+          "scale": 1.4,
+          "offY": 0.02
+        }
+      }
+    }
+  }
+}

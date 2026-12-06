@@ -1,0 +1,1 @@
+give @s minecraft:prize_pottery_sherd[minecraft:custom_name={text:"Sợi bún",color:"white",italic:false},minecraft:lore=[{text:"Sợi bún tươi trắng",color:"gray",italic:false},{text:"Nguyên liệu: dùng ở Bàn chế tạo Việt Nam",color:"dark_gray",italic:false}],minecraft:custom_data={vietnam:"soi_bun"},minecraft:custom_model_data={strings:["soi_bun_i"]}]

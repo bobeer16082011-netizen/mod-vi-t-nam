@@ -1,0 +1,1 @@
+execute on target run tellraw @s [{"text":"[Việt Nam] ","color":"red","bold":true},{"text":"Củi chưa cháy. Cầm bật lửa (hoặc cầu lửa) chuột phải vào củi để nhóm lửa; cầm Nồi lẩu chuột phải để đặt nồi lên củi.","color":"gray","bold":false}]

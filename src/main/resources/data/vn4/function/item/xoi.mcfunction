@@ -1,0 +1,1 @@
+give @s minecraft:sheaf_pottery_sherd[minecraft:custom_name={text:"Xôi",color:"yellow",italic:false},minecraft:lore=[{text:"Xôi gấc đỏ dẻo thơm, rắc hành phi",color:"gray",italic:false}],minecraft:food={nutrition:9,saturation:11.0f},minecraft:consumable={consume_seconds:3.0f,animation:"eat"},minecraft:custom_data={vietnam:"xoi"},minecraft:custom_model_data={strings:["xoi_i"]}]

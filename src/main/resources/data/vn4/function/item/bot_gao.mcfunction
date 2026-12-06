@@ -1,0 +1,1 @@
+give @s minecraft:guster_pottery_sherd[minecraft:custom_name={text:"Bột gạo",color:"white",italic:false},minecraft:lore=[{text:"Bột gạo mịn để làm bánh",color:"gray",italic:false},{text:"Nguyên liệu: dùng ở Bàn chế tạo Việt Nam",color:"dark_gray",italic:false}],minecraft:custom_data={vietnam:"bot_gao"},minecraft:custom_model_data={strings:["bot_gao_i"]}]

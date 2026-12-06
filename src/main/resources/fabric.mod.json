@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "vietnam4",
+	"version": "${version}",
+	"name": "Viet Nam",
+	"description": "Do an, noi nau, ban tho, den long, Ong do va le hoi Viet Nam. Tuong thich Farmer's Delight va Kaleidoscope Cookery. Ban Java: chay cung datapack vn4 va resource pack 3D di kem.",
+	"authors": [
+		"Viet Nam pack"
+	],
+	"license": "All-Rights-Reserved",
+	"icon": "assets/vietnam4_icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"vn.vietnam4.VietNam"
+		],
+		"client": [
+			"vn.vietnam4.client.VietNamClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"farmersdelight": "*",
+		"kaleidoscope_cookery": "*"
+	}
+}

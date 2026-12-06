@@ -1,0 +1,1 @@
+give @s minecraft:carrot_on_a_stick[minecraft:custom_name={text:"Bao lì xì",color:"red",italic:false},minecraft:lore=[{text:"Chuột phải để mở lấy lộc đầu năm",color:"gray",italic:false}],minecraft:enchantment_glint_override=true,minecraft:custom_data={vietnam:"li_xi"},minecraft:custom_model_data={strings:["li_xi_i"]}]

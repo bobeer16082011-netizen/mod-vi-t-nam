@@ -1,0 +1,1 @@
+give @s minecraft:ward_armor_trim_smithing_template[minecraft:custom_name={text:"Đậu xanh",color:"green",italic:false},minecraft:lore=[{text:"Đậu xanh đã đãi vỏ",color:"gray",italic:false},{text:"Nguyên liệu: dùng ở Bàn chế tạo Việt Nam",color:"dark_gray",italic:false}],minecraft:custom_data={vietnam:"dau_xanh"},minecraft:custom_model_data={strings:["dau_xanh_i"]}]

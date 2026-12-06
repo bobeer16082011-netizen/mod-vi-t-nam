@@ -1,0 +1,1 @@
+give @s minecraft:carrot_on_a_stick[minecraft:custom_name={text:"Lịch",color:"aqua",italic:false},minecraft:lore=[{text:"Lịch treo tường, trang trí",color:"gray",italic:false},{text:"Chuột phải để đặt xuống · đánh vào để nhặt lại",color:"gray",italic:false}],minecraft:custom_data={vietnam:"lich",decor:1b},minecraft:custom_model_data={strings:["lich_i"]}]

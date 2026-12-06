@@ -1,0 +1,1 @@
+give @s minecraft:flow_pottery_sherd[minecraft:custom_name={text:"Gạo nếp",color:"white",italic:false},minecraft:lore=[{text:"Hạt gạo nếp dẻo thơm",color:"gray",italic:false},{text:"Nguyên liệu: dùng ở Bàn chế tạo Việt Nam",color:"dark_gray",italic:false}],minecraft:custom_data={vietnam:"gao_nep"},minecraft:custom_model_data={strings:["gao_nep_i"]}]

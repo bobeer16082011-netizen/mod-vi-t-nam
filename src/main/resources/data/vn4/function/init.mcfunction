@@ -1,0 +1,1 @@
+tellraw @a [{"text":"[Việt Nam] ","color":"red","bold":true},{"text":"Việt Nam V7.1 đã nạp. Gõ ","color":"white","bold":false},{"text":"/trigger viet","color":"yellow","click_event":{"action":"run_command","command":"/trigger viet"},"hover_event":{"action":"show_text","value":"Bấm để mở menu Việt Nam"}},{"text":" hoặc dùng Bàn chế tạo Việt Nam.","color":"white"}]

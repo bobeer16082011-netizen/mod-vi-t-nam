@@ -1,0 +1,1 @@
+give @s minecraft:friend_pottery_sherd[minecraft:custom_name={text:"Cờ đỏ sao vàng",color:"red",italic:false},minecraft:lore=[{text:"Cờ Tổ quốc, cầm trên tay",color:"gray",italic:false}],minecraft:custom_data={vietnam:"co"},minecraft:custom_model_data={strings:["co_i"]}]

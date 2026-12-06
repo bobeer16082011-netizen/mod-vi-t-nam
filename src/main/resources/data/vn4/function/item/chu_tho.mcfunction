@@ -1,0 +1,1 @@
+give @s minecraft:carrot_on_a_stick[minecraft:custom_name={"text":"Chữ Thọ","color":"aqua","italic":false},minecraft:lore=[{"text":"Chữ Thọ do Ông đồ viết","color":"gray","italic":false},{"text":"Chuột phải để đặt xuống · đánh vào để nhặt lại","color":"gray","italic":false}],minecraft:custom_data={vietnam:"chu_tho",decor:1b},minecraft:custom_model_data={strings:["chu_tho_i"]}]

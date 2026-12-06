@@ -1,0 +1,967 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/am_chen.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue000"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/an_thu.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue001"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ban_che_tao.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue002"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ban_may.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue003"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ban_rong.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue004"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ban_tho.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue005"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ban_tra.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue006"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ban_tron.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue007"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/banh_chung.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue008"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/banh_chung_song.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue009"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/banh_mi.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue00a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/banh_mi_song.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue00b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/banh_tro.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue00c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/banh_tro_song.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue00d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/banh_trung_thu.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue00e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/banh_trung_thu_song.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue00f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/banh_xeo.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue010"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/banh_xeo_song.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue011"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/bo_ban_ghe.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue012"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ca_kho.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue013"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ca_phe.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue014"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ca_phe_song.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue015"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/canh_dao.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue016"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/canh_mai.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue017"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/cau_doi.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue018"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/cay_dao.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue019"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/cay_mai.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue01a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/chieu.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue01b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/chong_tre.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue01c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/chu_loc.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue01d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/chu_phuc.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue01e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/chu_tho.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue01f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/co.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue020"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/co_stand.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue021"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/com_tam.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue022"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/com_tam_song.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue023"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/cui.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue024"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/cui_chay.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue025"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/cui_tan.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue026"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/den_dau.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue027"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/den_dau_tat.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue028"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ghe_dau.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue029"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ghe_may.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue02a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ghe_quan.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue02b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ghe_rong.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue02c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ghe_tua.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue02d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/lan_dance.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue02e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/lan_dance_1.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue02f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/lan_dance_2.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue030"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/lan_dance_3.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue031"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/lan_nhac.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue032"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/lan_nhac_1.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue033"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/lan_nhac_2.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue034"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/lan_nhac_3.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue035"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/li_xi.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue036"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/lich.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue037"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/long_den.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue038"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/mam_com.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue039"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/mam_ngu_qua.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue03a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/nem_ran.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue03b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/nem_ran_song.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue03c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_dat.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue03d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_dat_soi.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue03e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_dat_xong.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue03f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_lau.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue040"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue041"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_soi_banh_chung.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue042"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_soi_banh_mi.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue043"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_soi_banh_tro.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue044"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_soi_banh_trung_thu.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue045"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_soi_banh_xeo.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue046"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_soi_ca_phe.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue047"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_soi_com_tam.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue048"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_soi_nem_ran.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue049"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_soi_nuoc_mia.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue04a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_soi_pho.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue04b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_soi_ruou_nep.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue04c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_xong_banh_chung.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue04d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_xong_banh_mi.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue04e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_xong_banh_tro.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue04f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_xong_banh_trung_thu.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue050"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_xong_banh_xeo.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue051"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_xong_ca_phe.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue052"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_xong_com_tam.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue053"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_xong_nem_ran.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue054"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_xong_nuoc_mia.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue055"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_xong_pho.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue056"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/noi_nau_xong_ruou_nep.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue057"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/non_la.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue058"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/npc_odo.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue059"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/npc_thuong.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue05a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/nuoc_mia.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue05b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/nuoc_mia_song.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue05c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/phan_go.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue05d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/phao_hoa.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue05e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/pho.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue05f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/pho_song.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue060"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/quat_nan.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue061"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ro_tre.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue062"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ruou_nep.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue063"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/ruou_nep_song.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue064"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/sap_gu.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue065"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/so_tay.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue066"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/tho_ngoc.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue067"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/trang_ky.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue068"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/trong_ech.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue069"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "vn4:font/big/vong.png",
+   "ascent": 19,
+   "height": 20,
+   "chars": [
+    "\ue06a"
+   ]
+  }
+ ]
+}

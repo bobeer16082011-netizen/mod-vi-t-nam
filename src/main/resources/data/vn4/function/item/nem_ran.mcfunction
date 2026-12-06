@@ -1,0 +1,1 @@
+give @s minecraft:heart_pottery_sherd[minecraft:custom_name={text:"Nem rán",color:"gold",italic:false},minecraft:lore=[{text:"Chả giò vàng giòn",color:"gray",italic:false}],minecraft:food={nutrition:8,saturation:10.0f},minecraft:consumable={consume_seconds:3.0f,animation:"eat"},minecraft:custom_data={vietnam:"nem_ran"},minecraft:custom_model_data={strings:["nem_ran_i"]}]

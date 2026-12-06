@@ -1,0 +1,99 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "index": 0,
+  "cases": [
+   {
+    "when": "banh_cuon",
+    "model": {
+     "type": "minecraft:condition",
+     "property": "minecraft:using_item",
+     "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:use_duration",
+      "scale": 0.016667,
+      "entries": [
+       {
+        "threshold": 0.34,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/banh_cuon_b1"
+        }
+       },
+       {
+        "threshold": 0.67,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/banh_cuon_b2"
+        }
+       }
+      ],
+      "fallback": {
+       "type": "minecraft:model",
+       "model": "vn4:item/banh_cuon"
+      }
+     },
+     "on_false": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_cuon"
+     }
+    }
+   },
+   {
+    "when": "banh_cuon_i",
+    "model": {
+     "type": "minecraft:condition",
+     "property": "minecraft:using_item",
+     "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:use_duration",
+      "scale": 0.016667,
+      "entries": [
+       {
+        "threshold": 0.34,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/banh_cuon_b1_2d"
+        }
+       },
+       {
+        "threshold": 0.67,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/banh_cuon_b2_2d"
+        }
+       }
+      ],
+      "fallback": {
+       "type": "minecraft:model",
+       "model": "vn4:item/banh_cuon_2d"
+      }
+     },
+     "on_false": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_cuon_2d"
+     }
+    }
+   },
+   {
+    "when": "bot_gao",
+    "model": {
+     "type": "minecraft:model",
+     "model": "vn4:item/bot_gao"
+    }
+   },
+   {
+    "when": "bot_gao_i",
+    "model": {
+     "type": "minecraft:model",
+     "model": "vn4:item/bot_gao_2d"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/guster_pottery_sherd"
+  }
+ }
+}

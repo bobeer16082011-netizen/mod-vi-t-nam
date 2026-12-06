@@ -1,0 +1,229 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "index": 0,
+  "cases": [
+   {
+    "when": "com_xanh",
+    "model": {
+     "type": "minecraft:condition",
+     "property": "minecraft:using_item",
+     "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:use_duration",
+      "scale": 0.016667,
+      "entries": [
+       {
+        "threshold": 0.34,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/com_xanh_b1"
+        }
+       },
+       {
+        "threshold": 0.67,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/com_xanh_b2"
+        }
+       }
+      ],
+      "fallback": {
+       "type": "minecraft:model",
+       "model": "vn4:item/com_xanh"
+      }
+     },
+     "on_false": {
+      "type": "minecraft:model",
+      "model": "vn4:item/com_xanh"
+     }
+    }
+   },
+   {
+    "when": "com_xanh_i",
+    "model": {
+     "type": "minecraft:condition",
+     "property": "minecraft:using_item",
+     "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:use_duration",
+      "scale": 0.016667,
+      "entries": [
+       {
+        "threshold": 0.34,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/com_xanh_b1_2d"
+        }
+       },
+       {
+        "threshold": 0.67,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/com_xanh_b2_2d"
+        }
+       }
+      ],
+      "fallback": {
+       "type": "minecraft:model",
+       "model": "vn4:item/com_xanh_2d"
+      }
+     },
+     "on_false": {
+      "type": "minecraft:model",
+      "model": "vn4:item/com_xanh_2d"
+     }
+    }
+   },
+   {
+    "when": "gio_cha",
+    "model": {
+     "type": "minecraft:condition",
+     "property": "minecraft:using_item",
+     "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:use_duration",
+      "scale": 0.016667,
+      "entries": [
+       {
+        "threshold": 0.34,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/gio_cha_b1"
+        }
+       },
+       {
+        "threshold": 0.67,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/gio_cha_b2"
+        }
+       }
+      ],
+      "fallback": {
+       "type": "minecraft:model",
+       "model": "vn4:item/gio_cha"
+      }
+     },
+     "on_false": {
+      "type": "minecraft:model",
+      "model": "vn4:item/gio_cha"
+     }
+    }
+   },
+   {
+    "when": "gio_cha_i",
+    "model": {
+     "type": "minecraft:condition",
+     "property": "minecraft:using_item",
+     "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:use_duration",
+      "scale": 0.016667,
+      "entries": [
+       {
+        "threshold": 0.34,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/gio_cha_b1_2d"
+        }
+       },
+       {
+        "threshold": 0.67,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/gio_cha_b2_2d"
+        }
+       }
+      ],
+      "fallback": {
+       "type": "minecraft:model",
+       "model": "vn4:item/gio_cha_2d"
+      }
+     },
+     "on_false": {
+      "type": "minecraft:model",
+      "model": "vn4:item/gio_cha_2d"
+     }
+    }
+   },
+   {
+    "when": "xoi",
+    "model": {
+     "type": "minecraft:condition",
+     "property": "minecraft:using_item",
+     "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:use_duration",
+      "scale": 0.016667,
+      "entries": [
+       {
+        "threshold": 0.34,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/xoi_b1"
+        }
+       },
+       {
+        "threshold": 0.67,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/xoi_b2"
+        }
+       }
+      ],
+      "fallback": {
+       "type": "minecraft:model",
+       "model": "vn4:item/xoi"
+      }
+     },
+     "on_false": {
+      "type": "minecraft:model",
+      "model": "vn4:item/xoi"
+     }
+    }
+   },
+   {
+    "when": "xoi_i",
+    "model": {
+     "type": "minecraft:condition",
+     "property": "minecraft:using_item",
+     "on_true": {
+      "type": "minecraft:range_dispatch",
+      "property": "minecraft:use_duration",
+      "scale": 0.016667,
+      "entries": [
+       {
+        "threshold": 0.34,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/xoi_b1_2d"
+        }
+       },
+       {
+        "threshold": 0.67,
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/xoi_b2_2d"
+        }
+       }
+      ],
+      "fallback": {
+       "type": "minecraft:model",
+       "model": "vn4:item/xoi_2d"
+      }
+     },
+     "on_false": {
+      "type": "minecraft:model",
+      "model": "vn4:item/xoi_2d"
+     }
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/sheaf_pottery_sherd"
+  }
+ }
+}

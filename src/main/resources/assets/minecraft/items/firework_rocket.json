@@ -1,0 +1,27 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "index": 0,
+  "cases": [
+   {
+    "when": "phao_hoa",
+    "model": {
+     "type": "minecraft:model",
+     "model": "vn4:item/phao_hoa"
+    }
+   },
+   {
+    "when": "phao_hoa_i",
+    "model": {
+     "type": "minecraft:model",
+     "model": "vn4:item/phao_hoa_2d"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/firework_rocket"
+  }
+ }
+}

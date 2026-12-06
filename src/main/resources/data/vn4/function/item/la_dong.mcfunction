@@ -1,0 +1,1 @@
+give @s minecraft:wild_armor_trim_smithing_template[minecraft:custom_name={text:"Lá dong",color:"dark_green",italic:false},minecraft:lore=[{text:"Lá dong xanh để gói bánh",color:"gray",italic:false},{text:"Nguyên liệu: dùng ở Bàn chế tạo Việt Nam",color:"dark_gray",italic:false}],minecraft:custom_data={vietnam:"la_dong"},minecraft:custom_model_data={strings:["la_dong_i"]}]

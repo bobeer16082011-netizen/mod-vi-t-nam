@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:lily_pad",
+    {
+      "id": "farmersdelight:cabbage_leaf",
+      "required": false
+    }
+  ]
+}

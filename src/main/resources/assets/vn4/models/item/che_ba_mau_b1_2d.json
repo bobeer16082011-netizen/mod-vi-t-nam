@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "vn4:item/icon/che_ba_mau_b1"
+ }
+}

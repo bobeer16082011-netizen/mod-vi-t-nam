@@ -1,0 +1,1 @@
+give @s minecraft:cooked_cod[minecraft:custom_name={"text":"Cá kho tộ","color":"gold","italic":false},minecraft:lore=[{"text":"Cá kho trong nồi đất, đậm đà","color":"gray","italic":false},{"text":"Ăn với cơm trắng là hết sảy","color":"gray","italic":false}],minecraft:custom_model_data={strings:["ca_kho_i"]}]

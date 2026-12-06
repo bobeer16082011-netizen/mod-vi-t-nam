@@ -1,0 +1,48 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "index": 0,
+  "cases": [
+   {
+    "when": "long_den",
+    "model": {
+     "type": "minecraft:range_dispatch",
+     "property": "minecraft:custom_model_data",
+     "index": 0,
+     "entries": [
+      {
+       "threshold": 1,
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/long_den_s1"
+       }
+      },
+      {
+       "threshold": 2,
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/long_den"
+       }
+      },
+      {
+       "threshold": 3,
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/long_den_s2"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/long_den"
+     }
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/lantern"
+  }
+ }
+}
