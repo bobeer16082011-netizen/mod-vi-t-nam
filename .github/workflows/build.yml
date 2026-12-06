@@ -1,10 +1,9 @@
-# Automatically build the project and run any configured tests for every push
-# and submitted pull request. This can help catch issues that only occur on
-# certain platforms or Java versions, and provides a first line of defence
-# against bad commits.
-
+# Tu dong build mod moi lan day code len; dua file jar len muc Releases ("latest") va nhanh "jar".
 name: build
-on: [pull_request, push]
+on: [pull_request, push, workflow_dispatch]
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -28,3 +27,27 @@ jobs:
         with:
           name: Artifacts
           path: build/libs/
+      - name: gom file jar
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p dist
+          J=$(ls build/libs/VietNam_Mod-*.jar | grep -v -- '-sources' | head -1)
+          cp "$J" dist/VietNam_Mod.jar
+          ls -l dist
+      - name: dang len Releases (latest)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest dist/VietNam_Mod.jar --target "$GITHUB_SHA" --title "VietNam_Mod - ban moi nhat" --notes "Build tu dong tu commit $GITHUB_SHA. Xoa file mod Viet Nam cu trong thu muc mods roi bo VietNam_Mod.jar nay vao."
+      - name: day jar len nhanh jar
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          cd dist
+          git init -q -b jar
+          git config user.name "build-bot"
+          git config user.email "noreply@github.com"
+          git add VietNam_Mod.jar
+          git commit -q -m "VietNam_Mod.jar tu commit $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" jar
