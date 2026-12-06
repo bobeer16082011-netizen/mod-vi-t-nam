@@ -1,0 +1,82 @@
+# Khoi dong mot may chu Minecraft 26.3 that co mod nay de bat loi datapack (ham sai cu phap, registry...).
+# Log duoc day len nhanh "serverlog" de doc.
+name: servertest
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v6
+      - name: setup jdk
+        uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - name: make gradle wrapper executable
+        run: chmod +x ./gradlew
+      - name: chuan bi may chu
+        run: |
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          cat > run/server.properties <<'EOF'
+          online-mode=false
+          level-type=minecraft\:flat
+          spawn-protection=0
+          view-distance=3
+          simulation-distance=3
+          max-tick-time=-1
+          motd=smoke test
+          EOF
+      - name: chay may chu va gui lenh thu
+        run: |
+          (
+            for i in $(seq 1 420); do
+              if grep -q 'Done (' run/logs/latest.log 2>/dev/null; then break; fi
+              sleep 1
+            done
+            sleep 5
+            for c in \
+              "datapack list" \
+              "scoreboard objectives list" \
+              "time query time" \
+              "time of minecraft:overworld set day" \
+              "function vn4:second" \
+              "function vn4:tick" \
+              "function vn4:admin/vong_skip_on" \
+              "function vn4:admin/vong_skip_off" \
+              "weather clear" \
+              "list" ; do
+              echo "$c"
+              sleep 2
+            done
+            sleep 3
+            echo stop
+          ) | timeout 900 ./gradlew runServer --no-daemon --console=plain || true
+      - name: tong hop loi
+        if: always()
+        run: |
+          mkdir -p out
+          cp run/logs/latest.log out/latest.log 2>/dev/null || echo "khong co latest.log" > out/latest.log
+          {
+            echo "## Dong loi / canh bao trong log may chu"
+            grep -nE "ERROR|WARN|Failed|Couldn't|Unknown|Incorrect|Expected" out/latest.log | head -200 || true
+          } | tee out/errors.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: day log len nhanh serverlog
+        if: always()
+        run: |
+          cd out
+          git init -q -b serverlog
+          git config user.name "build-bot"
+          git config user.email "noreply@github.com"
+          git add latest.log errors.txt
+          git commit -q -m "Log may chu tu commit $GITHUB_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" serverlog
