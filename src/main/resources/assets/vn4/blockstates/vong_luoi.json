@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "vn4:block/vong_luoi"
+  },
+  "facing=east": {
+   "model": "vn4:block/vong_luoi",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "vn4:block/vong_luoi",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "vn4:block/vong_luoi",
+   "y": 270
+  }
+ }
+}

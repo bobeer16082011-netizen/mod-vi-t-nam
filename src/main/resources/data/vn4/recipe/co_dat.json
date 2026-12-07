@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A B",
+  "   ",
+  "B  "
+ ],
+ "key": {
+  "A": "minecraft:red_dye",
+  "B": "minecraft:stick"
+ },
+ "result": {
+  "id": "vn4:co_dat",
+  "count": 1
+ }
+}

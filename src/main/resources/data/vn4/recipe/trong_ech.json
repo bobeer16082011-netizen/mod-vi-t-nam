@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A A",
+  " B ",
+  "A B"
+ ],
+ "key": {
+  "A": "minecraft:copper_ingot",
+  "B": "minecraft:leather"
+ },
+ "result": {
+  "id": "vn4:trong_ech",
+  "count": 1
+ }
+}

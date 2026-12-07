@@ -1,1 +1,1 @@
-give @s minecraft:carrot_on_a_stick[minecraft:custom_name={text:"Bánh Trung Thu (trang trí)",color:"aqua",italic:false},minecraft:lore=[{text:"Bánh Trung Thu đặt trên mặt đất",color:"gray",italic:false},{text:"Chuột phải để đặt xuống · đánh vào để nhặt lại",color:"gray",italic:false}],minecraft:custom_data={vietnam:"banh_trung_thu_dat",decor:1b},minecraft:custom_model_data={strings:["banh_trung_thu_dat_i"]}]
+give @s vn4:banh_trung_thu_dat

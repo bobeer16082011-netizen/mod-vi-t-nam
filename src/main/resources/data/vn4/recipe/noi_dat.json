@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A A",
+  "   ",
+  "A A"
+ ],
+ "key": {
+  "A": "minecraft:clay_ball"
+ },
+ "result": {
+  "id": "vn4:noi_dat",
+  "count": 1
+ }
+}

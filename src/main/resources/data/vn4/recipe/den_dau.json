@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A B",
+  "   ",
+  "B B"
+ ],
+ "key": {
+  "A": "minecraft:glass",
+  "B": "minecraft:iron_nugget"
+ },
+ "result": {
+  "id": "vn4:den_dau",
+  "count": 1
+ }
+}

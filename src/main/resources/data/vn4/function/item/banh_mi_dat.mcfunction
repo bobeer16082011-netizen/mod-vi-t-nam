@@ -1,1 +1,1 @@
-give @s minecraft:carrot_on_a_stick[minecraft:custom_name={"text":"Bánh mì (bày)","color":"aqua","italic":false},minecraft:lore=[{"text":"Món ăn bày trên mặt đất hoặc mặt bàn","color":"gray","italic":false},{"text":"Chuột phải để đặt xuống · đánh vào để nhặt lại","color":"gray","italic":false}],minecraft:custom_data={vietnam:"banh_mi_dat",decor:1b},minecraft:custom_model_data={strings:["banh_mi_dat_i"]}]
+give @s vn4:banh_mi_dat

@@ -17,7 +17,23 @@
    "vn4:ghe_tua",
    "vn4:ban_tra",
    "vn4:mam_com",
-   "vn4:bo_ban_ghe"
+   "vn4:bo_ban_ghe",
+   "vn4:am_chen",
+   "vn4:canh_dao",
+   "vn4:canh_mai",
+   "vn4:co_dat",
+   "vn4:den_dau",
+   "vn4:mam_ngu_qua",
+   "vn4:noi_dat",
+   "vn4:trong_ech",
+   "vn4:ban_tho",
+   "vn4:vong",
+   "vn4:vong_xanh",
+   "vn4:vong_hoa",
+   "vn4:vong_la",
+   "vn4:vong_luoi",
+   "vn4:tho_ngoc",
+   "vn4:noi_nau"
   ]
  }
 }

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A B",
+  "   ",
+  "B  "
+ ],
+ "key": {
+  "A": "minecraft:quartz",
+  "B": "minecraft:white_wool"
+ },
+ "result": {
+  "id": "vn4:tho_ngoc",
+  "count": 1
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "AAA",
+  " A ",
+  "ABA"
+ ],
+ "key": {
+  "A": "minecraft:dark_oak_planks",
+  "B": "minecraft:gold_ingot"
+ },
+ "result": {
+  "id": "vn4:ban_tho",
+  "count": 1
+ }
+}

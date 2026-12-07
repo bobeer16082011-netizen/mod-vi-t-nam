@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "vn4:block/che_ba_mau_dat"
+  },
+  "facing=east": {
+   "model": "vn4:block/che_ba_mau_dat",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "vn4:block/che_ba_mau_dat",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "vn4:block/che_ba_mau_dat",
+   "y": 270
+  }
+ }
+}

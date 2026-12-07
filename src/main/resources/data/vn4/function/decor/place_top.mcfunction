@@ -16,3 +16,4 @@ tag @e[type=minecraft:interaction,tag=vn_newi] remove vn_newi
 tag @e[type=minecraft:item_display,tag=vn_new] remove vn_new
 $execute unless entity @s[gamemode=creative] run clear @s minecraft:carrot_on_a_stick[minecraft:custom_data~{vietnam:"$(id)"}] 1
 playsound minecraft:block.wood.place block @a ~ ~ ~ 1 1
+$execute unless entity @s[gamemode=creative] run clear @s vn4:$(id) 1

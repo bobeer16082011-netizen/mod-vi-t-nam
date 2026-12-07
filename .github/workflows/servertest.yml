@@ -82,6 +82,24 @@ jobs:
               "setblock 8 100 0 minecraft:air destroy" \
               "execute unless entity @e[type=minecraft:interaction,tag=vn_t_ban_tra] run say TEST_REMOVED_OK" \
               "kill @e[tag=t_pig]" \
+              "setblock 16 100 0 vn4:noi_nau[facing=north]" \
+              "setblock 18 100 0 vn4:den_dau[facing=east]" \
+              "setblock 20 100 0 vn4:vong[facing=north]" \
+              "setblock 22 100 0 vn4:banh_mi_dat[facing=south]" \
+              "setblock 24 100 0 vn4:ban_tho[facing=west]" \
+              "setblock 26 100 0 vn4:tho_ngoc[facing=north]" \
+              "execute if entity @e[type=minecraft:item_display,tag=vn_t_noi_nau,tag=vn_decor] run say TEST_POT_DISPLAY_OK" \
+              "execute if entity @e[type=minecraft:interaction,tag=vn_t_noi_nau,tag=vn_pot] run say TEST_POT_TAG_OK" \
+              "execute if entity @e[type=minecraft:item_display,tag=vn_t_den_dau,tag=vn_decor] run say TEST_LAMP_DISPLAY_OK" \
+              "execute if entity @e[type=minecraft:interaction,tag=vn_t_vong,tag=vn_act] run say TEST_HAMMOCK_OK" \
+              "execute if entity @e[type=minecraft:interaction,tag=vn_t_banh_mi_dat] run say TEST_FOOD_OK" \
+              "execute if entity @e[type=minecraft:interaction,tag=vn_t_ban_tho,tag=vn_tbl] run say TEST_ALTAR_OK" \
+              "execute if entity @e[type=minecraft:interaction,tag=vn_t_tho_ngoc,tag=vn_act] run say TEST_RABBIT_OK" \
+              "execute as @e[type=minecraft:interaction,tag=vn_t_noi_nau] at @s run function vn4:decor/pick" \
+              "execute unless block 16 100 0 vn4:noi_nau unless entity @e[tag=vn_t_noi_nau] run say TEST_POT_PICK_OK" \
+              "setblock 18 100 0 minecraft:air" \
+              "function vn4:second" \
+              "execute unless entity @e[tag=vn_t_den_dau] run say TEST_LAMP_REMOVED_OK" \
               "list" ; do
               echo "$c"
               sleep 2

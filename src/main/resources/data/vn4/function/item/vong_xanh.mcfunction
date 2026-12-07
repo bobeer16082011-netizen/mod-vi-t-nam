@@ -1,1 +1,1 @@
-give @s minecraft:carrot_on_a_stick[minecraft:custom_name={"text":"Võng xanh trắng","color":"aqua","italic":false},minecraft:lore=[{"text":"Võng vải sọc xanh trắng: ban ngày ngồi, ban đêm nằm ngủ","color":"gray","italic":false},{"text":"Chuột phải để đặt xuống · đánh vào để nhặt lại","color":"gray","italic":false}],minecraft:custom_data={vietnam:"vong_xanh",decor:1b},minecraft:custom_model_data={strings:["vong_xanh_i"]}]
+give @s vn4:vong_xanh

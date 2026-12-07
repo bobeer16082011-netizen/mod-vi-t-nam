@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  "BB ",
+  "BBB"
+ ],
+ "key": {
+  "A": "minecraft:stick",
+  "B": "minecraft:string"
+ },
+ "result": {
+  "id": "vn4:vong_luoi",
+  "count": 1
+ }
+}

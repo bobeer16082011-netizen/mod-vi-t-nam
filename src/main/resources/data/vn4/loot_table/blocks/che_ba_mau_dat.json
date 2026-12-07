@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "bonus_rolls": 0,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "vn4:che_ba_mau_dat"
+    }
+   ]
+  }
+ ],
+ "random_sequence": "vn4:blocks/che_ba_mau_dat"
+}

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "vn4:block/trong_ech"
+  },
+  "facing=east": {
+   "model": "vn4:block/trong_ech",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "vn4:block/trong_ech",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "vn4:block/trong_ech",
+   "y": 270
+  }
+ }
+}

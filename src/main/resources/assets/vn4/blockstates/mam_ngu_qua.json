@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "vn4:block/mam_ngu_qua"
+  },
+  "facing=east": {
+   "model": "vn4:block/mam_ngu_qua",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "vn4:block/mam_ngu_qua",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "vn4:block/mam_ngu_qua",
+   "y": 270
+  }
+ }
+}

@@ -23,12 +23,15 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Khối trang trí quay được 4 hướng; mặt trước (bắc, y=0) hướng về phía người đặt. */
 public class DecorBlock extends HorizontalDirectionalBlock {
     private final Map<Direction, VoxelShape> shapes;
-    /** Nếu khác null: đây là đồ nội thất có chức năng (ngồi, đặt đồ lên bàn...) do datapack xử lý. */
+    /** Mã món; datapack dùng nó để lo chức năng (ngồi, nấu ăn, đặt đồ lên bàn...). */
     private final String bridgeId;
+    /** true: khối trong suốt, datapack vẫn vẽ hình bằng item_display (đồ có hình động). */
+    private final boolean display;
 
-    public DecorBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes, String bridgeId) {
+    public DecorBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes, String bridgeId, boolean display) {
         super(props);
         this.bridgeId = bridgeId;
+        this.display = display;
         this.shapes = new EnumMap<>(shapes);
         this.registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
@@ -61,7 +64,7 @@ public class DecorBlock extends HorizontalDirectionalBlock {
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
         if (bridgeId != null && level instanceof ServerLevel sl && !oldState.is(this)) {
-            run(sl, pos, "function vn4:jb/placed {id:\"" + bridgeId + "\",yaw:\"" + yaw(state.getValue(FACING)) + "\"}");
+            run(sl, pos, "function vn4:jb/" + (display ? "placed_d" : "placed") + " {id:\"" + bridgeId + "\",yaw:\"" + yaw(state.getValue(FACING)) + "\"}");
         }
     }
 

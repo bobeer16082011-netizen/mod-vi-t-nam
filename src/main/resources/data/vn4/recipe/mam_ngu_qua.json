@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A A",
+  " B ",
+  "B B"
+ ],
+ "key": {
+  "A": "minecraft:apple",
+  "B": "minecraft:melon_slice"
+ },
+ "result": {
+  "id": "vn4:mam_ngu_qua",
+  "count": 1
+ }
+}

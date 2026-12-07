@@ -1,1 +1,1 @@
-give @s minecraft:carrot_on_a_stick[minecraft:custom_name={text:"Mâm ngũ quả",color:"aqua",italic:false},minecraft:lore=[{text:"Mâm quả ngày Tết",color:"gray",italic:false},{text:"Chuột phải để đặt xuống · đánh vào để nhặt lại",color:"gray",italic:false}],minecraft:custom_data={vietnam:"mam_ngu_qua",decor:1b},minecraft:custom_model_data={strings:["mam_ngu_qua_i"]}]
+give @s vn4:mam_ngu_qua

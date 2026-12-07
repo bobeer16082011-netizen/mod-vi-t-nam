@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A A",
+  "   ",
+  "B  "
+ ],
+ "key": {
+  "A": "minecraft:cherry_leaves",
+  "B": "minecraft:stick"
+ },
+ "result": {
+  "id": "vn4:canh_dao",
+  "count": 1
+ }
+}

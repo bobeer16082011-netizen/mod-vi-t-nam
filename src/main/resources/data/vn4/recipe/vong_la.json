@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A B",
+  " B ",
+  "B B"
+ ],
+ "key": {
+  "A": "minecraft:green_dye",
+  "B": "minecraft:string"
+ },
+ "result": {
+  "id": "vn4:vong_la",
+  "count": 1
+ }
+}

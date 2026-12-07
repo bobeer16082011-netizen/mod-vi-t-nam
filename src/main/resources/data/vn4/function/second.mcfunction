@@ -26,8 +26,4 @@ execute as @e[type=minecraft:interaction,tag=vn_cooking] at @s run function vn4:
 function vn4:odo/second
 function vn4:lan/second
 # jb-orphan
-execute as @e[type=minecraft:interaction,tag=vn_jb,tag=vn_t_ghe_dau] at @s unless block ~ ~ ~ vn4:ghe_dau run function vn4:decor/orphan
-execute as @e[type=minecraft:interaction,tag=vn_jb,tag=vn_t_ghe_tua] at @s unless block ~ ~ ~ vn4:ghe_tua run function vn4:decor/orphan
-execute as @e[type=minecraft:interaction,tag=vn_jb,tag=vn_t_ban_tra] at @s unless block ~ ~ ~ vn4:ban_tra run function vn4:decor/orphan
-execute as @e[type=minecraft:interaction,tag=vn_jb,tag=vn_t_mam_com] at @s unless block ~ ~ ~ vn4:mam_com run function vn4:decor/orphan
-execute as @e[type=minecraft:interaction,tag=vn_jb,tag=vn_t_bo_ban_ghe] at @s unless block ~ ~ ~ vn4:bo_ban_ghe run function vn4:decor/orphan
+execute as @e[type=minecraft:interaction,tag=vn_jb] at @s unless block ~ ~ ~ #vn4:decor run function vn4:decor/orphan

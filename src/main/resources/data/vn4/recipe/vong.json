@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ABA",
+  " B ",
+  "B B"
+ ],
+ "key": {
+  "A": "minecraft:stick",
+  "B": "minecraft:string"
+ },
+ "result": {
+  "id": "vn4:vong",
+  "count": 1
+ }
+}

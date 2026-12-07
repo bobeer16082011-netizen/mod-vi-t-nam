@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "A B",
+  "   ",
+  "B B"
+ ],
+ "key": {
+  "A": "minecraft:bowl",
+  "B": "minecraft:clay_ball"
+ },
+ "result": {
+  "id": "vn4:am_chen",
+  "count": 1
+ }
+}
