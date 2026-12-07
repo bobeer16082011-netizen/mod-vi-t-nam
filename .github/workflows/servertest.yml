@@ -100,6 +100,20 @@ jobs:
               "setblock 18 100 0 minecraft:air" \
               "function vn4:second" \
               "execute unless entity @e[tag=vn_t_den_dau] run say TEST_LAMP_REMOVED_OK" \
+              "setblock 19 100 0 minecraft:oak_log" \
+              "setblock 21 100 0 minecraft:birch_log[axis=y]" \
+              "execute if block 20 100 0 vn4:vong[post_l=false,post_r=false] run say TEST_POSTS_GONE_OK" \
+              "function vn4:second" \
+              "execute positioned 20 100 0 if entity @e[type=minecraft:interaction,tag=vn_t_vong,distance=..2] run say TEST_HAMMOCK_KEEP_OK" \
+              "setblock 19 100 0 minecraft:air" \
+              "execute if block 20 100 0 vn4:vong[post_l=true,post_r=false] run say TEST_POST_BACK_OK" \
+              "setblock 20 100 8 vn4:vong[facing=east]" \
+              "setblock 20 100 9 minecraft:oak_log" \
+              "execute if block 20 100 8 vn4:vong[facing=east,post_l=true,post_r=false] run say TEST_POST_ROT_OK" \
+              "execute positioned 20 100 8 if entity @e[type=minecraft:interaction,tag=vn_t_vong,distance=..2] run say TEST_HAMMOCK2_KEEP_OK" \
+              "setblock 20 100 8 minecraft:air destroy" \
+              "function vn4:second" \
+              "execute positioned 20 100 8 unless entity @e[type=minecraft:interaction,tag=vn_t_vong,distance=..2] run say TEST_HAMMOCK2_REMOVED_OK" \
               "list" ; do
               echo "$c"
               sleep 2

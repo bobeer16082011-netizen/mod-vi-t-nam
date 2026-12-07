@@ -29,6 +29,9 @@ SKIP = {"lich"}
 # co hinh dong do datapack doi lien tuc -> giu item_display, khoi trong suot
 DISPLAY_IDS = {"noi_nau", "noi_dat", "noi_lau", "den_dau", "ban_tho"}
 
+# vong: cot (8 phan tu dau) tach rieng, an di khi ben canh la go (xem HammockBlock.java)
+HAMMOCKS = {"vong", "vong_xanh", "vong_hoa", "vong_la", "vong_luoi"}
+
 # cong thuc xep hinh viet tay (uu tien hon cong thuc tu dong)
 RECIPES = {
     "cay_dao": ("shapeless", ["minecraft:cherry_sapling", "minecraft:flower_pot"]),
@@ -241,18 +244,35 @@ def main():
                     d = os.path.join(RES, f"assets/{NS}/textures/block/{base}{ext}")
                     os.makedirs(os.path.dirname(d), exist_ok=True)
                     shutil.copyfile(s, d)
-        if mode == 1:
+        if pid in HAMMOCKS:
+            assert mode == 1, pid
+            pl, pr, body = els[0:4], els[4:8], els[8:]
+            assert all(e["to"][0] < -9 for e in pl) and all(e["from"][0] > 26 for e in pr), pid
+            assert all(-12 < e["from"][0] and e["to"][0] < 28 for e in body), pid
+            for suffix, part in (("", body), ("_pl", pl), ("_pr", pr)):
+                jw(os.path.join(RES, f"assets/{NS}/models/block/{pid}{suffix}.json"),
+                   {"parent": "minecraft:block/block", "textures": tex, "elements": part})
+            parts = []
+            for fc, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+                for suffix, extra in (("", {}), ("_pl", {"post_l": "true"}), ("_pr", {"post_r": "true"})):
+                    ap = {"model": f"{NS}:block/{pid}{suffix}"}
+                    if y:
+                        ap["y"] = y
+                    parts.append({"when": dict({"facing": fc}, **extra), "apply": ap})
+            jw(os.path.join(RES, f"assets/{NS}/blockstates/{pid}.json"), {"multipart": parts})
+            bm = None
+        elif mode == 1:
             bm = {"parent": "minecraft:block/block", "textures": tex, "elements": els}
         else:
             bm = {"textures": {"particle": tex.get("particle") or list(tex.values())[0]}}
-        jw(os.path.join(RES, f"assets/{NS}/models/block/{pid}.json"), bm)
-
-        jw(os.path.join(RES, f"assets/{NS}/blockstates/{pid}.json"), {"variants": {
-            "facing=north": {"model": f"{NS}:block/{pid}"},
-            "facing=east": {"model": f"{NS}:block/{pid}", "y": 90},
-            "facing=south": {"model": f"{NS}:block/{pid}", "y": 180},
-            "facing=west": {"model": f"{NS}:block/{pid}", "y": 270},
-        }})
+        if bm is not None:
+            jw(os.path.join(RES, f"assets/{NS}/models/block/{pid}.json"), bm)
+            jw(os.path.join(RES, f"assets/{NS}/blockstates/{pid}.json"), {"variants": {
+                "facing=north": {"model": f"{NS}:block/{pid}"},
+                "facing=east": {"model": f"{NS}:block/{pid}", "y": 90},
+                "facing=south": {"model": f"{NS}:block/{pid}", "y": 180},
+                "facing=west": {"model": f"{NS}:block/{pid}", "y": 270},
+            }})
 
         icon = cases[pid + "_i"]
         assert os.path.exists(os.path.join(RES, f"assets/{NS}/models/{icon.split(':')[1]}.json")), (pid, icon)

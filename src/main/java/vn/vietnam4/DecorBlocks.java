@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -26,6 +27,9 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public final class DecorBlocks {
     public static final List<Item> ITEMS = new ArrayList<>();
 
+    /** Các loại võng: có cột, cột biến mất khi buộc vào gỗ (xem HammockBlock). */
+    private static final Set<String> HAMMOCKS = Set.of("vong", "vong_xanh", "vong_hoa", "vong_la", "vong_luoi");
+
     private DecorBlocks() {}
 
     public static void init() {
@@ -35,7 +39,9 @@ public final class DecorBlocks {
             ResourceKey<Item> ikey = ResourceKey.create(Registries.ITEM, id);
             BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
                     .setId(bkey).strength(0.6f).sound(SoundType.WOOD).noOcclusion();
-            Block block = Registry.register(BuiltInRegistries.BLOCK, id, new DecorBlock(props, shapes(e), e.id(), e.mode() == 2));
+            Block block = Registry.register(BuiltInRegistries.BLOCK, id, HAMMOCKS.contains(e.id())
+                    ? new HammockBlock(props, shapes(e), e.id())
+                    : new DecorBlock(props, shapes(e), e.id(), e.mode() == 2));
             Item item = Registry.register(BuiltInRegistries.ITEM, id,
                     new BlockItem(block, new Item.Properties().setId(ikey).useBlockDescriptionPrefix()));
             ITEMS.add(item);

@@ -71,7 +71,8 @@ public class DecorBlock extends HorizontalDirectionalBlock {
     @Override
     protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
         super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
-        if (bridgeId != null) {
+        // đổi trạng thái (vd. võng hiện/ẩn cột) không phải là bị phá: khối vẫn còn thì giữ thực thể
+        if (bridgeId != null && !level.getBlockState(pos).is(this)) {
             run(level, pos, "function vn4:jb/removed");
         }
     }
