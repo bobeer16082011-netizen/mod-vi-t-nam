@@ -86,8 +86,21 @@
    {
     "when": "rau_thom_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/rau_thom_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/rau_thom_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/rau_thom"
+     }
     }
    }
   ],

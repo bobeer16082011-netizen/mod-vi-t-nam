@@ -14,8 +14,21 @@
    {
     "when": "li_xi_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/li_xi_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/li_xi_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/li_xi"
+     }
     }
    },
    {
@@ -42,8 +55,21 @@
    {
     "when": "am_chen_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/am_chen_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/am_chen_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/am_chen"
+     }
     }
    },
    {
@@ -56,8 +82,21 @@
    {
     "when": "banh_chung_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_chung_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_chung_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_chung"
+     }
     }
    },
    {
@@ -70,8 +109,21 @@
    {
     "when": "banh_trung_thu_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_trung_thu_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_trung_thu_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_trung_thu"
+     }
     }
    },
    {
@@ -84,8 +136,21 @@
    {
     "when": "canh_dao_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/canh_dao_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/canh_dao_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/canh_dao"
+     }
     }
    },
    {
@@ -98,8 +163,21 @@
    {
     "when": "canh_mai_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/canh_mai_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/canh_mai_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/canh_mai"
+     }
     }
    },
    {
@@ -112,8 +190,21 @@
    {
     "when": "cau_doi_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/cau_doi_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/cau_doi_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/cau_doi"
+     }
     }
    },
    {
@@ -126,8 +217,21 @@
    {
     "when": "co_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/co_stand_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/co_stand_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/co_stand"
+     }
     }
    },
    {
@@ -140,8 +244,21 @@
    {
     "when": "den_dau_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/den_dau_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/den_dau_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/den_dau"
+     }
     }
    },
    {
@@ -154,8 +271,21 @@
    {
     "when": "ghe_dau_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/ghe_dau_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/ghe_dau_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/ghe_dau"
+     }
     }
    },
    {
@@ -168,8 +298,21 @@
    {
     "when": "lich_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/lich_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/lich_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/lich"
+     }
     }
    },
    {
@@ -182,8 +325,21 @@
    {
     "when": "mam_ngu_qua_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/mam_ngu_qua_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/mam_ngu_qua_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/mam_ngu_qua"
+     }
     }
    },
    {
@@ -196,8 +352,21 @@
    {
     "when": "noi_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/noi_dat_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/noi_dat_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/noi_dat"
+     }
     }
    },
    {
@@ -210,8 +379,21 @@
    {
     "when": "pho_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/pho_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/pho_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/pho"
+     }
     }
    },
    {
@@ -224,8 +406,21 @@
    {
     "when": "ro_tre_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/ro_tre_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/ro_tre_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/ro_tre"
+     }
     }
    },
    {
@@ -238,8 +433,21 @@
    {
     "when": "trong_ech_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/trong_ech_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/trong_ech_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/trong_ech"
+     }
     }
    },
    {
@@ -252,8 +460,21 @@
    {
     "when": "ban_tra_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/ban_tra_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/ban_tra_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/ban_tra"
+     }
     }
    },
    {
@@ -266,8 +487,21 @@
    {
     "when": "mam_com_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/mam_com_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/mam_com_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/mam_com"
+     }
     }
    },
    {
@@ -280,8 +514,21 @@
    {
     "when": "ghe_tua_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/ghe_tua_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/ghe_tua_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/ghe_tua"
+     }
     }
    },
    {
@@ -294,8 +541,21 @@
    {
     "when": "ban_tho_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/ban_tho_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/ban_tho_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/ban_tho"
+     }
     }
    },
    {
@@ -308,8 +568,21 @@
    {
     "when": "vong_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/vong_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/vong_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/vong"
+     }
     }
    },
    {
@@ -322,8 +595,21 @@
    {
     "when": "vong_xanh_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/vong_xanh_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/vong_xanh_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/vong_xanh"
+     }
     }
    },
    {
@@ -336,8 +622,21 @@
    {
     "when": "vong_hoa_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/vong_hoa_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/vong_hoa_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/vong_hoa"
+     }
     }
    },
    {
@@ -350,8 +649,21 @@
    {
     "when": "vong_la_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/vong_la_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/vong_la_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/vong_la"
+     }
     }
    },
    {
@@ -364,8 +676,21 @@
    {
     "when": "vong_luoi_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/vong_luoi_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/vong_luoi_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/vong_luoi"
+     }
     }
    },
    {
@@ -378,8 +703,21 @@
    {
     "when": "bo_ban_ghe_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/bo_ban_ghe_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/bo_ban_ghe_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/bo_ban_ghe"
+     }
     }
    },
    {
@@ -392,8 +730,21 @@
    {
     "when": "tho_ngoc_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/tho_ngoc_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/tho_ngoc_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/tho_ngoc"
+     }
     }
    },
    {
@@ -406,8 +757,21 @@
    {
     "when": "banh_mi_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_mi_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_mi_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_mi"
+     }
     }
    },
    {
@@ -420,8 +784,21 @@
    {
     "when": "banh_tro_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_tro_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_tro_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_tro"
+     }
     }
    },
    {
@@ -434,8 +811,21 @@
    {
     "when": "nem_ran_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/nem_ran_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/nem_ran_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/nem_ran"
+     }
     }
    },
    {
@@ -448,8 +838,21 @@
    {
     "when": "com_tam_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/com_tam_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/com_tam_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/com_tam"
+     }
     }
    },
    {
@@ -462,8 +865,21 @@
    {
     "when": "banh_xeo_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_xeo_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_xeo_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_xeo"
+     }
     }
    },
    {
@@ -476,8 +892,21 @@
    {
     "when": "ca_phe_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/ca_phe_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/ca_phe_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/ca_phe"
+     }
     }
    },
    {
@@ -490,8 +919,21 @@
    {
     "when": "ruou_nep_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/ruou_nep_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/ruou_nep_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/ruou_nep"
+     }
     }
    },
    {
@@ -504,8 +946,21 @@
    {
     "when": "nuoc_mia_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/nuoc_mia_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/nuoc_mia_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/nuoc_mia"
+     }
     }
    },
    {
@@ -518,8 +973,21 @@
    {
     "when": "ca_kho_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/ca_kho_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/ca_kho_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/ca_kho"
+     }
     }
    },
    {
@@ -532,8 +1000,21 @@
    {
     "when": "bun_cha_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/bun_cha_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/bun_cha_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/bun_cha"
+     }
     }
    },
    {
@@ -546,8 +1027,21 @@
    {
     "when": "xoi_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/xoi_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/xoi_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/xoi"
+     }
     }
    },
    {
@@ -560,8 +1054,21 @@
    {
     "when": "goi_cuon_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/goi_cuon_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/goi_cuon_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/goi_cuon"
+     }
     }
    },
    {
@@ -574,8 +1081,21 @@
    {
     "when": "thit_dong_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/thit_dong_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/thit_dong_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/thit_dong"
+     }
     }
    },
    {
@@ -588,8 +1108,21 @@
    {
     "when": "gio_cha_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/gio_cha_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/gio_cha_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/gio_cha"
+     }
     }
    },
    {
@@ -602,8 +1135,21 @@
    {
     "when": "mut_tet_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/mut_tet_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/mut_tet_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/mut_tet"
+     }
     }
    },
    {
@@ -616,8 +1162,21 @@
    {
     "when": "bun_bo_hue_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/bun_bo_hue_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/bun_bo_hue_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/bun_bo_hue"
+     }
     }
    },
    {
@@ -630,8 +1189,21 @@
    {
     "when": "banh_cuon_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_cuon_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_cuon_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_cuon"
+     }
     }
    },
    {
@@ -644,8 +1216,21 @@
    {
     "when": "cao_lau_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/cao_lau_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/cao_lau_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/cao_lau"
+     }
     }
    },
    {
@@ -658,8 +1243,21 @@
    {
     "when": "che_ba_mau_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/che_ba_mau_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/che_ba_mau_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/che_ba_mau"
+     }
     }
    },
    {
@@ -672,8 +1270,21 @@
    {
     "when": "banh_flan_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_flan_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_flan_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_flan"
+     }
     }
    },
    {
@@ -686,8 +1297,21 @@
    {
     "when": "banh_day_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_day_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_day_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_day"
+     }
     }
    },
    {
@@ -700,8 +1324,21 @@
    {
     "when": "suong_sao_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/suong_sao_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/suong_sao_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/suong_sao"
+     }
     }
    },
    {
@@ -714,8 +1351,21 @@
    {
     "when": "com_xanh_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/com_xanh_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/com_xanh_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/com_xanh"
+     }
     }
    },
    {
@@ -728,8 +1378,21 @@
    {
     "when": "khoai_nuong_dat_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/khoai_nuong_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/khoai_nuong_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/khoai_nuong"
+     }
     }
    },
    {
@@ -742,8 +1405,21 @@
    {
     "when": "ban_che_tao_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/ban_che_tao_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/ban_che_tao_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/ban_che_tao"
+     }
     }
    },
    {
@@ -756,8 +1432,21 @@
    {
     "when": "cui_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/cui_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/cui_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/cui"
+     }
     }
    },
    {
@@ -770,8 +1459,21 @@
    {
     "when": "chu_phuc_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/chu_phuc_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/chu_phuc_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/chu_phuc"
+     }
     }
    },
    {
@@ -784,8 +1486,21 @@
    {
     "when": "chu_loc_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/chu_loc_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/chu_loc_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/chu_loc"
+     }
     }
    },
    {
@@ -798,8 +1513,21 @@
    {
     "when": "chu_tho_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/chu_tho_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/chu_tho_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/chu_tho"
+     }
     }
    },
    {
@@ -812,8 +1540,21 @@
    {
     "when": "cay_dao_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/cay_dao_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/cay_dao_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/cay_dao"
+     }
     }
    },
    {
@@ -826,8 +1567,21 @@
    {
     "when": "cay_mai_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/cay_mai_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/cay_mai_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/cay_mai"
+     }
     }
    },
    {
@@ -840,8 +1594,21 @@
    {
     "when": "noi_nau_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/noi_nau_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/noi_nau_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/noi_nau"
+     }
     }
    },
    {
@@ -854,8 +1621,21 @@
    {
     "when": "noi_lau_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/noi_lau_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/noi_lau_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/noi_lau"
+     }
     }
    },
    {
@@ -1330,8 +2110,21 @@
    {
     "when": "pho_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/pho_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/pho_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/pho_song"
+     }
     }
    },
    {
@@ -1344,8 +2137,21 @@
    {
     "when": "banh_mi_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_mi_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_mi_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_mi_song"
+     }
     }
    },
    {
@@ -1358,8 +2164,21 @@
    {
     "when": "banh_chung_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_chung_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_chung_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_chung_song"
+     }
     }
    },
    {
@@ -1372,8 +2191,21 @@
    {
     "when": "banh_tro_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_tro_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_tro_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_tro_song"
+     }
     }
    },
    {
@@ -1386,8 +2218,21 @@
    {
     "when": "banh_trung_thu_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_trung_thu_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_trung_thu_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_trung_thu_song"
+     }
     }
    },
    {
@@ -1400,8 +2245,21 @@
    {
     "when": "ca_phe_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/ca_phe_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/ca_phe_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/ca_phe_song"
+     }
     }
    },
    {
@@ -1414,8 +2272,21 @@
    {
     "when": "ruou_nep_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/ruou_nep_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/ruou_nep_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/ruou_nep_song"
+     }
     }
    },
    {
@@ -1428,8 +2299,21 @@
    {
     "when": "nem_ran_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/nem_ran_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/nem_ran_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/nem_ran_song"
+     }
     }
    },
    {
@@ -1442,8 +2326,21 @@
    {
     "when": "com_tam_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/com_tam_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/com_tam_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/com_tam_song"
+     }
     }
    },
    {
@@ -1456,8 +2353,21 @@
    {
     "when": "nuoc_mia_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/nuoc_mia_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/nuoc_mia_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/nuoc_mia_song"
+     }
     }
    },
    {
@@ -1470,8 +2380,21 @@
    {
     "when": "banh_xeo_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_xeo_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_xeo_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_xeo_song"
+     }
     }
    },
    {
@@ -1484,8 +2407,21 @@
    {
     "when": "bun_cha_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/bun_cha_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/bun_cha_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/bun_cha_song"
+     }
     }
    },
    {
@@ -1498,8 +2434,21 @@
    {
     "when": "xoi_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/xoi_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/xoi_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/xoi_song"
+     }
     }
    },
    {
@@ -1512,8 +2461,21 @@
    {
     "when": "goi_cuon_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/goi_cuon_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/goi_cuon_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/goi_cuon_song"
+     }
     }
    },
    {
@@ -1526,8 +2488,21 @@
    {
     "when": "thit_dong_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/thit_dong_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/thit_dong_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/thit_dong_song"
+     }
     }
    },
    {
@@ -1540,8 +2515,21 @@
    {
     "when": "gio_cha_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/gio_cha_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/gio_cha_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/gio_cha_song"
+     }
     }
    },
    {
@@ -1554,8 +2542,21 @@
    {
     "when": "mut_tet_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/mut_tet_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/mut_tet_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/mut_tet_song"
+     }
     }
    },
    {
@@ -1568,8 +2569,21 @@
    {
     "when": "bun_bo_hue_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/bun_bo_hue_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/bun_bo_hue_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/bun_bo_hue_song"
+     }
     }
    },
    {
@@ -1582,8 +2596,21 @@
    {
     "when": "banh_cuon_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_cuon_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_cuon_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_cuon_song"
+     }
     }
    },
    {
@@ -1596,8 +2623,21 @@
    {
     "when": "cao_lau_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/cao_lau_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/cao_lau_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/cao_lau_song"
+     }
     }
    },
    {
@@ -1610,8 +2650,21 @@
    {
     "when": "che_ba_mau_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/che_ba_mau_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/che_ba_mau_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/che_ba_mau_song"
+     }
     }
    },
    {
@@ -1624,8 +2677,21 @@
    {
     "when": "banh_flan_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_flan_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_flan_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_flan_song"
+     }
     }
    },
    {
@@ -1638,8 +2704,21 @@
    {
     "when": "banh_day_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/banh_day_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/banh_day_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/banh_day_song"
+     }
     }
    },
    {
@@ -1652,8 +2731,21 @@
    {
     "when": "suong_sao_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/suong_sao_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/suong_sao_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/suong_sao_song"
+     }
     }
    },
    {
@@ -1666,8 +2758,21 @@
    {
     "when": "com_xanh_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/com_xanh_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/com_xanh_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/com_xanh_song"
+     }
     }
    },
    {
@@ -1680,8 +2785,21 @@
    {
     "when": "khoai_nuong_song_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/khoai_nuong_song_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/khoai_nuong_song_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/khoai_nuong_song"
+     }
     }
    },
    {

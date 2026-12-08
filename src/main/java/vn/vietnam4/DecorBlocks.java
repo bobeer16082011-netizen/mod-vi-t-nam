@@ -2,9 +2,9 @@ package vn.vietnam4;
 
 import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -26,22 +26,43 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /** Đăng ký các khối trang trí thật (danh sách nằm trong Decor.java do tools/gen_decor.py sinh). */
 public final class DecorBlocks {
     public static final List<Item> ITEMS = new ArrayList<>();
-
-    /** Các loại võng: có cột, cột biến mất khi buộc vào gỗ (xem HammockBlock). */
-    private static final Set<String> HAMMOCKS = Set.of("vong", "vong_xanh", "vong_hoa", "vong_la", "vong_luoi");
+    /** id → khối, để các khối khác (vd. nồi lẩu thành nồi đất) tìm nhau. */
+    public static final Map<String, Block> BLOCKS = new HashMap<>();
 
     private DecorBlocks() {}
+
+    private static BlockBehaviour.Properties base(ResourceKey<Block> key) {
+        return BlockBehaviour.Properties.of().setId(key).strength(0.6f).sound(SoundType.WOOD).noOcclusion();
+    }
+
+    private static Block make(Decor.Entry e, ResourceKey<Block> key) {
+        Map<Direction, VoxelShape> sh = shapes(e);
+        BlockBehaviour.Properties props = base(key);
+        return switch (e.id()) {
+            case "ghe_dau" -> new SeatBlock(props, sh, 0.72);
+            case "ghe_tua" -> new SeatBlock(props, sh, 0.65);
+            case "bo_ban_ghe" -> new StoolBlock(props, sh);
+            case "vong", "vong_xanh", "vong_hoa", "vong_la", "vong_luoi" -> new HammockBlock(props, sh);
+            case "den_dau" -> new LampBlock(props.lightLevel(s -> s.getValue(LampBlock.LIT) ? 14 : 0), sh);
+            case "ban_tho" -> new AltarBlock(props, sh);
+            case "ban_tra", "am_chen" -> new PerkBlock(props, sh, PerkBlock.Kind.TEA);
+            case "mam_com" -> new PerkBlock(props, sh, PerkBlock.Kind.MEAL);
+            case "tho_ngoc" -> new PerkBlock(props, sh, PerkBlock.Kind.RABBIT);
+            case "trong_ech" -> new PerkBlock(props, sh, PerkBlock.Kind.DRUM);
+            case "noi_nau" -> new PotBlock(props, sh, PotBlock.Kind.NAU);
+            case "noi_dat" -> new PotBlock(props, sh, PotBlock.Kind.DAT);
+            case "noi_lau" -> new PotBlock(props, sh, PotBlock.Kind.LAU);
+            default -> new DecorBlock(props, sh);
+        };
+    }
 
     public static void init() {
         for (Decor.Entry e : Decor.LIST) {
             Identifier id = VietNam.id(e.id());
             ResourceKey<Block> bkey = ResourceKey.create(Registries.BLOCK, id);
             ResourceKey<Item> ikey = ResourceKey.create(Registries.ITEM, id);
-            BlockBehaviour.Properties props = BlockBehaviour.Properties.of()
-                    .setId(bkey).strength(0.6f).sound(SoundType.WOOD).noOcclusion();
-            Block block = Registry.register(BuiltInRegistries.BLOCK, id, HAMMOCKS.contains(e.id())
-                    ? new HammockBlock(props, shapes(e), e.id())
-                    : new DecorBlock(props, shapes(e), e.id(), e.mode() == 2));
+            Block block = Registry.register(BuiltInRegistries.BLOCK, id, make(e, bkey));
+            BLOCKS.put(e.id(), block);
             Item item = Registry.register(BuiltInRegistries.ITEM, id,
                     new BlockItem(block, new Item.Properties().setId(ikey).useBlockDescriptionPrefix()));
             ITEMS.add(item);

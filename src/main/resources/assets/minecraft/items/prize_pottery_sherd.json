@@ -86,8 +86,21 @@
    {
     "when": "soi_bun_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/soi_bun_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/soi_bun_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/soi_bun"
+     }
     }
    }
   ],

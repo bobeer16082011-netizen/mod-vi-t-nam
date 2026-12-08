@@ -86,8 +86,21 @@
    {
     "when": "gao_nep_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/gao_nep_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/gao_nep_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/gao_nep"
+     }
     }
    }
   ],

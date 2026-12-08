@@ -14,8 +14,21 @@
    {
     "when": "so_tay_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/so_tay_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/so_tay_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/so_tay"
+     }
     }
    }
   ],

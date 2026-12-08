@@ -1,19 +1,129 @@
 {
- "variants": {
-  "facing=north": {
-   "model": "vn4:block/noi_dat"
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "dish": "0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26"
+   },
+   "apply": {
+    "model": "vn4:block/noi_dat"
+   }
   },
-  "facing=east": {
-   "model": "vn4:block/noi_dat",
-   "y": 90
+  {
+   "when": {
+    "facing": "east",
+    "dish": "0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26"
+   },
+   "apply": {
+    "model": "vn4:block/noi_dat",
+    "y": 90
+   }
   },
-  "facing=south": {
-   "model": "vn4:block/noi_dat",
-   "y": 180
+  {
+   "when": {
+    "facing": "south",
+    "dish": "0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26"
+   },
+   "apply": {
+    "model": "vn4:block/noi_dat",
+    "y": 180
+   }
   },
-  "facing=west": {
-   "model": "vn4:block/noi_dat",
-   "y": 270
+  {
+   "when": {
+    "facing": "west",
+    "dish": "0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26"
+   },
+   "apply": {
+    "model": "vn4:block/noi_dat",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "27",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_dat_soi"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "27",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_dat_soi",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "27",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_dat_soi",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "27",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_dat_soi",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "27",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_dat_xong"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "27",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_dat_xong",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "27",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_dat_xong",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "27",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_dat_xong",
+    "y": 270
+   }
   }
- }
+ ]
 }

@@ -1,0 +1,218 @@
+package vn.vietnam4;
+
+import java.util.Map;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/**
+ * Nồi nấu (noi_nau), nồi đất (noi_dat) và nồi lẩu (noi_lau), hoàn toàn bằng khối Java, không thực thể.
+ * Trạng thái nồi: DISH = món đang nấu (0 = trống), READY = đã chín chờ lấy, PORTIONS = số phần.
+ * Chọn món vẫn qua bảng chọn của datapack (function vn4:pot/fresh), nấu qua lệnh /vn4 pot.
+ */
+public class PotBlock extends DecorBlock {
+    public enum Kind { NAU, DAT, LAU }
+
+    public static final IntegerProperty DISH = IntegerProperty.create("dish", 0, 27);
+    public static final BooleanProperty READY = BooleanProperty.create("ready");
+    public static final IntegerProperty PORTIONS = IntegerProperty.create("portions", 0, 8);
+
+    private static final int LAU_PORTIONS = 6;
+
+    private final Kind kind;
+
+    public PotBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes, Kind kind) {
+        super(props, shapes);
+        this.kind = kind;
+        this.registerDefaultState(this.defaultBlockState().setValue(DISH, 0).setValue(READY, false)
+                .setValue(PORTIONS, kind == Kind.LAU ? LAU_PORTIONS : 0));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(DISH, READY, PORTIONS);
+    }
+
+    private boolean holdsDish(BlockState s) {
+        return kind != Kind.LAU && s.getValue(DISH) > 0;
+    }
+
+    // ---- bấm vào nồi ----
+
+    private static boolean isFish(ItemStack stack) {
+        return stack.is(h -> h.is(ItemTags.FISHES)) && !stack.hasNonDefault(DataComponents.CUSTOM_MODEL_DATA);
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          InteractionHand hand, BlockHitResult hit) {
+        if (kind == Kind.DAT && state.getValue(DISH) == 0 && isFish(stack)) {
+            if (!(level instanceof ServerLevel sl)) {
+                return InteractionResult.SUCCESS;
+            }
+            boolean free = player.hasInfiniteMaterials();
+            if (stack.getCount() >= 2) {
+                if (!free) {
+                    stack.shrink(2);
+                }
+                toHotpot(sl, pos, state, player);
+            } else {
+                if (!free) {
+                    stack.shrink(1);
+                }
+                startKho(sl, pos, state, player);
+            }
+            return InteractionResult.SUCCESS_SERVER;
+        }
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) {
+            return InteractionResult.SUCCESS;
+        }
+        if (kind == Kind.LAU) {
+            eatHotpot(sl, sp, pos, state);
+            return InteractionResult.SUCCESS_SERVER;
+        }
+        if (state.getValue(DISH) == 0) {
+            if (kind == Kind.NAU) {
+                Fx.runAs(sl, sp, "function vn4:pot/fresh");
+            } else {
+                Fx.bar(sp, "Cầm 1 con cá bất kỳ trên tay để kho Cá kho tộ, hoặc cầm 2 con để làm Nồi lẩu", ChatFormatting.GOLD);
+            }
+        } else if (!state.getValue(READY)) {
+            Fx.bar(sp, "Món đang nấu, đợi một lát nhé...", ChatFormatting.GRAY);
+        } else {
+            collect(sl, sp, pos, state);
+        }
+        return InteractionResult.SUCCESS_SERVER;
+    }
+
+    // ---- nấu xong, lấy món ----
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!holdsDish(state) || state.getValue(READY)) {
+            return;
+        }
+        level.setBlock(pos, state.setValue(READY, true), 3);
+        Fx.sound(level, pos, SoundEvents.NOTE_BLOCK_BELL, 1.0f, 1.2f);
+        Fx.particles(level, ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 8, 0.3, 0.0);
+        for (ServerPlayer p : level.players()) {
+            if (p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 100.0) {
+                Fx.say(p, "Món đã chín! Chuột phải vào nồi để lấy món.", ChatFormatting.GREEN);
+            }
+        }
+    }
+
+    private void collect(ServerLevel level, ServerPlayer sp, BlockPos pos, BlockState state) {
+        Dishes.Dish d = Dishes.byIdx(state.getValue(DISH));
+        int n = Math.max(1, state.getValue(PORTIONS));
+        level.setBlock(pos, state.setValue(DISH, 0).setValue(READY, false).setValue(PORTIONS, 0), 3);
+        if (d == null) {
+            return;
+        }
+        Fx.say(sp, "Bạn nhận được " + n + " phần " + d.name() + ". Chúc ngon miệng!", ChatFormatting.GREEN);
+        for (int i = 0; i < n; i++) {
+            Fx.runAs(level, sp, "function vn4:item/" + d.id());
+        }
+        Fx.sound(level, pos, SoundEvents.NOTE_BLOCK_CHIME, 1.0f, 1.2f);
+    }
+
+    /** Bắt đầu nấu một món ở nồi này (dùng bởi /vn4 pot begin). */
+    static void begin(ServerLevel level, BlockPos pos, BlockState state, Dishes.Dish d, int n) {
+        level.setBlock(pos, state.setValue(DISH, d.idx()).setValue(READY, false).setValue(PORTIONS, n), 3);
+        level.scheduleTick(pos, state.getBlock(), d.secs() * 20);
+        Fx.sound(level, pos, SoundEvents.BREWING_STAND_BREW, 1.0f, 1.0f);
+        Fx.particles(level, ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.2, 0.02);
+    }
+
+    private void startKho(ServerLevel level, BlockPos pos, BlockState state, Player p) {
+        begin(level, pos, state, Dishes.byId("ca_kho"), 1);
+        Fx.say(p, "Bạn bỏ 1 con cá vào Nồi đất để kho Cá kho tộ, chín sau 10 giây.", ChatFormatting.YELLOW);
+    }
+
+    private void toHotpot(ServerLevel level, BlockPos pos, BlockState state, Player p) {
+        Block lau = DecorBlocks.BLOCKS.get("noi_lau");
+        level.setBlock(pos, lau.defaultBlockState().setValue(FACING, state.getValue(FACING)), 3);
+        Fx.sound(level, pos, SoundEvents.BREWING_STAND_BREW, 1.0f, 1.0f);
+        Fx.particles(level, ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 10, 0.25, 0.02);
+        Fx.say(p, "Bạn bỏ 2 con cá vào Nồi đất: thành Nồi lẩu (6 suất). Chuột phải để ăn.", ChatFormatting.GOLD);
+    }
+
+    private void eatHotpot(ServerLevel level, ServerPlayer sp, BlockPos pos, BlockState state) {
+        int left = state.getValue(PORTIONS);
+        if (left <= 0) {
+            level.setBlock(pos, DecorBlocks.BLOCKS.get("noi_dat").defaultBlockState().setValue(FACING, state.getValue(FACING)), 3);
+            return;
+        }
+        if (!Cooldowns.use(level, sp, "lau", 3)) {
+            return;
+        }
+        left--;
+        sp.addEffect(new MobEffectInstance(MobEffects.SATURATION, 20, 0));
+        sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0));
+        Fx.sound(level, pos, SoundEvents.GENERIC_EAT, 1.0f, 1.0f);
+        Fx.bar(sp, "Bạn ăn lẩu nóng hổi · còn " + left + " suất", ChatFormatting.GOLD);
+        if (left <= 0) {
+            level.setBlock(pos, DecorBlocks.BLOCKS.get("noi_dat").defaultBlockState().setValue(FACING, state.getValue(FACING)), 3);
+            Fx.say(sp, "Nồi lẩu đã hết sạch, nồi trở lại thành Nồi đất.", ChatFormatting.GRAY);
+        } else {
+            level.setBlock(pos, state.setValue(PORTIONS, left), 3);
+        }
+    }
+
+    // ---- phá nồi, hiệu ứng ----
+
+    @Override
+    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        if (holdsDish(state)) {
+            return 0.0f;
+        }
+        return super.getDestroyProgress(state, player, level, pos);
+    }
+
+    @Override
+    protected void attack(BlockState state, Level level, BlockPos pos, Player player) {
+        if (holdsDish(state) && !level.isClientSide() && !player.isCreative()) {
+            Fx.bar(player, "Nồi đang có món bên trong: nấu xong và lấy món ra rồi mới nhặt nồi được", ChatFormatting.RED);
+        }
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        boolean steam = kind == Kind.LAU ? state.getValue(PORTIONS) > 0 : holdsDish(state) && !state.getValue(READY);
+        if (steam && random.nextInt(3) == 0) {
+            level.addParticle(ParticleTypes.CLOUD,
+                    pos.getX() + 0.3 + random.nextDouble() * 0.4, pos.getY() + 1.1, pos.getZ() + 0.3 + random.nextDouble() * 0.4,
+                    0.0, 0.02, 0.0);
+        }
+    }
+}

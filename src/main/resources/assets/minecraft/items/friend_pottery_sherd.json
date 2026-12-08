@@ -14,8 +14,21 @@
    {
     "when": "co_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/co_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/co_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/co"
+     }
     }
    }
   ],

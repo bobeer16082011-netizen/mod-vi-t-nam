@@ -86,8 +86,21 @@
    {
     "when": "bot_gao_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/bot_gao_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/bot_gao_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/bot_gao"
+     }
     }
    }
   ],

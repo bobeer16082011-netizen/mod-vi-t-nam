@@ -1,18 +1,33 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,lit=true": {
    "model": "vn4:block/den_dau"
   },
-  "facing=east": {
+  "facing=east,lit=true": {
    "model": "vn4:block/den_dau",
    "y": 90
   },
-  "facing=south": {
+  "facing=south,lit=true": {
    "model": "vn4:block/den_dau",
    "y": 180
   },
-  "facing=west": {
+  "facing=west,lit=true": {
    "model": "vn4:block/den_dau",
+   "y": 270
+  },
+  "facing=north,lit=false": {
+   "model": "vn4:block/den_dau_tat"
+  },
+  "facing=east,lit=false": {
+   "model": "vn4:block/den_dau_tat",
+   "y": 90
+  },
+  "facing=south,lit=false": {
+   "model": "vn4:block/den_dau_tat",
+   "y": 180
+  },
+  "facing=west,lit=false": {
+   "model": "vn4:block/den_dau_tat",
    "y": 270
   }
  }

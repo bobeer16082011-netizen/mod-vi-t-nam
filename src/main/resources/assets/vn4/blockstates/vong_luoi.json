@@ -10,48 +10,10 @@
   },
   {
    "when": {
-    "facing": "north",
-    "post_l": "true"
-   },
-   "apply": {
-    "model": "vn4:block/vong_luoi_pl"
-   }
-  },
-  {
-   "when": {
-    "facing": "north",
-    "post_r": "true"
-   },
-   "apply": {
-    "model": "vn4:block/vong_luoi_pr"
-   }
-  },
-  {
-   "when": {
     "facing": "east"
    },
    "apply": {
     "model": "vn4:block/vong_luoi",
-    "y": 90
-   }
-  },
-  {
-   "when": {
-    "facing": "east",
-    "post_l": "true"
-   },
-   "apply": {
-    "model": "vn4:block/vong_luoi_pl",
-    "y": 90
-   }
-  },
-  {
-   "when": {
-    "facing": "east",
-    "post_r": "true"
-   },
-   "apply": {
-    "model": "vn4:block/vong_luoi_pr",
     "y": 90
    }
   },
@@ -66,31 +28,40 @@
   },
   {
    "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "vn4:block/vong_luoi",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "post_l": "true"
+   },
+   "apply": {
+    "model": "vn4:block/vong_luoi_pl"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "post_l": "true"
+   },
+   "apply": {
+    "model": "vn4:block/vong_luoi_pl",
+    "y": 90
+   }
+  },
+  {
+   "when": {
     "facing": "south",
     "post_l": "true"
    },
    "apply": {
     "model": "vn4:block/vong_luoi_pl",
     "y": 180
-   }
-  },
-  {
-   "when": {
-    "facing": "south",
-    "post_r": "true"
-   },
-   "apply": {
-    "model": "vn4:block/vong_luoi_pr",
-    "y": 180
-   }
-  },
-  {
-   "when": {
-    "facing": "west"
-   },
-   "apply": {
-    "model": "vn4:block/vong_luoi",
-    "y": 270
    }
   },
   {
@@ -101,6 +72,35 @@
    "apply": {
     "model": "vn4:block/vong_luoi_pl",
     "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "post_r": "true"
+   },
+   "apply": {
+    "model": "vn4:block/vong_luoi_pr"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "post_r": "true"
+   },
+   "apply": {
+    "model": "vn4:block/vong_luoi_pr",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "post_r": "true"
+   },
+   "apply": {
+    "model": "vn4:block/vong_luoi_pr",
+    "y": 180
    }
   },
   {

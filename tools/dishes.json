@@ -1,0 +1,164 @@
+[
+ {
+  "idx": 1,
+  "id": "pho",
+  "name": "Phở bò",
+  "secs": 15
+ },
+ {
+  "idx": 2,
+  "id": "banh_mi",
+  "name": "Bánh mì",
+  "secs": 10
+ },
+ {
+  "idx": 3,
+  "id": "banh_chung",
+  "name": "Bánh chưng",
+  "secs": 30
+ },
+ {
+  "idx": 4,
+  "id": "banh_tro",
+  "name": "Bánh tro",
+  "secs": 15
+ },
+ {
+  "idx": 5,
+  "id": "banh_trung_thu",
+  "name": "Bánh Trung Thu",
+  "secs": 15
+ },
+ {
+  "idx": 6,
+  "id": "ca_phe",
+  "name": "Cà phê sữa đá",
+  "secs": 10
+ },
+ {
+  "idx": 7,
+  "id": "ruou_nep",
+  "name": "Rượu nếp",
+  "secs": 20
+ },
+ {
+  "idx": 8,
+  "id": "nem_ran",
+  "name": "Nem rán",
+  "secs": 12
+ },
+ {
+  "idx": 9,
+  "id": "com_tam",
+  "name": "Cơm tấm sườn",
+  "secs": 12
+ },
+ {
+  "idx": 10,
+  "id": "nuoc_mia",
+  "name": "Nước mía",
+  "secs": 8
+ },
+ {
+  "idx": 11,
+  "id": "banh_xeo",
+  "name": "Bánh xèo",
+  "secs": 12
+ },
+ {
+  "idx": 12,
+  "id": "bun_cha",
+  "name": "Bún chả",
+  "secs": 12
+ },
+ {
+  "idx": 13,
+  "id": "xoi",
+  "name": "Xôi",
+  "secs": 15
+ },
+ {
+  "idx": 14,
+  "id": "goi_cuon",
+  "name": "Gỏi cuốn",
+  "secs": 10
+ },
+ {
+  "idx": 15,
+  "id": "thit_dong",
+  "name": "Thịt đông",
+  "secs": 15
+ },
+ {
+  "idx": 16,
+  "id": "gio_cha",
+  "name": "Giò chả",
+  "secs": 15
+ },
+ {
+  "idx": 17,
+  "id": "mut_tet",
+  "name": "Mứt Tết",
+  "secs": 10
+ },
+ {
+  "idx": 18,
+  "id": "bun_bo_hue",
+  "name": "Bún bò Huế",
+  "secs": 20
+ },
+ {
+  "idx": 19,
+  "id": "banh_cuon",
+  "name": "Bánh cuốn",
+  "secs": 12
+ },
+ {
+  "idx": 20,
+  "id": "cao_lau",
+  "name": "Cao lầu",
+  "secs": 15
+ },
+ {
+  "idx": 21,
+  "id": "che_ba_mau",
+  "name": "Chè ba màu",
+  "secs": 8
+ },
+ {
+  "idx": 22,
+  "id": "banh_flan",
+  "name": "Bánh flan",
+  "secs": 10
+ },
+ {
+  "idx": 23,
+  "id": "banh_day",
+  "name": "Bánh dày giò",
+  "secs": 15
+ },
+ {
+  "idx": 24,
+  "id": "suong_sao",
+  "name": "Sương sáo",
+  "secs": 8
+ },
+ {
+  "idx": 25,
+  "id": "com_xanh",
+  "name": "Cốm xanh",
+  "secs": 12
+ },
+ {
+  "idx": 26,
+  "id": "khoai_nuong",
+  "name": "Khoai nướng",
+  "secs": 10
+ },
+ {
+  "idx": 27,
+  "id": "ca_kho",
+  "name": "Cá kho tộ",
+  "secs": 10
+ }
+]

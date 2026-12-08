@@ -14,8 +14,21 @@
    {
     "when": "phao_hoa_i",
     "model": {
-     "type": "minecraft:model",
-     "model": "vn4:item/phao_hoa_2d"
+     "type": "minecraft:select",
+     "property": "minecraft:display_context",
+     "cases": [
+      {
+       "when": "gui",
+       "model": {
+        "type": "minecraft:model",
+        "model": "vn4:item/phao_hoa_2d"
+       }
+      }
+     ],
+     "fallback": {
+      "type": "minecraft:model",
+      "model": "vn4:item/phao_hoa"
+     }
     }
    }
   ],

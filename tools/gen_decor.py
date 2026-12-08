@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
-"""Sinh khoi that (block Java) cho TOAN BO do trang tri dat duoc cua datapack vn4.
+"""Sinh khoi that (block Java) cho TOAN BO do trang tri dat duoc cua mod vn4. KHONG con thuc the nao.
 
 Chay tu goc repo:  python3 tools/gen_decor.py
-Dau vao : tools/decor_names.json (ten), data/vn4/function/decor/size.mcfunction (kich thuoc/ti le cu),
+Dau vao : tools/decor_names.json (ten), tools/dishes.json (mon an cua noi),
+          data/vn4/function/decor/size.mcfunction (kich thuoc/ti le hien thi cu),
           assets/minecraft/items/carrot_on_a_stick.json (mo hinh 3D / 2D cua tung mon),
           data/vn4/function/cook/<id>.mcfunction (cong thuc).
-Dau ra  : Decor.java, blockstates, models/block, textures/block, items, lang, loot_table, recipe,
-          tags/block, va sua datapack (item/<id> phat khoi that, cau noi jb/*, pick, orphan...).
-
-Moi khoi that di cung mot thuc the "interaction" vo hinh do datapack tao (jb/placed) de giu nguyen
-cac chuc nang cu (ngoi, nau an, dat do len ban...). Hai kieu hien thi:
-  mode 1: mo hinh 3D la mo hinh khoi that (phong to dung ti le hien thi cu)
-  mode 2: khoi trong suot + datapack van hien thi item_display (do co hinh dong: noi, den, ban tho...)
+Dau ra  : Decor.java, Dishes.java, blockstates, models/block, textures/block, items (2D o thanh hotbar,
+          3D khi cam tren tay), lang, loot_table, recipe, tags/block; doi cac mon "carrot" cu sang
+          select display_context; datapack: item/<id> phat khoi that, cua hang ban khoi that.
 """
 import json
 import os
@@ -26,8 +23,12 @@ NS = "vn4"
 
 # khong chuyen: lich (hien ngay thang dong), ban che tao/cui (co cach dat rieng)
 SKIP = {"lich"}
-# co hinh dong do datapack doi lien tuc -> giu item_display, khoi trong suot
-DISPLAY_IDS = {"noi_nau", "noi_dat", "noi_lau", "den_dau", "ban_tho"}
+# do an dat ra: lon hon den dau (12 px) mot chut -> canh lon nhat tu 14.4 den 18 px
+LAMP_PX = 12.0
+FOOD_MIN, FOOD_MAX = LAMP_PX * 1.2, LAMP_PX * 1.5
+FOODS = lambda pid: pid.endswith("_dat") and pid not in ("co_dat", "noi_dat")
+# mo hinh 3D cam tren tay khac mo hinh dat (den: den tat)
+HAND3D = {"den_dau": "vn4:item/den_dau_tat"}
 
 # vong: cot (8 phan tu dau) tach rieng, an di khi ben canh la go (xem HammockBlock.java)
 HAMMOCKS = {"vong", "vong_xanh", "vong_hoa", "vong_la", "vong_luoi"}
@@ -185,8 +186,134 @@ def convert_sells(t, idset):
     return res, n
 
 
+def floor_y(sc, ty):
+    """Do cao (px) cua day mo hinh sau khi phong to: de giu nguyen day khi doi ti le."""
+    return 8 + ty * 16 - 8 * sc
+
+
+def ty_for(sc, floor):
+    return (floor - 8 + 8 * sc) / 16
+
+
+def extent(els):
+    lo = [min(e["from"][i] for e in els) for i in range(3)]
+    hi = [max(e["to"][i] for e in els) for i in range(3)]
+    return lo, hi
+
+
+def load_item_model(model_id):
+    assert model_id.startswith(NS + ":item/"), model_id
+    m = json.load(open(os.path.join(RES, f"assets/{NS}/models/{model_id.split(':')[1]}.json"), encoding="utf-8"))
+    assert m.get("parent") == "minecraft:block/block" and "elements" in m, model_id
+    return m
+
+
+def convert(model_id, out_name, sc, ty, tz, hammock=False):
+    """Doi mo hinh vat pham thanh mo hinh khoi (phong to dung ti le, chep texture sang block/).
+    Tra ve (elements, textures)."""
+    m = load_item_model(model_id)
+    els, ok = scale_elements(m["elements"], sc, ty, tz)
+    assert ok, (model_id, sc)
+    tex = {}
+    for k, v in m["textures"].items():
+        assert v.startswith(f"{NS}:item/"), (model_id, v)
+        base = v.split("/", 1)[1]
+        tex[k] = f"{NS}:block/{base}"
+        for ext in (".png", ".png.mcmeta"):
+            s = os.path.join(RES, f"assets/{NS}/textures/item/{base}{ext}")
+            if os.path.exists(s):
+                d = os.path.join(RES, f"assets/{NS}/textures/block/{base}{ext}")
+                os.makedirs(os.path.dirname(d), exist_ok=True)
+                shutil.copyfile(s, d)
+    if out_name:
+        jw(os.path.join(RES, f"assets/{NS}/models/block/{out_name}.json"),
+           {"parent": "minecraft:block/block", "textures": tex, "elements": els})
+    return els, tex
+
+
+def fit_params(model_id, sc, ty, tz, pid):
+    """Ti le/vi tri hien thi cuoi cung: do an chinh ve 14.4..18 px, moi thu phai nam trong -16..32 px."""
+    m = load_item_model(model_id)
+    lo, hi = extent(m["elements"])
+    floor = floor_y(sc, ty)
+    if FOODS(pid):
+        dim = max(hi[i] - lo[i] for i in range(3))
+        big = dim * sc
+        if big > FOOD_MAX:
+            sc = FOOD_MAX / dim
+        elif big < FOOD_MIN:
+            sc = FOOD_MIN / dim
+        ty = ty_for(sc, floor)
+    for _ in range(200):
+        _, ok = scale_elements(m["elements"], sc, ty, tz)
+        if ok:
+            break
+        sc *= 0.98
+        ty = ty_for(sc, floor)
+    else:
+        raise AssertionError(pid)
+    return round(sc, 4), round(ty, 4), tz
+
+
+def item_def(model3d, model2d):
+    """2D tren thanh hotbar/tui do, 3D khi cam tren tay, tren dat, trong khung."""
+    return {"model": {
+        "type": "minecraft:select", "property": "minecraft:display_context",
+        "cases": [{"when": "gui", "model": {"type": "minecraft:model", "model": model2d}}],
+        "fallback": {"type": "minecraft:model", "model": model3d}}}
+
+
+def variants4(model, extra=None, suffix=None):
+    out = {}
+    for fc, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        v = {"model": model}
+        if y:
+            v["y"] = y
+        out["facing=" + fc + (suffix or "")] = v
+    return out
+
+
+def parts4(when_extra, model):
+    out = []
+    for fc, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
+        ap = {"model": model}
+        if y:
+            ap["y"] = y
+        out.append({"when": dict({"facing": fc}, **when_extra), "apply": ap})
+    return out
+
+
+def fix_vanilla_items(report):
+    """Cac mon cu (carrot, sherd, cod...) co case "<id>_i" (hinh 2D): doi thanh 2D o gui, 3D o noi khac."""
+    d = os.path.join(RES, "assets/minecraft/items")
+    n = 0
+    for name in sorted(os.listdir(d)):
+        path = os.path.join(d, name)
+        j = json.load(open(path, encoding="utf-8"))
+        m = j["model"]
+        if m.get("type") != "minecraft:select" or m.get("property") != "minecraft:custom_model_data":
+            continue
+        base = {c["when"]: c["model"] for c in m["cases"] if isinstance(c["when"], str)}
+        changed = False
+        for c in m["cases"]:
+            w = c["when"]
+            if not isinstance(w, str) or not w.endswith("_i") or c["model"].get("type") != "minecraft:model":
+                continue
+            b = base.get(w[:-2])
+            if not b or b.get("type") != "minecraft:model":
+                report.append(f"{name}: {w} khong co ban 3D")
+                continue
+            c["model"] = item_def(b["model"], c["model"]["model"])["model"]
+            changed = True
+            n += 1
+        if changed:
+            jw(path, j)
+    print("  doi", n, "mon cu sang 2D (gui) / 3D (tren tay)")
+
+
 def main():
     names = json.load(open(os.path.join(ROOT, "tools/decor_names.json"), encoding="utf-8"))
+    dishes = json.load(open(os.path.join(ROOT, "tools/dishes.json"), encoding="utf-8"))
     size = load_size()
     cases = load_models()
     pick = rd("decor/pick_id")
@@ -195,6 +322,7 @@ def main():
     lang = {}
     entries = []
     recipes = {}
+    notes = []
 
     # cong thuc tu dong: chi khi bo nguyen lieu la duy nhat
     multi = {}
@@ -216,36 +344,23 @@ def main():
         recipes[pid] = ("shaped", rows, key)
 
     for pid in ids:
-        mp = cases[pid].split(":")[1]
-        src = os.path.join(RES, f"assets/{NS}/models/{mp}.json")
-        m = json.load(open(src, encoding="utf-8"))
-        assert m.get("parent") == "minecraft:block/block" and "elements" in m, pid
+        model_id = cases[pid]
         P = size[pid]
-        sc, ty, tz = float(P["sc"]), float(P["ty"]), float(P["tz"])
-        els, fits = scale_elements(m["elements"], sc, ty, tz)
-        mode = 2 if (pid in DISPLAY_IDS or not fits) else 1
+        sc, ty, tz = fit_params(model_id, float(P["sc"]), float(P["ty"]), float(P["tz"]), pid)
+        if (sc, ty) != (round(float(P["sc"]), 4), round(float(P["ty"]), 4)):
+            notes.append(f"{pid}: ti le {P['sc']} -> {sc}")
+        els, tex = convert(model_id, None if pid in HAMMOCKS else pid, sc, ty, tz)
         # hop va cham/vien chon: bao ngoai cua mo hinh da phong to, cat vao o 1 khoi, cao toi da 1 khoi
-        box = [min(e["from"][i] for e in els) for i in range(3)] + [max(e["to"][i] for e in els) for i in range(3)]
-        box = [round(v, 3) for v in box]
+        lo, hi = extent(els)
+        box = [round(v, 3) for v in lo + hi]
         box[0] = max(0.0, box[0]); box[2] = max(0.0, box[2])
         box[3] = min(16.0, box[3]); box[5] = min(16.0, box[5])
         box[1] = 0.0
         box[4] = min(16.0, max(box[4], 1.0))
-        entries.append((pid, box, mode))
+        entries.append((pid, box))
 
-        tex = {}
-        for k, v in m["textures"].items():
-            assert v.startswith(f"{NS}:item/"), (pid, v)
-            base = v.split("/", 1)[1]
-            tex[k] = f"{NS}:block/{base}"
-            for ext in (".png", ".png.mcmeta"):
-                s = os.path.join(RES, f"assets/{NS}/textures/item/{base}{ext}")
-                if os.path.exists(s):
-                    d = os.path.join(RES, f"assets/{NS}/textures/block/{base}{ext}")
-                    os.makedirs(os.path.dirname(d), exist_ok=True)
-                    shutil.copyfile(s, d)
+        bs = os.path.join(RES, f"assets/{NS}/blockstates/{pid}.json")
         if pid in HAMMOCKS:
-            assert mode == 1, pid
             pl, pr, body = els[0:4], els[4:8], els[8:]
             assert all(e["to"][0] < -9 for e in pl) and all(e["from"][0] > 26 for e in pr), pid
             assert all(-12 < e["from"][0] and e["to"][0] < 28 for e in body), pid
@@ -253,30 +368,44 @@ def main():
                 jw(os.path.join(RES, f"assets/{NS}/models/block/{pid}{suffix}.json"),
                    {"parent": "minecraft:block/block", "textures": tex, "elements": part})
             parts = []
-            for fc, y in (("north", 0), ("east", 90), ("south", 180), ("west", 270)):
-                for suffix, extra in (("", {}), ("_pl", {"post_l": "true"}), ("_pr", {"post_r": "true"})):
-                    ap = {"model": f"{NS}:block/{pid}{suffix}"}
-                    if y:
-                        ap["y"] = y
-                    parts.append({"when": dict({"facing": fc}, **extra), "apply": ap})
-            jw(os.path.join(RES, f"assets/{NS}/blockstates/{pid}.json"), {"multipart": parts})
-            bm = None
-        elif mode == 1:
-            bm = {"parent": "minecraft:block/block", "textures": tex, "elements": els}
+            for suffix, extra in (("", {}), ("_pl", {"post_l": "true"}), ("_pr", {"post_r": "true"})):
+                parts += parts4(extra, f"{NS}:block/{pid}{suffix}")
+            jw(bs, {"multipart": parts})
+        elif pid == "den_dau":
+            convert("vn4:item/den_dau_tat", "den_dau_tat", sc, ty, tz)
+            v = {}
+            for lit, mdl in (("true", "den_dau"), ("false", "den_dau_tat")):
+                v.update(variants4(f"{NS}:block/{mdl}", suffix=f",lit={lit}"))
+            jw(bs, {"variants": v})
+        elif pid == "ban_tho":
+            v = {}
+            for lit in ("true", "false"):
+                v.update(variants4(f"{NS}:block/{pid}", suffix=f",lit={lit}"))
+            jw(bs, {"variants": v})
+        elif pid == "noi_nau":
+            parts = parts4({"dish": "0|27"}, f"{NS}:block/noi_nau")
+            for d in dishes:
+                if d["id"] == "ca_kho":
+                    continue
+                for st, rd_ in (("soi", "false"), ("xong", "true")):
+                    nm = f"noi_nau_{st}_{d['id']}"
+                    convert(f"vn4:item/{nm}", nm, sc, ty, tz)
+                    parts += parts4({"dish": str(d["idx"]), "ready": rd_}, f"{NS}:block/{nm}")
+            jw(bs, {"multipart": parts})
+        elif pid == "noi_dat":
+            parts = parts4({"dish": "|".join(str(i) for i in range(0, 27))}, f"{NS}:block/noi_dat")
+            for st, rd_ in (("soi", "false"), ("xong", "true")):
+                convert(f"vn4:item/noi_dat_{st}", f"noi_dat_{st}", sc, ty, tz)
+                parts += parts4({"dish": "27", "ready": rd_}, f"{NS}:block/noi_dat_{st}")
+            jw(bs, {"multipart": parts})
+        elif pid == "noi_lau":
+            jw(bs, {"multipart": parts4({}, f"{NS}:block/noi_lau")})
         else:
-            bm = {"textures": {"particle": tex.get("particle") or list(tex.values())[0]}}
-        if bm is not None:
-            jw(os.path.join(RES, f"assets/{NS}/models/block/{pid}.json"), bm)
-            jw(os.path.join(RES, f"assets/{NS}/blockstates/{pid}.json"), {"variants": {
-                "facing=north": {"model": f"{NS}:block/{pid}"},
-                "facing=east": {"model": f"{NS}:block/{pid}", "y": 90},
-                "facing=south": {"model": f"{NS}:block/{pid}", "y": 180},
-                "facing=west": {"model": f"{NS}:block/{pid}", "y": 270},
-            }})
+            jw(bs, {"variants": variants4(f"{NS}:block/{pid}")})
 
         icon = cases[pid + "_i"]
         assert os.path.exists(os.path.join(RES, f"assets/{NS}/models/{icon.split(':')[1]}.json")), (pid, icon)
-        jw(os.path.join(RES, f"assets/{NS}/items/{pid}.json"), {"model": {"type": "minecraft:model", "model": icon}})
+        jw(os.path.join(RES, f"assets/{NS}/items/{pid}.json"), item_def(HAND3D.get(pid, model_id), icon))
 
         jw(os.path.join(RES, f"data/{NS}/loot_table/blocks/{pid}.json"), {
             "type": "minecraft:block",
@@ -309,15 +438,13 @@ def main():
         jw(os.path.join(RES, f"assets/{NS}/lang/{code}.json"), lang)
 
     rows = ",\n".join(
-        '        new Entry("%s", %s, %d)' % (pid, ", ".join(repr(float(v)) for v in b), mode)
-        for pid, b, mode in entries)
+        '        new Entry("%s", %s)' % (pid, ", ".join(repr(float(v)) for v in b)) for pid, b in entries)
     with open(JAVA, "w", encoding="utf-8") as f:
         f.write("""package vn.vietnam4;
 
 /** Danh sach khoi trang tri that. File nay do tools/gen_decor.py sinh ra, dung sua tay. */
 final class Decor {
-    /** mode 1: mo hinh khoi that; mode 2: khoi trong suot, datapack van ve item_display. */
-    record Entry(String id, double x0, double y0, double z0, double x1, double y1, double z1, int mode) {}
+    record Entry(String id, double x0, double y0, double z0, double x1, double y1, double z1) {}
 
     static final Entry[] LIST = {
 %s
@@ -327,86 +454,50 @@ final class Decor {
 }
 """ % rows)
 
-    patch_datapack(ids, size)
-    n2 = sum(1 for _, _, m in entries if m == 2)
-    print(f"xong: {len(entries)} khoi (mode 2: {n2}), cong thuc: {len(recipes)}")
+    drows = ",\n".join('        new Dish(%d, "%s", "%s", %d)' % (d["idx"], d["id"], d["name"], d["secs"]) for d in dishes)
+    with open(os.path.join(os.path.dirname(JAVA), "Dishes.java"), "w", encoding="utf-8") as f:
+        f.write("""package vn.vietnam4;
+
+/** Cac mon nau o noi. File nay do tools/gen_decor.py sinh ra tu tools/dishes.json, dung sua tay. */
+final class Dishes {
+    record Dish(int idx, String id, String name, int secs) {}
+
+    static final Dish[] ALL = {
+%s
+    };
+
+    private Dishes() {}
+
+    static Dish byIdx(int idx) {
+        for (Dish d : ALL) {
+            if (d.idx() == idx) {
+                return d;
+            }
+        }
+        return null;
+    }
+
+    static Dish byId(String id) {
+        for (Dish d : ALL) {
+            if (d.id().equals(id)) {
+                return d;
+            }
+        }
+        return null;
+    }
+}
+""" % drows)
+
+    fix_vanilla_items(notes)
+    patch_datapack(ids)
+    print(f"xong: {len(entries)} khoi, cong thuc: {len(recipes)}")
     print("  khong co cong thuc xep hinh:", [p for p in ids if p not in recipes])
-    print("  mode 2:", [p for p, _, m in entries if m == 2])
+    for n in notes:
+        print("  ghi chu:", n)
 
 
-def patch_datapack(ids, size):
-    # 1) cho ngoi: armor_stand (co thanh mau) -> item_display (khong phai sinh vat song)
-    for root, _, files in os.walk(FN):
-        for name in files:
-            path = os.path.join(root, name)
-            t = open(path, encoding="utf-8").read()
-            if "vn_seat" not in t or "armor_stand" not in t or name == "second.mcfunction":
-                continue
-            t2 = t.replace("{Marker:1b,Invisible:1b,NoGravity:1b,Silent:1b,Invulnerable:1b,Tags:[\"vn_seat\"",
-                           "{NoGravity:1b,Silent:1b,Invulnerable:1b,Tags:[\"vn_seat\"")
-            t2 = t2.replace("minecraft:armor_stand", "minecraft:item_display")
-            open(path, "w", encoding="utf-8").write(t2)
-    t = rd("second")
-    old = "execute as @e[type=minecraft:armor_stand,tag=vn_seat] at @s run function vn4:decor/seat_check"
-    new = ("execute as @e[type=minecraft:item_display,tag=vn_seat] at @s run function vn4:decor/seat_check\n"
-           "execute as @e[type=minecraft:armor_stand,tag=vn_seat] at @s run function vn4:decor/seat_check")
-    if old in t and "item_display,tag=vn_seat] at @s" not in t:
-        t = t.replace(old, new)
-    # 2) khoi that bi pha bang cach khac -> don thuc the con lai (mot dong cho moi giay)
-    t = re.sub(r"\n# jb-orphan\n(?:execute as @e\[type=minecraft:interaction,tag=vn_jb[^\n]*\n)+", "\n", t)
-    t = t.rstrip("\n") + ("\n# jb-orphan\nexecute as @e[type=minecraft:interaction,tag=vn_jb] at @s "
-                          f"unless block ~ ~ ~ #{NS}:decor run function vn4:decor/orphan\n")
-    wr("second", t)
-
-    # 3) ham cau noi
-    common = [
-        '$data modify storage vn4:tmp id set value "$(id)"',
-        '$data modify storage vn4:tmp yaw set value "$(yaw)"',
-        "function vn4:decor/size",
-        "execute positioned ~0.5 ~ ~0.5 run function vn4:jb/summon with storage vn4:tmp",
-    ]
-    tail = [
-        "execute if score #act vn4 matches 1 run tag @e[type=minecraft:interaction,tag=vn_newi,limit=1] add vn_act",
-        "function vn4:decor/placed",
-        "tag @e[type=minecraft:interaction,tag=vn_newi] remove vn_newi",
-        "tag @e[type=minecraft:item_display,tag=vn_new] remove vn_new", ""]
-    wr("jb/placed", "\n".join(common + tail))
-    wr("jb/placed_d", "\n".join(common + ["execute align xyz positioned ~0.5 ~0.5 ~0.5 run function vn4:jb/disp with storage vn4:tmp"] + tail))
-    wr("jb/summon", '$summon minecraft:interaction ~ ~ ~ {width:$(w)f,height:$(h)f,response:1b,Rotation:[$(yaw)f,0f],'
-                    'Tags:["vn_decor","vn_hit","vn_jb","vn_newi","vn_t_$(id)"]}\n')
-    wr("jb/disp", '$summon minecraft:item_display ~ ~ ~ {Tags:["vn_decor","vn_new","vn_t_$(id)"],item_display:"none",'
-                  'Rotation:[$(yaw)f,0f],transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],'
-                  'scale:[$(sc)f,$(sc)f,$(sc)f],translation:[0f,$(ty)f,$(tz)f]},'
-                  'item:{id:"minecraft:carrot_on_a_stick",count:1,components:{"minecraft:custom_data":{vietnam:"$(id)"},'
-                  '"minecraft:custom_model_data":{strings:["$(id)"]}}}}\n')
-    wr("jb/removed", "execute positioned ~0.5 ~ ~0.5 as @e[type=minecraft:interaction,tag=vn_jb,distance=..0.3] "
-                     "at @s run function vn4:decor/orphan\n")
-
-    # 4) nhat do bang cach danh vao: go khoi that (khong roi them), ham giveback da dua mon do
-    t = rd("decor/pick")
-    line = "execute if entity @s[tag=vn_jb] run setblock ~ ~ ~ minecraft:air"
-    if line not in t:
-        anchor = "execute if entity @s[tag=vn_solid] if block ~ ~ ~ minecraft:barrier run setblock ~ ~ ~ minecraft:air"
-        assert anchor in t
-        wr("decor/pick", t.replace(anchor, anchor + "\n" + line))
-
-    # 5) dat do len ban: nhan ca vat pham khoi that dang cam tren tay
-    top_ids = [i for i in ids if size[i].get("#top")]
-    t = rd("decor/held_id")
-    t = re.sub(r"^# vn4-real-items\n(?:execute if items entity @s weapon.mainhand vn4:[^\n]*\n)+", "", t, flags=re.M)
-    block = "# vn4-real-items\n" + "".join(
-        f'execute if items entity @s weapon.mainhand {NS}:{i} run return run function vn4:decor/held_real {{id:"{i}"}}\n'
-        for i in top_ids)
-    first = "scoreboard players set #held vn4 0\n"
-    assert t.startswith(first)
-    wr("decor/held_id", first + block + t[len(first):])
-    wr("decor/held_real", '$data modify storage vn4:tmp id set value "$(id)"\nscoreboard players set #held vn4 1\n')
-    t = rd("decor/place_top")
-    clr = f"$execute unless entity @s[gamemode=creative] run clear @s {NS}:$(id) 1"
-    if clr not in t:
-        wr("decor/place_top", t.rstrip("\n") + "\n" + clr + "\n")
-
-    # 5b) cac cua hang/ban che tao dang ban mon cu (carrot_on_a_stick) -> ban khoi that
+def patch_datapack(ids):
+    # cac cua hang/ban che tao dang ban mon cu (carrot_on_a_stick) -> ban khoi that
     total = 0
     for rel in ("table/place", "odo/make", "thuong/make"):
         t, n = convert_sells(rd(rel), set(ids))
@@ -414,7 +505,7 @@ def patch_datapack(ids, size):
         total += n
     print("  doi", total, "mon ban trong cua hang/ban che tao sang khoi that")
 
-    # 6) mon nhan duoc la khoi that; menu "dat" cu bao nguoi choi cam khoi len tay
+    # mon nhan duoc la khoi that; menu "dat" cu bao nguoi choi cam khoi len tay
     msg = ('tellraw @s [{"text":"[Việt Nam] ","color":"red","bold":true},'
            '{"text":"Món này đã là khối thật: cầm trên tay rồi chuột phải xuống đất để đặt, đập để nhặt lại.","color":"yellow"}]')
     s = rd("cmd/decor")

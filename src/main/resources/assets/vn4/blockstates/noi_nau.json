@@ -1,19 +1,2279 @@
 {
- "variants": {
-  "facing=north": {
-   "model": "vn4:block/noi_nau"
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "dish": "0|27"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau"
+   }
   },
-  "facing=east": {
-   "model": "vn4:block/noi_nau",
-   "y": 90
+  {
+   "when": {
+    "facing": "east",
+    "dish": "0|27"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau",
+    "y": 90
+   }
   },
-  "facing=south": {
-   "model": "vn4:block/noi_nau",
-   "y": 180
+  {
+   "when": {
+    "facing": "south",
+    "dish": "0|27"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau",
+    "y": 180
+   }
   },
-  "facing=west": {
-   "model": "vn4:block/noi_nau",
-   "y": 270
+  {
+   "when": {
+    "facing": "west",
+    "dish": "0|27"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "1",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_pho"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "1",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_pho",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "1",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_pho",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "1",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_pho",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "1",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_pho"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "1",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_pho",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "1",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_pho",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "1",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_pho",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "2",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_mi"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "2",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_mi",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "2",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_mi",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "2",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_mi",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "2",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_mi"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "2",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_mi",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "2",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_mi",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "2",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_mi",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "3",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_chung"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "3",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_chung",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "3",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_chung",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "3",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_chung",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "3",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_chung"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "3",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_chung",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "3",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_chung",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "3",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_chung",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "4",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_tro"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "4",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_tro",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "4",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_tro",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "4",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_tro",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "4",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_tro"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "4",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_tro",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "4",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_tro",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "4",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_tro",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "5",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_trung_thu"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "5",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_trung_thu",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "5",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_trung_thu",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "5",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_trung_thu",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "5",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_trung_thu"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "5",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_trung_thu",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "5",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_trung_thu",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "5",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_trung_thu",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "6",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_ca_phe"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "6",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_ca_phe",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "6",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_ca_phe",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "6",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_ca_phe",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "6",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_ca_phe"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "6",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_ca_phe",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "6",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_ca_phe",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "6",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_ca_phe",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "7",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_ruou_nep"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "7",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_ruou_nep",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "7",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_ruou_nep",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "7",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_ruou_nep",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "7",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_ruou_nep"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "7",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_ruou_nep",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "7",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_ruou_nep",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "7",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_ruou_nep",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "8",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_nem_ran"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "8",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_nem_ran",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "8",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_nem_ran",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "8",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_nem_ran",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "8",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_nem_ran"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "8",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_nem_ran",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "8",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_nem_ran",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "8",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_nem_ran",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "9",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_com_tam"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "9",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_com_tam",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "9",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_com_tam",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "9",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_com_tam",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "9",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_com_tam"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "9",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_com_tam",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "9",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_com_tam",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "9",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_com_tam",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "10",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_nuoc_mia"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "10",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_nuoc_mia",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "10",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_nuoc_mia",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "10",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_nuoc_mia",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "10",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_nuoc_mia"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "10",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_nuoc_mia",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "10",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_nuoc_mia",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "10",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_nuoc_mia",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "11",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_xeo"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "11",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_xeo",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "11",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_xeo",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "11",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_xeo",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "11",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_xeo"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "11",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_xeo",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "11",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_xeo",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "11",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_xeo",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "12",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_bun_cha"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "12",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_bun_cha",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "12",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_bun_cha",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "12",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_bun_cha",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "12",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_bun_cha"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "12",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_bun_cha",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "12",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_bun_cha",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "12",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_bun_cha",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "13",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_xoi"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "13",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_xoi",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "13",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_xoi",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "13",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_xoi",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "13",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_xoi"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "13",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_xoi",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "13",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_xoi",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "13",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_xoi",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "14",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_goi_cuon"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "14",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_goi_cuon",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "14",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_goi_cuon",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "14",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_goi_cuon",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "14",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_goi_cuon"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "14",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_goi_cuon",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "14",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_goi_cuon",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "14",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_goi_cuon",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "15",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_thit_dong"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "15",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_thit_dong",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "15",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_thit_dong",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "15",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_thit_dong",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "15",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_thit_dong"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "15",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_thit_dong",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "15",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_thit_dong",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "15",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_thit_dong",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "16",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_gio_cha"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "16",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_gio_cha",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "16",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_gio_cha",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "16",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_gio_cha",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "16",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_gio_cha"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "16",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_gio_cha",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "16",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_gio_cha",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "16",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_gio_cha",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "17",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_mut_tet"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "17",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_mut_tet",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "17",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_mut_tet",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "17",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_mut_tet",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "17",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_mut_tet"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "17",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_mut_tet",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "17",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_mut_tet",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "17",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_mut_tet",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "18",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_bun_bo_hue"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "18",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_bun_bo_hue",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "18",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_bun_bo_hue",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "18",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_bun_bo_hue",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "18",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_bun_bo_hue"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "18",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_bun_bo_hue",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "18",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_bun_bo_hue",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "18",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_bun_bo_hue",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "19",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_cuon"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "19",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_cuon",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "19",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_cuon",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "19",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_cuon",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "19",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_cuon"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "19",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_cuon",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "19",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_cuon",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "19",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_cuon",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "20",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_cao_lau"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "20",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_cao_lau",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "20",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_cao_lau",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "20",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_cao_lau",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "20",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_cao_lau"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "20",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_cao_lau",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "20",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_cao_lau",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "20",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_cao_lau",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "21",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_che_ba_mau"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "21",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_che_ba_mau",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "21",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_che_ba_mau",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "21",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_che_ba_mau",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "21",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_che_ba_mau"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "21",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_che_ba_mau",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "21",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_che_ba_mau",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "21",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_che_ba_mau",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "22",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_flan"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "22",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_flan",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "22",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_flan",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "22",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_flan",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "22",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_flan"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "22",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_flan",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "22",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_flan",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "22",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_flan",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "23",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_day"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "23",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_day",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "23",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_day",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "23",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_banh_day",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "23",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_day"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "23",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_day",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "23",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_day",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "23",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_banh_day",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "24",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_suong_sao"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "24",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_suong_sao",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "24",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_suong_sao",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "24",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_suong_sao",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "24",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_suong_sao"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "24",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_suong_sao",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "24",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_suong_sao",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "24",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_suong_sao",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "25",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_com_xanh"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "25",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_com_xanh",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "25",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_com_xanh",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "25",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_com_xanh",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "25",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_com_xanh"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "25",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_com_xanh",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "25",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_com_xanh",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "25",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_com_xanh",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "26",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_khoai_nuong"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "26",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_khoai_nuong",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "26",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_khoai_nuong",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "26",
+    "ready": "false"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_soi_khoai_nuong",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "dish": "26",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_khoai_nuong"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "dish": "26",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_khoai_nuong",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "dish": "26",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_khoai_nuong",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "dish": "26",
+    "ready": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_nau_xong_khoai_nuong",
+    "y": 270
+   }
   }
- }
+ ]
 }

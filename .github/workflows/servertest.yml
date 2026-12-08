@@ -47,14 +47,16 @@ jobs:
             for c in \
               "datapack list" \
               "scoreboard objectives list" \
+              "scoreboard objectives add t dummy" \
               "time query time" \
               "time of minecraft:overworld set day" \
               "function vn4:second" \
               "function vn4:tick" \
+              "vn4 vongskip on" \
+              "vn4 vongskip off" \
               "function vn4:admin/vong_skip_on" \
-              "function vn4:admin/vong_skip_off" \
               "weather clear" \
-              "forceload add 0 0 16 16" \
+              "forceload add 0 0 31 31" \
               "list" \
               "list" \
               "setblock 0 100 0 vn4:cay_dao[facing=east]" \
@@ -69,52 +71,100 @@ jobs:
               "setblock 10 100 0 vn4:ghe_dau[facing=south]" \
               "setblock 12 100 0 vn4:mam_com[facing=west]" \
               "setblock 14 100 0 vn4:bo_ban_ghe[facing=north]" \
-              "execute if entity @e[type=minecraft:interaction,tag=vn_jb,tag=vn_tbl,tag=vn_t_ban_tra] run say TEST_JB_TBL_OK" \
-              "execute if entity @e[type=minecraft:interaction,tag=vn_jb,tag=vn_act,tag=vn_t_ghe_dau] run say TEST_JB_ACT_OK" \
-              "execute as @e[type=minecraft:interaction,tag=vn_t_ban_tra] run data get entity @s Rotation" \
-              "execute as @e[type=minecraft:interaction,tag=vn_t_ban_tra] run data get entity @s width" \
-              "summon minecraft:pig 5 100 5 {Tags:[\"t_pig\"],NoAI:1b,PersistenceRequired:1b}" \
-              "execute at @e[tag=t_pig,limit=1] summon minecraft:item_display run ride @e[tag=t_pig,limit=1] mount @s" \
-              "execute as @e[tag=t_pig] on vehicle if entity @s[type=minecraft:item_display] run say TEST_SEAT_OK" \
-              "function vn4:second" \
-              "execute as @e[type=minecraft:interaction,tag=vn_t_ghe_dau] at @s run function vn4:decor/pick" \
-              "execute unless block 10 100 0 vn4:ghe_dau unless entity @e[type=minecraft:interaction,tag=vn_t_ghe_dau] run say TEST_PICK_OK" \
-              "setblock 8 100 0 minecraft:air destroy" \
-              "execute unless entity @e[type=minecraft:interaction,tag=vn_t_ban_tra] run say TEST_REMOVED_OK" \
-              "kill @e[tag=t_pig]" \
               "setblock 16 100 0 vn4:noi_nau[facing=north]" \
               "setblock 18 100 0 vn4:den_dau[facing=east]" \
               "setblock 20 100 0 vn4:vong[facing=north]" \
               "setblock 22 100 0 vn4:banh_mi_dat[facing=south]" \
               "setblock 24 100 0 vn4:ban_tho[facing=west]" \
               "setblock 26 100 0 vn4:tho_ngoc[facing=north]" \
-              "execute if entity @e[type=minecraft:item_display,tag=vn_t_noi_nau,tag=vn_decor] run say TEST_POT_DISPLAY_OK" \
-              "execute if entity @e[type=minecraft:interaction,tag=vn_t_noi_nau,tag=vn_pot] run say TEST_POT_TAG_OK" \
-              "execute if entity @e[type=minecraft:item_display,tag=vn_t_den_dau,tag=vn_decor] run say TEST_LAMP_DISPLAY_OK" \
-              "execute if entity @e[type=minecraft:interaction,tag=vn_t_vong,tag=vn_act] run say TEST_HAMMOCK_OK" \
-              "execute if entity @e[type=minecraft:interaction,tag=vn_t_banh_mi_dat] run say TEST_FOOD_OK" \
-              "execute if entity @e[type=minecraft:interaction,tag=vn_t_ban_tho,tag=vn_tbl] run say TEST_ALTAR_OK" \
-              "execute if entity @e[type=minecraft:interaction,tag=vn_t_tho_ngoc,tag=vn_act] run say TEST_RABBIT_OK" \
-              "execute as @e[type=minecraft:interaction,tag=vn_t_noi_nau] at @s run function vn4:decor/pick" \
-              "execute unless block 16 100 0 vn4:noi_nau unless entity @e[tag=vn_t_noi_nau] run say TEST_POT_PICK_OK" \
-              "setblock 18 100 0 minecraft:air" \
-              "function vn4:second" \
-              "execute unless entity @e[tag=vn_t_den_dau] run say TEST_LAMP_REMOVED_OK" \
+              "setblock 28 100 0 vn4:noi_dat[facing=north]" \
+              "setblock 30 100 0 vn4:noi_dat[facing=south]" \
+              "execute unless entity @e[type=minecraft:interaction] unless entity @e[type=minecraft:item_display] unless entity @e[type=minecraft:armor_stand] run say TEST_NO_ENTITY_OK" \
+              "execute if block 18 100 0 vn4:den_dau[lit=false] run say TEST_LAMP_DEFAULT_OK" \
+              "execute if block 16 100 0 vn4:noi_nau[dish=0,ready=false] run say TEST_POT_IDLE_OK" \
+              "execute store result score #r t run vn4test use 10 100 0 none" \
+              "execute if score #r t matches 1 run say TEST_USE_SEAT_OK" \
+              "execute store result score #r t run vn4test use 12 100 0 none" \
+              "execute if score #r t matches 1 run say TEST_USE_MEAL_OK" \
+              "execute store result score #r t run vn4test use 8 100 0 none" \
+              "execute if score #r t matches 1 run say TEST_USE_TEA_OK" \
+              "execute store result score #r t run vn4test use 26 100 0 none" \
+              "execute if score #r t matches 1 run say TEST_USE_RABBIT_OK" \
+              "execute store result score #r t run vn4test use 14 100 0 none" \
+              "execute if score #r t matches 1 run say TEST_USE_STOOL_OK" \
+              "execute store result score #r t run vn4test use 18 100 0 none" \
+              "execute if block 18 100 0 vn4:den_dau[lit=false] run say TEST_LAMP_HINT_OK" \
+              "execute store result score #r t run vn4test use 18 100 0 flint" \
+              "execute if block 18 100 0 vn4:den_dau[lit=true] run say TEST_LAMP_LIT_OK" \
+              "execute store result score #r t run vn4test use 18 100 0 flint" \
+              "execute if score #r t matches 1 if block 18 100 0 vn4:den_dau[lit=true] run say TEST_LAMP_ALREADY_OK" \
+              "execute store result score #r t run vn4test use 18 100 0 none" \
+              "execute if block 18 100 0 vn4:den_dau[lit=false] run say TEST_LAMP_OFF_OK" \
+              "execute store result score #r t run vn4test use 24 100 0 none" \
+              "execute if block 24 100 0 vn4:ban_tho[lit=false] run say TEST_ALTAR_HINT_OK" \
+              "execute store result score #r t run vn4test use 24 100 0 flint" \
+              "execute if block 24 100 0 vn4:ban_tho[lit=true] run say TEST_ALTAR_LIT_OK" \
+              "execute positioned 16 100 0 store result score #r t run vn4 pot check pho" \
+              "execute if score #r t matches 1 run say TEST_POTCHECK_OK" \
+              "execute positioned 16 100 0 run vn4 pot begin pho 3" \
+              "execute if block 16 100 0 vn4:noi_nau[dish=1,ready=false,portions=3] run say TEST_POT_BEGIN_OK" \
+              "execute positioned 16 100 0 store result score #r t run vn4 pot check pho" \
+              "execute if score #r t matches 0 run say TEST_POTBUSY_OK" \
+              "execute store result score #r t run vn4test use 16 100 0 none" \
+              "execute if block 16 100 0 vn4:noi_nau[dish=1,ready=false] run say TEST_POT_WAIT_OK" \
+              "execute store result score #r t run vn4test use 28 100 0 fish1" \
+              "execute if block 28 100 0 vn4:noi_dat[dish=27,ready=false,portions=1] run say TEST_KHO_OK" \
+              "execute store result score #r t run vn4test use 30 100 0 fish2" \
+              "execute if block 30 100 0 vn4:noi_lau[facing=south,portions=6] run say TEST_TO_LAU_OK" \
+              "execute store result score #r t run vn4test use 30 100 0 none" \
+              "execute if block 30 100 0 vn4:noi_lau[portions=5] run say TEST_LAU_EAT_OK" \
+              "summon minecraft:pig 5 100 5 {Tags:[\"t_pig\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b}" \
+              "execute store result score #s t run vn4test sitpig" \
+              "execute if score #s t matches 1 run say TEST_SEAT_COUNT_OK" \
+              "execute as @e[tag=t_pig] on vehicle if entity @s[type=minecraft:item_display] run say TEST_SEAT_RIDE_OK" \
+              "kill @e[tag=t_pig]" \
               "setblock 19 100 0 minecraft:oak_log" \
               "setblock 21 100 0 minecraft:birch_log[axis=y]" \
               "execute if block 20 100 0 vn4:vong[post_l=false,post_r=false] run say TEST_POSTS_GONE_OK" \
-              "function vn4:second" \
-              "execute positioned 20 100 0 if entity @e[type=minecraft:interaction,tag=vn_t_vong,distance=..2] run say TEST_HAMMOCK_KEEP_OK" \
               "setblock 19 100 0 minecraft:air" \
               "execute if block 20 100 0 vn4:vong[post_l=true,post_r=false] run say TEST_POST_BACK_OK" \
               "setblock 20 100 8 vn4:vong[facing=east]" \
               "setblock 20 100 9 minecraft:oak_log" \
               "execute if block 20 100 8 vn4:vong[facing=east,post_l=true,post_r=false] run say TEST_POST_ROT_OK" \
-              "execute positioned 20 100 8 if entity @e[type=minecraft:interaction,tag=vn_t_vong,distance=..2] run say TEST_HAMMOCK2_KEEP_OK" \
               "setblock 20 100 8 minecraft:air destroy" \
+              "tick sprint 3300" \
+              "@wait" \
+              "execute if block 16 100 0 vn4:noi_nau[dish=1,ready=true,portions=3] run say TEST_POT_READY_OK" \
+              "execute if block 28 100 0 vn4:noi_dat[dish=27,ready=true] run say TEST_KHO_READY_OK" \
+              "execute if block 24 100 0 vn4:ban_tho[lit=false] run say TEST_ALTAR_OUT_OK" \
+              "execute store result score #s t run vn4test seats" \
+              "execute if score #s t matches 0 run say TEST_SEAT_SWEEP_OK" \
+              "execute store result score #r t run vn4test use 16 100 0 none" \
+              "execute if block 16 100 0 vn4:noi_nau[dish=0,ready=false,portions=0] run say TEST_POT_COLLECT_OK" \
+              "setblock 30 100 0 vn4:noi_lau[facing=south,portions=1]" \
+              "execute store result score #r t run vn4test use 30 100 0 none" \
+              "execute if block 30 100 0 vn4:noi_dat run say TEST_LAU_END_OK" \
+              "summon minecraft:pig 10.5 100.72 0.5 {Tags:[\"t_pig\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b}" \
+              "execute store result score #s t run vn4test sitpig" \
+              "execute if score #s t matches 1 run say TEST_SEAT_BLOCK_SIT_OK" \
+              "setblock 10 100 0 minecraft:air destroy" \
+              "execute store result score #s t run vn4test seats" \
+              "execute if score #s t matches 0 run say TEST_SEAT_BLOCK_GONE_OK" \
+              "kill @e[tag=t_pig]" \
+              "summon minecraft:pig 20.5 100.8 0.5 {Tags:[\"t_pig\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b}" \
+              "execute store result score #s t run vn4test sitpig" \
+              "execute if score #s t matches 1 run say TEST_HAMMOCK_SIT_OK" \
+              "setblock 19 100 0 minecraft:oak_log" \
+              "execute store result score #s t run vn4test seats" \
+              "execute if score #s t matches 1 run say TEST_HAMMOCK_SEAT_KEEP_OK" \
+              "setblock 20 100 0 minecraft:air destroy" \
+              "execute store result score #s t run vn4test seats" \
+              "execute if score #s t matches 0 run say TEST_HAMMOCK_SEAT_GONE_OK" \
+              "kill @e[tag=t_pig]" \
               "function vn4:second" \
-              "execute positioned 20 100 8 unless entity @e[type=minecraft:interaction,tag=vn_t_vong,distance=..2] run say TEST_HAMMOCK2_REMOVED_OK" \
+              "function vn4:tick" \
               "list" ; do
+              if [ "$c" = "@wait" ]; then sleep 40; continue; fi
               echo "$c"
               sleep 2
             done

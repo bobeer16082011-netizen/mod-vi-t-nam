@@ -1,17 +1,32 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,lit=true": {
    "model": "vn4:block/ban_tho"
   },
-  "facing=east": {
+  "facing=east,lit=true": {
    "model": "vn4:block/ban_tho",
    "y": 90
   },
-  "facing=south": {
+  "facing=south,lit=true": {
    "model": "vn4:block/ban_tho",
    "y": 180
   },
-  "facing=west": {
+  "facing=west,lit=true": {
+   "model": "vn4:block/ban_tho",
+   "y": 270
+  },
+  "facing=north,lit=false": {
+   "model": "vn4:block/ban_tho"
+  },
+  "facing=east,lit=false": {
+   "model": "vn4:block/ban_tho",
+   "y": 90
+  },
+  "facing=south,lit=false": {
+   "model": "vn4:block/ban_tho",
+   "y": 180
+  },
+  "facing=west,lit=false": {
    "model": "vn4:block/ban_tho",
    "y": 270
   }

@@ -1,6 +1,7 @@
 package vn.vietnam4;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +13,8 @@ public class VietNam implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		DecorBlocks.init();
+		VnCommands.init();
+		ServerTickEvents.END_SERVER_TICK.register(Sleepers::tick);
 		LOGGER.info("Viet Nam (Java) da nap - datapack vn4 va resource pack 3D di kem trong mod.");
 	}
 

@@ -20,6 +20,13 @@ loom {
 			sourceSet sourceSets.client
 		}
 	}
+
+	runs {
+		server {
+			// bat cac lenh /vn4test (chi dung de kiem thu tren may chu, khong co trong ban phat hanh)
+			vmArg "-Dvn4.test=true"
+		}
+	}
 }
 
 dependencies {

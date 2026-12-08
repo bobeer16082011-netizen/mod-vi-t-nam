@@ -1,0 +1,71 @@
+package vn.vietnam4;
+
+import java.util.Map;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.shapes.VoxelShape;
+
+/** Đồ trang trí chuột phải có lợi ích nhỏ: trà, mâm cơm, thỏ ngọc, trống ếch. */
+public class PerkBlock extends DecorBlock {
+    public enum Kind { TEA, MEAL, RABBIT, DRUM }
+
+    private final Kind kind;
+
+    public PerkBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes, Kind kind) {
+        super(props, shapes);
+        this.kind = kind;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) {
+            return InteractionResult.SUCCESS;
+        }
+        double x = pos.getX() + 0.5;
+        double z = pos.getZ() + 0.5;
+        switch (kind) {
+            case TEA -> {
+                if (Cooldowns.use(sl, sp, "tea", 20)) {
+                    sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
+                    Fx.sound(sl, pos, SoundEvents.GENERIC_DRINK, 1.0f, 1.0f);
+                    Fx.particles(sl, ParticleTypes.HAPPY_VILLAGER, x, pos.getY() + 1.0, z, 6, 0.3, 0.0);
+                    Fx.bar(sp, "Bạn nhấp ngụm trà nóng: hồi máu một lúc", ChatFormatting.GREEN);
+                }
+            }
+            case MEAL -> {
+                if (Cooldowns.use(sl, sp, "meal", 90)) {
+                    sp.addEffect(new MobEffectInstance(MobEffects.SATURATION, 20, 0));
+                    Fx.sound(sl, pos, SoundEvents.GENERIC_EAT, 1.0f, 1.0f);
+                    Fx.bar(sp, "Bạn ăn cơm với gia đình: no bụng", ChatFormatting.YELLOW);
+                }
+            }
+            case RABBIT -> {
+                if (Cooldowns.use(sl, sp, "rabbit", 30)) {
+                    sp.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 400, 1));
+                    Fx.sound(sl, pos, SoundEvents.RABBIT_AMBIENT, 1.0f, 1.4f);
+                    Fx.particles(sl, ParticleTypes.HEART, x, pos.getY() + 1.6, z, 5, 0.3, 0.0);
+                    Fx.bar(sp, "Thỏ ngọc chúc bạn nhảy cao, may mắn đêm rằm: Nhảy cao 20 giây", ChatFormatting.LIGHT_PURPLE);
+                }
+            }
+            case DRUM -> {
+                Fx.sound(sl, pos, SoundEvents.NOTE_BLOCK_BASEDRUM, 1.2f, 0.8f);
+                Fx.sound(sl, pos, SoundEvents.NOTE_BLOCK_BASS, 1.0f, 0.6f);
+            }
+        }
+        return InteractionResult.SUCCESS_SERVER;
+    }
+}
