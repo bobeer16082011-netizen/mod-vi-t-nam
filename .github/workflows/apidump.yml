@@ -33,6 +33,9 @@ jobs:
             echo "===== $c" >> dump/api.txt
             javap -protected -cp "$CP" "$c" >> dump/api.txt 2>&1 || true
           done
+          for j in $(find $G/caches/fabric-loom/minecraftMaven -name '*.jar' ! -name '*sources*'); do
+            unzip -l "$j" | awk '{print $4}' | grep '\.class$' | sed 's|/|.|g; s|\.class$||' ;
+          done | sort -u > dump/classes.txt
           mkdir -p dump/res && cd dump/res
           CJ=$G/caches/fabric-loom/26.3/minecraft-client.jar
           unzip -o -q "$CJ" 'assets/minecraft/atlases/*' 'assets/minecraft/blockstates/oak_leaves.json' 'assets/minecraft/blockstates/oak_stairs.json' 'assets/minecraft/blockstates/glass.json' 'assets/minecraft/models/block/leaves.json' 'assets/minecraft/models/block/block.json' 'assets/minecraft/models/block/cross.json' 'assets/minecraft/items/oak_leaves.json' 'assets/minecraft/items/oak_stairs.json' 'assets/minecraft/models/item/generated.json' 2>&1 | head -5 || true
