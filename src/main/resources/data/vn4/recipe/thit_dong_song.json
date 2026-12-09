@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#vn4:heo_chin",
+  "minecraft:bone",
+  "minecraft:bone"
+ ],
+ "result": {
+  "id": "vn4:thit_dong_song",
+  "count": 1
+ }
+}

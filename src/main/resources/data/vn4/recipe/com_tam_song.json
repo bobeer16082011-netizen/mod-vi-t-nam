@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:gao_nep",
+  "vn4:gao_nep",
+  "#vn4:heo_chin",
+  "vn4:nuoc_mam"
+ ],
+ "result": {
+  "id": "vn4:com_tam_song",
+  "count": 1
+ }
+}

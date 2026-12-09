@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:bread",
+  "#vn4:heo_chin",
+  "vn4:rau_thom"
+ ],
+ "result": {
+  "id": "vn4:banh_mi_song",
+  "count": 1
+ }
+}

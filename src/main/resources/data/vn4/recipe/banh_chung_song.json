@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:gao_nep",
+  "vn4:gao_nep",
+  "vn4:gao_nep",
+  "vn4:dau_xanh",
+  "vn4:dau_xanh",
+  "vn4:la_dong",
+  "vn4:la_dong"
+ ],
+ "result": {
+  "id": "vn4:banh_chung_song",
+  "count": 1
+ }
+}

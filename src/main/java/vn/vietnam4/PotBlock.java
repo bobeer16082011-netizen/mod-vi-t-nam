@@ -5,7 +5,6 @@ import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,7 +31,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * Nồi nấu (noi_nau), nồi đất (noi_dat) và nồi lẩu (noi_lau), hoàn toàn bằng khối Java, không thực thể.
  * Trạng thái nồi: DISH = món đang nấu (0 = trống), READY = đã chín chờ lấy, PORTIONS = số phần.
- * Chọn món vẫn qua bảng chọn của datapack (function vn4:pot/fresh), nấu qua lệnh /vn4 pot.
+ * Nồi nấu: cầm món sống (xxx_song) chuột phải vào nồi trống để nấu. Nồi đất: cầm 1 cá = cá kho, 2 cá = nồi lẩu.
  */
 public class PotBlock extends DecorBlock {
     public enum Kind { NAU, DAT, LAU }
@@ -65,7 +64,7 @@ public class PotBlock extends DecorBlock {
     // ---- bấm vào nồi ----
 
     private static boolean isFish(ItemStack stack) {
-        return stack.is(h -> h.is(ItemTags.FISHES)) && !stack.hasNonDefault(DataComponents.CUSTOM_MODEL_DATA);
+        return stack.is(h -> h.is(ItemTags.FISHES));
     }
 
     @Override
@@ -89,7 +88,34 @@ public class PotBlock extends DecorBlock {
             }
             return InteractionResult.SUCCESS_SERVER;
         }
+        if (kind == Kind.NAU && state.getValue(DISH) == 0) {
+            Dishes.Dish d = ViItems.rawDish(stack);
+            if (d != null) {
+                if (!(level instanceof ServerLevel sl)) {
+                    return InteractionResult.SUCCESS;
+                }
+                cookRaw(sl, pos, state, player, stack, d);
+                return InteractionResult.SUCCESS_SERVER;
+            }
+        }
         return InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    /** Cầm món sống bấm vào nồi trống: nấu cả chồng (tối đa 8 phần), món theo mùa phải đúng mùa. */
+    private void cookRaw(ServerLevel level, BlockPos pos, BlockState state, Player player, ItemStack stack, Dishes.Dish d) {
+        int want = Dishes.seasonOf(d.id());
+        if (want >= 0 && Cal.season(level.getServer()) != want) {
+            Fx.say(player, d.name() + " là món theo mùa, chỉ nấu được vào mùa " + Cal.SEASONS[want]
+                    + " (lịch mùa của mod, xem bằng /lich).", ChatFormatting.RED);
+            Fx.sound(level, pos, SoundEvents.VILLAGER_NO, 1.0f, 1.0f);
+            return;
+        }
+        int n = Math.min(stack.getCount(), 8);
+        if (!player.hasInfiniteMaterials()) {
+            stack.shrink(n);
+        }
+        begin(level, pos, state, d, n);
+        Fx.say(player, "Bạn cho " + n + " phần " + d.name() + " vào nồi, chín sau " + d.secs() + " giây.", ChatFormatting.YELLOW);
     }
 
     @Override
@@ -103,7 +129,7 @@ public class PotBlock extends DecorBlock {
         }
         if (state.getValue(DISH) == 0) {
             if (kind == Kind.NAU) {
-                Fx.runAs(sl, sp, "function vn4:pot/fresh");
+                Fx.bar(sp, "Cầm món SỐNG (chế ở bàn chế tạo) trên tay rồi chuột phải vào nồi để nấu, tối đa 8 phần", ChatFormatting.GOLD);
             } else {
                 Fx.bar(sp, "Cầm 1 con cá bất kỳ trên tay để kho Cá kho tộ, hoặc cầm 2 con để làm Nồi lẩu", ChatFormatting.GOLD);
             }
@@ -140,13 +166,11 @@ public class PotBlock extends DecorBlock {
             return;
         }
         Fx.say(sp, "Bạn nhận được " + n + " phần " + d.name() + ". Chúc ngon miệng!", ChatFormatting.GREEN);
-        for (int i = 0; i < n; i++) {
-            Fx.runAs(level, sp, "function vn4:item/" + d.id());
-        }
+        LiXiItem.give(sp, ViItems.stack(d.id(), n));
         Fx.sound(level, pos, SoundEvents.NOTE_BLOCK_CHIME, 1.0f, 1.2f);
     }
 
-    /** Bắt đầu nấu một món ở nồi này (dùng bởi /vn4 pot begin). */
+    /** Bắt đầu nấu một món ở nồi này. */
     static void begin(ServerLevel level, BlockPos pos, BlockState state, Dishes.Dish d, int n) {
         level.setBlock(pos, state.setValue(DISH, d.idx()).setValue(READY, false).setValue(PORTIONS, n), 3);
         level.scheduleTick(pos, state.getBlock(), d.secs() * 20);

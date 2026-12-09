@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:banh_chung",
+  "minecraft:bowl"
+ ],
+ "result": {
+  "id": "vn4:banh_chung_dat",
+  "count": 1
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:glass_bottle",
+  "vn4:gao_nep",
+  "vn4:gao_nep"
+ ],
+ "result": {
+  "id": "vn4:ruou_nep_song",
+  "count": 1
+ }
+}

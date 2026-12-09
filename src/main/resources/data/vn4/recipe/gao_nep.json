@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#vn4:lua",
+  "#vn4:lua"
+ ],
+ "result": {
+  "id": "vn4:gao_nep",
+  "count": 4
+ }
+}

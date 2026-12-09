@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:soi_bun",
+  "vn4:soi_bun",
+  "#vn4:bo_chin",
+  "#vn4:bo_chin"
+ ],
+ "result": {
+  "id": "vn4:bun_bo_hue_song",
+  "count": 1
+ }
+}

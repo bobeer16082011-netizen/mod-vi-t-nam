@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:glass_bottle",
+  "minecraft:cocoa_beans",
+  "minecraft:cocoa_beans"
+ ],
+ "result": {
+  "id": "vn4:ca_phe_song",
+  "count": 1
+ }
+}

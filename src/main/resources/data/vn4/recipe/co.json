@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:red_wool",
+  "minecraft:stick"
+ ],
+ "result": {
+  "id": "vn4:co",
+  "count": 1
+ }
+}

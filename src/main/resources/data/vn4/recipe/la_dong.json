@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#vn4:la",
+  "#vn4:la"
+ ],
+ "result": {
+  "id": "vn4:la_dong",
+  "count": 4
+ }
+}

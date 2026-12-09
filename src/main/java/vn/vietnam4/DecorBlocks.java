@@ -76,6 +76,9 @@ public final class DecorBlocks {
                             for (Item i : ITEMS) {
                                 output.accept(i);
                             }
+                            for (Item i : ViItems.ITEMS) {
+                                output.accept(i);
+                            }
                         })
                         .build());
         VietNam.LOGGER.info("Da dang ky {} khoi trang tri that", ITEMS.size());

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:xoi",
+  "minecraft:bowl"
+ ],
+ "result": {
+  "id": "vn4:xoi_dat",
+  "count": 1
+ }
+}

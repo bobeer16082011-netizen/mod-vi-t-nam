@@ -45,6 +45,17 @@ final class Dishes {
         return null;
     }
 
+    /** Mùa duy nhất làm được món này (0 xuân, 1 hạ, 2 thu, 3 đông), hoặc -1 nếu làm quanh năm. */
+    static int seasonOf(String id) {
+        return switch (id) {
+            case "banh_day" -> 0;
+            case "suong_sao" -> 1;
+            case "com_xanh" -> 2;
+            case "khoai_nuong" -> 3;
+            default -> -1;
+        };
+    }
+
     static Dish byId(String id) {
         for (Dish d : ALL) {
             if (d.id().equals(id)) {

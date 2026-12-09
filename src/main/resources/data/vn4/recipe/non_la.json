@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:bamboo",
+  "minecraft:bamboo",
+  "minecraft:bamboo"
+ ],
+ "result": {
+  "id": "vn4:non_la",
+  "count": 1
+ }
+}

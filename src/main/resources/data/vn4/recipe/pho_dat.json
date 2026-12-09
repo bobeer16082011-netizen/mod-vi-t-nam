@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:pho",
+  "minecraft:bowl"
+ ],
+ "result": {
+  "id": "vn4:pho_dat",
+  "count": 1
+ }
+}

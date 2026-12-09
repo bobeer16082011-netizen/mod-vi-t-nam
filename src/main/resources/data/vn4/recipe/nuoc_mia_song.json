@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:glass_bottle",
+  "minecraft:sugar_cane",
+  "minecraft:sugar_cane"
+ ],
+ "result": {
+  "id": "vn4:nuoc_mia_song",
+  "count": 1
+ }
+}

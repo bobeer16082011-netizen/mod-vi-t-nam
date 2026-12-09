@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:mut_tet",
+  "minecraft:bowl"
+ ],
+ "result": {
+  "id": "vn4:mut_tet_dat",
+  "count": 1
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:sugar",
+  "minecraft:sugar",
+  "minecraft:sweet_berries",
+  "minecraft:sweet_berries"
+ ],
+ "result": {
+  "id": "vn4:mut_tet_song",
+  "count": 2
+ }
+}

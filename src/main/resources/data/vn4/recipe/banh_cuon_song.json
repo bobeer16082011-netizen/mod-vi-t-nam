@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:bot_gao",
+  "vn4:bot_gao",
+  "minecraft:brown_mushroom"
+ ],
+ "result": {
+  "id": "vn4:banh_cuon_song",
+  "count": 1
+ }
+}

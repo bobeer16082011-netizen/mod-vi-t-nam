@@ -8,10 +8,12 @@ import org.slf4j.LoggerFactory;
 
 public class VietNam implements ModInitializer {
 	public static final String MOD_ID = "vietnam4";
+	public static final String NS = "vn4";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	@Override
 	public void onInitialize() {
+		ViItems.init();
 		DecorBlocks.init();
 		VnCommands.init();
 		ServerTickEvents.END_SERVER_TICK.register(Sleepers::tick);
@@ -19,6 +21,6 @@ public class VietNam implements ModInitializer {
 	}
 
 	public static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath("vn4", path);
+		return Identifier.fromNamespaceAndPath(NS, path);
 	}
 }

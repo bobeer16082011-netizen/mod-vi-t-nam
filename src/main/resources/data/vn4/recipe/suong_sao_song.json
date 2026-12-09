@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:kelp",
+  "minecraft:kelp",
+  "minecraft:sugar"
+ ],
+ "result": {
+  "id": "vn4:suong_sao_song",
+  "count": 1
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:gao_nep",
+  "vn4:gao_nep",
+  "vn4:dau_xanh",
+  "minecraft:sweet_berries"
+ ],
+ "result": {
+  "id": "vn4:xoi_song",
+  "count": 1
+ }
+}

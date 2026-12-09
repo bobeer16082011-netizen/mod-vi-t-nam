@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#vn4:ca_song",
+  "#vn4:ca_song",
+  "minecraft:glass_bottle"
+ ],
+ "result": {
+  "id": "vn4:nuoc_mam",
+  "count": 3
+ }
+}

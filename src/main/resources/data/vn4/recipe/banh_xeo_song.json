@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:bot_gao",
+  "vn4:bot_gao",
+  "minecraft:egg",
+  "vn4:nuoc_mam"
+ ],
+ "result": {
+  "id": "vn4:banh_xeo_song",
+  "count": 1
+ }
+}

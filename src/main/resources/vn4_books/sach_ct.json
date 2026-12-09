@@ -1,0 +1,1372 @@
+{
+ "title": "Sách Công Thức Việt Nam",
+ "author": "Mod Việt Nam",
+ "pages": [
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "SÁCH CÔNG THỨC\n",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": "VIỆT NAM\n\n",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": "▸ Chế tạo\n",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 2
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 2"
+     }
+    },
+    {
+     "text": "▸ Món sống\n",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 6
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 6"
+     }
+    },
+    {
+     "text": "▸ Nồi nấu\n",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 15
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 15"
+     }
+    },
+    {
+     "text": "▸ Củi và lẩu\n",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 17
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 17"
+     }
+    },
+    {
+     "text": "▸ Đồ trang trí\n",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 19
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 19"
+     }
+    },
+    {
+     "text": "▸ Lễ hội và lân\n",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 21
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 21"
+     }
+    },
+    {
+     "text": "▸ Lệnh nhanh\n",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 23
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 23"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Chế tạo (nguyên liệu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Bánh tráng",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×4",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 1 giấy, 1 lúa mì / bột (hoặc đồ mod bếp)\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Bột gạo",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×4",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 lúa mì / bột (hoặc đồ mod bếp), 1 bột xương\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Cờ đỏ sao vàng",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 1 len đỏ, 1 que gỗ\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Chế tạo (nguyên liệu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Gạo nếp",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×4",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 lúa mì / gạo (hoặc đồ mod bếp)\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Lá dong",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×4",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 lá súng / lá rau (hoặc đồ mod bếp)\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Nón lá",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 3 tre\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Chế tạo (nguyên liệu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Nước mắm",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×3",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 cá sống (hoặc đồ mod bếp), 1 chai thủy tinh\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Pháo hoa Tết",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×2",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 1 giấy, 1 thuốc súng\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Rau thơm",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×4",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 dương xỉ / rau (hoặc đồ mod bếp)\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Chế tạo (nguyên liệu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Sợi bún",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×4",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 3 lúa mì / mì sợi (hoặc đồ mod bếp)\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Đậu xanh",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×4",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 hạt dưa hấu\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Món sống (đem nấu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Bánh Trung Thu (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×2",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 bột gạo, 2 đậu xanh, 1 đường\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Bánh chưng (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 3 gạo nếp, 2 đậu xanh, 2 lá dong\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Bánh cuốn (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 bột gạo, 1 nấm nâu (mộc nhĩ)\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Món sống (đem nấu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Bánh dày giò (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 3 gạo nếp, 1 thịt lợn nướng (hoặc đồ mod bếp)\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Bánh flan (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×2",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 trứng, 1 đường\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Bánh mì (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 1 bánh mì (bread), 1 thịt lợn nướng (hoặc đồ mod bếp), 1 rau thơm\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Món sống (đem nấu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Bánh tro (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 gạo nếp, 1 lá dong\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Bánh xèo (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 bột gạo, 1 trứng, 1 nước mắm\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Bún bò Huế (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 sợi bún, 2 thịt bò nướng (hoặc đồ mod bếp)\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Món sống (đem nấu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Bún chả (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 sợi bún, 1 thịt lợn nướng (hoặc đồ mod bếp), 1 nước mắm\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Cao lầu (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 3 sợi bún (sợi mì), 1 thịt lợn nướng (hoặc đồ mod bếp)\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Chè ba màu (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 đậu xanh, 1 củ dền (đậu đỏ)\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Món sống (đem nấu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Cà phê sữa đá (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 1 chai thủy tinh, 2 hạt ca cao\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Cơm tấm sườn (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 gạo nếp, 1 thịt lợn nướng (hoặc đồ mod bếp), 1 nước mắm\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Cốm xanh (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 gạo nếp, 1 lá dong\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Món sống (đem nấu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Giò chả (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 thịt lợn sống (hoặc đồ mod bếp), 2 lá dong\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Gỏi cuốn (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×2",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 1 bánh tráng, 1 cá tuyết nướng (hoặc đồ mod bếp), 1 rau thơm\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Khoai nướng (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×2",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 khoai tây nướng, 1 đường\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Món sống (đem nấu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Mứt Tết (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×2",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 đường, 2 quả mọng ngọt\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Nem rán (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×3",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 bánh tráng, 1 thịt lợn sống (hoặc đồ mod bếp), 1 rau thơm\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Nước mía (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 1 chai thủy tinh, 2 mía\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Món sống (đem nấu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Phở bò (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 sợi bún, 1 thịt bò nướng (hoặc đồ mod bếp), 1 rau thơm\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Rượu nếp (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 1 chai thủy tinh, 2 gạo nếp\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Sương sáo (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 tảo bẹ (thạch), 1 đường\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Món sống (đem nấu)\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Thịt đông (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 1 thịt lợn nướng (hoặc đồ mod bếp), 2 xương (nấu đông)\n\n",
+     "color": "black"
+    },
+    {
+     "text": "Xôi (chưa nấu)",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": " ×1",
+     "color": "dark_gray"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "Cần: 2 gạo nếp, 1 đậu xanh, 1 quả mọng ngọt\n\n",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Nồi nấu\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Đặt Nồi nấu xuống, cầm món SỐNG (chế ở bàn chế tạo) trên tay rồi chuột phải vào nồi. Cầm cả chồng thì nấu cả chồng, tối đa 8 phần mỗi mẻ.",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Món chín thì nồi kêu chuông, chuột phải vào nồi để lấy. Nồi đang nấu thì không nhặt được. Bốn món theo mùa chỉ nấu được đúng mùa: Bánh dày giò (Xuân), Sương sáo (Hạ), Cốm xanh (Thu), Khoai nướng (Đông).",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Củi và lẩu\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Bó củi: đặt xuống đất, cầm bật lửa chuột phải để nhóm lửa; lửa tự tắt sau vài phút.",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Nồi đất: cầm 1 con cá chuột phải để kho Cá kho tộ, cầm 2 con để làm Nồi lẩu 6 suất. Chuột phải vào nồi lẩu để ăn.",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Đồ trang trí\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Mọi đồ trang trí là khối thật: đặt xuống, nhìn thấy ngay trong bàn chế tạo. Ghế, ghế đẩu, võng: chuột phải để ngồi hoặc nằm. Đèn, bàn thờ: cầm bật lửa chuột phải để thắp.",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Món ăn bày: 1 món ăn đã nấu + 1 cái bát cho ra món bày tương ứng.",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Lễ hội và lân\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Lịch riêng của mod: mỗi mùa 30 ngày game, một năm 4 mùa. Tết (Xuân 1-3), Đoan Ngọ (Hè 5-6), Trung Thu (Thu 15-16), Ông Công Ông Táo (Đông 23-24), Giao thừa (cuối Đông).",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Vào ngày lễ có quà, nhạc trống và pháo hoa. Đoàn múa lân ghé thăm vào dịp lễ: chuột phải vào lân để nhận lộc.",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Lệnh nhanh\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "/viet: hướng dẫn nhanh\n/sotay: Sổ tay Việt Nam\n/sachct: sách này\n/lich: xem ngày, mùa, lễ sắp tới",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "/lixi: mở bao lì xì\n/quale: nhận quà lễ\n/lehoi: danh sách lễ hội",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  }
+ ]
+}

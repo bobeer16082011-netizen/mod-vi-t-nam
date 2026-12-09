@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#vn4:bot",
+  "#vn4:bot",
+  "minecraft:bone_meal"
+ ],
+ "result": {
+  "id": "vn4:bot_gao",
+  "count": 4
+ }
+}

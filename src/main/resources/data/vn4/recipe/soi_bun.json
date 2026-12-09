@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#vn4:soi",
+  "#vn4:soi",
+  "#vn4:soi"
+ ],
+ "result": {
+  "id": "vn4:soi_bun",
+  "count": 4
+ }
+}

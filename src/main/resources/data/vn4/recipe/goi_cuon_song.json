@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:banh_trang",
+  "#vn4:ca_chin",
+  "vn4:rau_thom"
+ ],
+ "result": {
+  "id": "vn4:goi_cuon_song",
+  "count": 2
+ }
+}

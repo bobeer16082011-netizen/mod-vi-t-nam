@@ -104,12 +104,16 @@ jobs:
               "execute if block 24 100 0 vn4:ban_tho[lit=false] run say TEST_ALTAR_HINT_OK" \
               "execute store result score #r t run vn4test use 24 100 0 flint" \
               "execute if block 24 100 0 vn4:ban_tho[lit=true] run say TEST_ALTAR_LIT_OK" \
-              "execute positioned 16 100 0 store result score #r t run vn4 pot check pho" \
-              "execute if score #r t matches 1 run say TEST_POTCHECK_OK" \
-              "execute positioned 16 100 0 run vn4 pot begin pho 3" \
+              "execute store result score #r t run vn4test use 16 100 0 rawsuong" \
+              "execute if block 16 100 0 vn4:noi_nau[dish=0,ready=false] run say TEST_POT_SEASON_OK" \
+              "execute store result score #r t run vn4test use 16 100 0 rawpho" \
               "execute if block 16 100 0 vn4:noi_nau[dish=1,ready=false,portions=3] run say TEST_POT_BEGIN_OK" \
-              "execute positioned 16 100 0 store result score #r t run vn4 pot check pho" \
-              "execute if score #r t matches 0 run say TEST_POTBUSY_OK" \
+              "execute store result score #r t run vn4test use 16 100 0 rawpho" \
+              "execute if block 16 100 0 vn4:noi_nau[dish=1,ready=false,portions=3] run say TEST_POTBUSY_OK" \
+              "execute store result score #r t run vn4test itemcheck" \
+              "execute if score #r t matches 0 run say TEST_ITEMS_OK" \
+              "execute store result score #r t run vn4test lixi" \
+              "execute if score #r t matches 1.. run say TEST_LIXI_OK" \
               "execute store result score #r t run vn4test use 16 100 0 none" \
               "execute if block 16 100 0 vn4:noi_nau[dish=1,ready=false] run say TEST_POT_WAIT_OK" \
               "execute store result score #r t run vn4test use 28 100 0 fish1" \
@@ -141,6 +145,8 @@ jobs:
               "execute if score #s t matches 0 run say TEST_SEAT_SWEEP_OK" \
               "execute store result score #r t run vn4test use 16 100 0 none" \
               "execute if block 16 100 0 vn4:noi_nau[dish=0,ready=false,portions=0] run say TEST_POT_COLLECT_OK" \
+              "execute store result score #r t run vn4test count pho" \
+              "execute if score #r t matches 3 run say TEST_POT_ITEMS_OK" \
               "setblock 30 100 0 vn4:noi_lau[facing=south,portions=1]" \
               "execute store result score #r t run vn4test use 30 100 0 none" \
               "execute if block 30 100 0 vn4:noi_dat run say TEST_LAU_END_OK" \

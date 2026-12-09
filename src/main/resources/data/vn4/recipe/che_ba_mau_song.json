@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:dau_xanh",
+  "vn4:dau_xanh",
+  "minecraft:beetroot"
+ ],
+ "result": {
+  "id": "vn4:che_ba_mau_song",
+  "count": 1
+ }
+}
