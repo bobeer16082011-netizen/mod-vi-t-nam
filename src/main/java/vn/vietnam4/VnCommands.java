@@ -227,12 +227,15 @@ final class VnCommands {
                 .then(Commands.literal("light")
                         .then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> c.getSource().getLevel()
                                 .getBlockState(BlockPosArgument.getLoadedBlockPos(c, "pos")).getLightEmission())))
-                .then(Commands.literal("menu").executes(c -> {
-                    var m = FakePlayer.get(c.getSource().getLevel()).containerMenu;
-                    VietNam.LOGGER.info("TESTINFO menu={}", m.getClass().getName());
-                    return m instanceof net.minecraft.world.inventory.CraftingMenu ? 1
-                            : m instanceof net.minecraft.world.inventory.MerchantMenu ? 2 : 0;
-                }))
+                .then(Commands.literal("menu").then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> {
+                    // người chơi giả của Fabric không mở được bảng thật, nên kiểm tra phần tạo bảng
+                    ServerLevel lv = c.getSource().getLevel();
+                    BlockPos mp = BlockPosArgument.getLoadedBlockPos(c, "pos");
+                    FakePlayer fp = FakePlayer.get(lv);
+                    fp.snapTo(mp.getX() + 0.5, mp.getY() + 1.0, mp.getZ() + 3.5);
+                    var m = TableBlock.provider(lv, mp).createMenu(1, fp.getInventory(), fp);
+                    return m instanceof net.minecraft.world.inventory.CraftingMenu && m.stillValid(fp) ? 1 : 0;
+                })))
                 .then(Commands.literal("npccount")
                         .then(Commands.argument("kind", IntegerArgumentType.integer(1, 3))
                                 .executes(c -> Npcs.count(c.getSource().getLevel(), IntegerArgumentType.getInteger(c, "kind")))))
@@ -305,15 +308,6 @@ final class VnCommands {
         Vec3 at = src.getPosition();
         Npcs.spawn(level, kind, Math.floor(at.x) + 0.5, Math.floor(at.y), Math.floor(at.z) + 0.5, 0.0f);
         int n = Npcs.count(level, kind);
-        for (var e : level.getAllEntities()) {
-            for (String t : e.entityTags()) {
-                if (t.startsWith("vn_")) {
-                    VietNam.LOGGER.info("TESTINFO npc kind={} entity={} tags={}", kind, e.getType(), e.entityTags());
-                    break;
-                }
-            }
-        }
-        VietNam.LOGGER.info("TESTINFO npc kind={} count={}", kind, n);
         return n;
     }
 

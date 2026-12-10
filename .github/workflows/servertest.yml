@@ -135,8 +135,8 @@ jobs:
               "execute store result score #r t run vn4test use 6 100 4 none" \
               "execute if score #r t matches 1 run say TEST_LICH_OK" \
               "execute store result score #r t run vn4test use 0 100 4 none" \
-              "execute store result score #m t run vn4test menu" \
-              "execute if score #m t matches 1 run say TEST_TABLE_MENU_OK" \
+              "execute store result score #m t run vn4test menu 0 100 4" \
+              "execute if score #r t matches 1 if score #m t matches 1 run say TEST_TABLE_MENU_OK" \
               "execute store result score #r t run vn4test fest" \
               "execute if score #r t matches 1 run say TEST_FEST_TET_OK" \
               "lehoi 3" \

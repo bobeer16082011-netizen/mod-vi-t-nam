@@ -54,7 +54,11 @@ final class Legacy {
             }
         }
         for (String o : OBJECTIVES) {
-            Fx.runServer(server, "scoreboard objectives remove " + o);
+            var sb = server.getScoreboard();
+            var obj = sb.getObjective(o);
+            if (obj != null) {
+                sb.removeObjective(obj);
+            }
         }
         return n;
     }

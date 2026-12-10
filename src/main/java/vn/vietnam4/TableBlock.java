@@ -28,13 +28,18 @@ public class TableBlock extends DecorBlock {
         if (!(level instanceof ServerLevel)) {
             return InteractionResult.SUCCESS;
         }
-        player.openMenu(new SimpleMenuProvider((id, inv, p) -> new CraftingMenu(id, inv, ContainerLevelAccess.create(level, pos)) {
+        player.openMenu(provider(level, pos));
+        return InteractionResult.SUCCESS_SERVER;
+    }
+
+    /** Bảng chế tạo gắn với khối này: còn mở khi khối còn đó và người chơi trong tầm 8 ô. */
+    static SimpleMenuProvider provider(Level level, BlockPos pos) {
+        return new SimpleMenuProvider((id, inv, p) -> new CraftingMenu(id, inv, ContainerLevelAccess.create(level, pos)) {
             @Override
             public boolean stillValid(Player pl) {
                 return level.getBlockState(pos).getBlock() instanceof TableBlock
                         && pl.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 64.0;
             }
-        }, Component.translatable("block.vn4.ban_che_tao")));
-        return InteractionResult.SUCCESS_SERVER;
+        }, Component.translatable("block.vn4.ban_che_tao"));
     }
 }
