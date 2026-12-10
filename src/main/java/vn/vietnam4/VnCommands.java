@@ -308,6 +308,7 @@ final class VnCommands {
         Vec3 at = src.getPosition();
         Npcs.spawn(level, kind, Math.floor(at.x) + 0.5, Math.floor(at.y), Math.floor(at.z) + 0.5, 0.0f);
         int n = Npcs.count(level, kind);
+        VietNam.LOGGER.info("TEST npc kind={} tai={} {} {} dem={}", kind, at.x, at.y, at.z, n);
         return n;
     }
 

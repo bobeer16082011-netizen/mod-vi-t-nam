@@ -165,11 +165,11 @@ jobs:
               "execute if score #r t matches 14 run say TEST_SHOP_THUONG_OK" \
               "execute store result score #r t run vn4test lanclick" \
               "execute if score #r t matches 1 run say TEST_LAN_CLICK_OK" \
-              "execute store result score #r t run vn4test npc 1" \
+              "execute store result score #r t positioned 6 100 12 run vn4test npc 1" \
               "execute if score #r t matches 6 run say TEST_NPC_ODO_OK" \
-              "execute store result score #r t run vn4test npc 2" \
+              "execute store result score #r t positioned 6 100 12 run vn4test npc 2" \
               "execute if score #r t matches 6 run say TEST_NPC_THUONG_OK" \
-              "execute store result score #r t run vn4test npc 3" \
+              "execute store result score #r t positioned 6 100 12 run vn4test npc 3" \
               "execute if score #r t matches 4 run say TEST_NPC_LAN_OK" \
               "@wait1" \
               "execute store result score #r t run vn4test figs" \
@@ -181,7 +181,7 @@ jobs:
               "execute if score #r t matches 0 run say TEST_ODO_LEAVE_OK" \
               "execute store result score #r t run vn4test npccount 2" \
               "execute if score #r t matches 0 run say TEST_THUONG_LEAVE_OK" \
-              "execute store result score #r t run vn4test npc 1" \
+              "execute store result score #r t positioned 6 100 12 run vn4test npc 1" \
               "execute if score #r t matches 6 run say TEST_NPC_ODO2_OK" \
               "scoreboard players set #r t -1" \
               "execute store success score #r t run viet" \
