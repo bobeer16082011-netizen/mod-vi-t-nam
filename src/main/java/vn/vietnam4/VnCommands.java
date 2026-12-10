@@ -229,6 +229,7 @@ final class VnCommands {
                                 .getBlockState(BlockPosArgument.getLoadedBlockPos(c, "pos")).getLightEmission())))
                 .then(Commands.literal("menu").executes(c -> {
                     var m = FakePlayer.get(c.getSource().getLevel()).containerMenu;
+                    VietNam.LOGGER.info("TESTINFO menu={}", m.getClass().getName());
                     return m instanceof net.minecraft.world.inventory.CraftingMenu ? 1
                             : m instanceof net.minecraft.world.inventory.MerchantMenu ? 2 : 0;
                 }))
@@ -303,7 +304,17 @@ final class VnCommands {
         ServerLevel level = src.getLevel();
         Vec3 at = src.getPosition();
         Npcs.spawn(level, kind, Math.floor(at.x) + 0.5, Math.floor(at.y), Math.floor(at.z) + 0.5, 0.0f);
-        return Npcs.count(level, kind);
+        int n = Npcs.count(level, kind);
+        for (var e : level.getAllEntities()) {
+            for (String t : e.entityTags()) {
+                if (t.startsWith("vn_")) {
+                    VietNam.LOGGER.info("TESTINFO npc kind={} entity={} tags={}", kind, e.getType(), e.entityTags());
+                    break;
+                }
+            }
+        }
+        VietNam.LOGGER.info("TESTINFO npc kind={} count={}", kind, n);
+        return n;
     }
 
     /** Người chơi giả bấm vào Lân: nhận 1 lì xì. */

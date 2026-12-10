@@ -264,6 +264,8 @@ jobs:
               "execute store result score #s t run vn4test seats" \
               "execute if score #s t matches 0 run say TEST_HAMMOCK_SEAT_GONE_OK" \
               "kill @e[tag=t_pig]" \
+              "execute store result score #r t run vn4 donsach" \
+              "execute if score #r t matches 0.. run say TEST_DONSACH_OK" \
               "list" ; do
               if [ "$c" = "@wait" ]; then sleep 40; continue; fi
               if [ "$c" = "@wait1" ]; then sleep 3; continue; fi

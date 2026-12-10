@@ -1,12 +1,9 @@
 package vn.vietnam4;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Optional;
-import java.util.UUID;
 
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.ChatFormatting;
@@ -38,7 +35,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.phys.AABB;
 
 /**
  * Ba nhóm khách ghé thăm (bản Java của odo/thuong/lan trong datapack cũ):
@@ -57,7 +53,6 @@ final class Npcs {
 
     private static long lastDay = Long.MIN_VALUE;
     private static int lanCool = 0;
-    private static final Map<UUID, Integer> LAN_LIFE = new HashMap<>();
     private static final List<Display.ItemDisplay> FIGS = new ArrayList<>();
 
     private Npcs() {}
@@ -240,16 +235,27 @@ final class Npcs {
             }
         }
         for (Entity e : lan) {
-            Integer life = LAN_LIFE.get(e.getUUID());
-            if (life == null) {
-                // còn sót lại từ lần chạy trước: dọn lặng lẽ
-                e.discard();
-                continue;
+            // thời gian còn lại (giây) nằm ngay trong thẻ vn_life_N của thực thể, nên không mất khi khởi động lại
+            int life = 0;
+            String old = null;
+            for (String t : e.entityTags()) {
+                if (t.startsWith("vn_life_")) {
+                    old = t;
+                    try {
+                        life = Integer.parseInt(t.substring(8));
+                    } catch (NumberFormatException ex) {
+                        life = 0;
+                    }
+                    break;
+                }
+            }
+            if (old != null) {
+                e.removeTag(old);
             }
             if (life <= 1) {
                 lanBye(ow, e);
             } else {
-                LAN_LIFE.put(e.getUUID(), life - 1);
+                e.addTag("vn_life_" + (life - 1));
             }
         }
         // hình không còn chủ thì xóa
@@ -417,12 +423,8 @@ final class Npcs {
         double lz = Math.sin(rad);
         if (kind == LAN) {
             run(level, String.format(Locale.ROOT,
-                    "summon minecraft:interaction %s %s %s {Tags:[\"vn_lan\"],width:2.6f,height:2.8f,response:1b}",
+                    "summon minecraft:interaction %s %s %s {Tags:[\"vn_lan\",\"vn_life_180\"],width:2.6f,height:2.8f,response:1b}",
                     num(x), num(y), num(z)));
-            for (Entity e : level.getEntitiesOfClass(Entity.class, new AABB(x - 1, y - 1, z - 1, x + 1, y + 2, z + 1),
-                    en -> en.entityTags().contains("vn_lan"))) {
-                LAN_LIFE.put(e.getUUID(), 180);
-            }
             run(level, display("\"vn_lan_d\",\"vn_fig\",\"vn_fig_lan\"", "lan_dance", x, y, z, yaw, 2.2, 1.1));
             run(level, label("lan", "Đoàn múa lân", "gold", x, y + 3.3, z));
             run(level, display("\"vn_lan_d\",\"vn_fig\",\"vn_fig_lan2\"", "lan_nhac",
@@ -460,7 +462,6 @@ final class Npcs {
     }
 
     private static void lanBye(ServerLevel level, Entity e) {
-        LAN_LIFE.remove(e.getUUID());
         level.sendParticles(ParticleTypes.POOF, e.getX(), e.getY() + 1, e.getZ(), 20, 0.6, 0.8, 0.6, 0.05);
         level.playSound(null, e.blockPosition(), SoundEvents.VILLAGER_CELEBRATE, SoundSource.NEUTRAL, 1.0f, 1.0f);
         for (ServerPlayer p : level.players()) {

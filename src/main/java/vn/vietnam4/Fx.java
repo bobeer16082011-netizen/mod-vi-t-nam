@@ -60,6 +60,10 @@ final class Fx {
 
     /** Chạy một lệnh với quyền máy chủ (không có người chơi). */
     static void runServer(MinecraftServer server, String command) {
-        server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), command);
+        try {
+            server.getCommands().getDispatcher().execute(command, server.createCommandSourceStack().withSuppressedOutput());
+        } catch (com.mojang.brigadier.exceptions.CommandSyntaxException e) {
+            VietNam.LOGGER.error("Lenh noi bo loi: {} -> {}", command, e.getMessage());
+        }
     }
 }
