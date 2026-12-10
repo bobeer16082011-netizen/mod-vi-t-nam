@@ -41,10 +41,13 @@ public final class DecorBlocks {
         Map<Direction, VoxelShape> sh = shapes(e);
         BlockBehaviour.Properties props = base(key);
         return switch (e.id()) {
+            case "ghe_dau" -> new SeatBlock(props, sh, 0.72);
+            case "ghe_tua" -> new SeatBlock(props, sh, 0.65);
+            case "bo_ban_ghe" -> new StoolBlock(props, sh);
             case "vong", "vong_xanh", "vong_hoa", "vong_la", "vong_luoi" -> new HammockBlock(props, sh);
             case "den_dau" -> new LampBlock(props.lightLevel(s -> s.getValue(LampBlock.LIT) ? 14 : 0), sh);
             case "ban_tho" -> new AltarBlock(props, sh);
-            case "am_chen" -> new PerkBlock(props, sh, PerkBlock.Kind.TEA);
+            case "ban_tra", "am_chen" -> new PerkBlock(props, sh, PerkBlock.Kind.TEA);
             case "mam_com" -> new PerkBlock(props, sh, PerkBlock.Kind.MEAL);
             case "tho_ngoc" -> new PerkBlock(props, sh, PerkBlock.Kind.RABBIT);
             case "trong_ech" -> new PerkBlock(props, sh, PerkBlock.Kind.DRUM);

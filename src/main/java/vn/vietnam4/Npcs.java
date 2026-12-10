@@ -361,7 +361,7 @@ final class Npcs {
                 switch (kind) {
                     case ODO -> Fx.say(q, "Ông đồ đã đến ngồi viết chữ. Chuột phải vào ông để mua chữ Phúc, Lộc, Thọ, câu đối, "
                             + "bàn thờ, cây mai, cây đào...", ChatFormatting.GOLD);
-                    case THUONG -> Fx.say(q, "Ông bán hàng đã ghé qua. Chuột phải vào ông để mua rổ tre, ấm chén, võng, đèn...",
+                    case THUONG -> Fx.say(q, "Ông bán hàng đã ghé qua. Chuột phải vào ông để mua rổ tre, bàn ghế, võng, đèn...",
                             ChatFormatting.GREEN);
                     default -> Fx.say(q, "Đoàn múa lân đã đến! Nghe tiếng trống, chuột phải vào Lân để xin lộc đầu năm.",
                             ChatFormatting.GOLD);
@@ -543,8 +543,12 @@ final class Npcs {
             new Trade("ro_tre", "emerald", 1, null, 0),
             new Trade("am_chen", "emerald", 1, null, 0),
             new Trade("den_dau", "emerald", 1, null, 0),
+            new Trade("ghe_dau", "emerald", 1, null, 0),
             new Trade("trong_ech", "emerald", 2, null, 0),
+            new Trade("ban_tra", "emerald", 2, null, 0),
             new Trade("mam_com", "emerald", 2, null, 0),
+            new Trade("bo_ban_ghe", "emerald", 3, null, 0),
+            new Trade("ghe_tua", "emerald", 2, null, 0),
             new Trade("vong", "emerald", 3, null, 0),
             new Trade("vong_xanh", "emerald", 3, null, 0),
             new Trade("vong_hoa", "emerald", 3, null, 0),

@@ -257,7 +257,7 @@ SECTIONS = [
     ]),
     ("Đồ trang trí", [
         "Mọi đồ trang trí là khối thật: đặt xuống, nhìn thấy ngay trong bàn chế tạo. "
-        "Võng: chuột phải để nằm. Đèn, bàn thờ: cầm bật lửa chuột phải để thắp.",
+        "Ghế, ghế đẩu, võng: chuột phải để ngồi hoặc nằm. Đèn, bàn thờ: cầm bật lửa chuột phải để thắp.",
         "Món ăn bày: 1 món ăn đã nấu + 1 cái bát cho ra món bày tương ứng. "
         "Bàn chế tạo Việt Nam: bàn chế tạo + thuốc nhuộm đỏ. Lịch: 2 giấy + thuốc nhuộm đỏ. "
         "Lồng đèn: 2 giấy + 1 đuốc.",
@@ -265,7 +265,7 @@ SECTIONS = [
     ("Khách ghé thăm", [
         "Ông đồ ngồi viết chữ gần Tết (cuối Đông, đầu Xuân) và thỉnh thoảng vào ban ngày. "
         "Chuột phải vào ông để mua chữ Phúc, Lộc, Thọ, câu đối bằng giấy + túi mực, hoặc bàn thờ, cây mai, cây đào bằng ngọc lục bảo.",
-        "Ông bán hàng ghé khoảng 1 ngày trong 3, ban ngày: rổ tre, ấm chén, mâm cơm, võng... trả bằng ngọc lục bảo. "
+        "Ông bán hàng ghé khoảng 1 ngày trong 3, ban ngày: rổ tre, ghế, bàn, võng... trả bằng ngọc lục bảo. "
         "Ông không ở lại ban đêm.",
     ]),
     ("Lễ hội và lân", [
