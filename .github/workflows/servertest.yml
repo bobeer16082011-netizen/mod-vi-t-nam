@@ -62,10 +62,8 @@ jobs:
               "give @a vn4:cay_dao" \
               "loot spawn 0 102 0 loot vn4:blocks/cay_dao" \
               "data get entity @e[type=minecraft:item,limit=1] Item" \
-              "setblock 8 100 0 vn4:ban_tra[facing=east]" \
-              "setblock 10 100 0 vn4:ghe_dau[facing=south]" \
+              "setblock 8 100 0 vn4:am_chen[facing=east]" \
               "setblock 12 100 0 vn4:mam_com[facing=west]" \
-              "setblock 14 100 0 vn4:bo_ban_ghe[facing=north]" \
               "setblock 16 100 0 vn4:noi_nau[facing=north]" \
               "setblock 18 100 0 vn4:den_dau[facing=east]" \
               "setblock 20 100 0 vn4:vong[facing=north]" \
@@ -77,16 +75,12 @@ jobs:
               "execute unless entity @e[type=minecraft:interaction] unless entity @e[type=minecraft:item_display] unless entity @e[type=minecraft:armor_stand] run say TEST_NO_ENTITY_OK" \
               "execute if block 18 100 0 vn4:den_dau[lit=false] run say TEST_LAMP_DEFAULT_OK" \
               "execute if block 16 100 0 vn4:noi_nau[dish=0,ready=false] run say TEST_POT_IDLE_OK" \
-              "execute store result score #r t run vn4test use 10 100 0 none" \
-              "execute if score #r t matches 1 run say TEST_USE_SEAT_OK" \
               "execute store result score #r t run vn4test use 12 100 0 none" \
               "execute if score #r t matches 1 run say TEST_USE_MEAL_OK" \
               "execute store result score #r t run vn4test use 8 100 0 none" \
               "execute if score #r t matches 1 run say TEST_USE_TEA_OK" \
               "execute store result score #r t run vn4test use 26 100 0 none" \
               "execute if score #r t matches 1 run say TEST_USE_RABBIT_OK" \
-              "execute store result score #r t run vn4test use 14 100 0 none" \
-              "execute if score #r t matches 1 run say TEST_USE_STOOL_OK" \
               "execute store result score #r t run vn4test use 18 100 0 none" \
               "execute if block 18 100 0 vn4:den_dau[lit=false] run say TEST_LAMP_HINT_OK" \
               "execute store result score #r t run vn4test use 18 100 0 flint" \
@@ -162,7 +156,7 @@ jobs:
               "execute store result score #r t run vn4test shop 1" \
               "execute if score #r t matches 11 run say TEST_SHOP_ODO_OK" \
               "execute store result score #r t run vn4test shop 2" \
-              "execute if score #r t matches 14 run say TEST_SHOP_THUONG_OK" \
+              "execute if score #r t matches 10 run say TEST_SHOP_THUONG_OK" \
               "execute store result score #r t run vn4test lanclick" \
               "execute if score #r t matches 1 run say TEST_LAN_CLICK_OK" \
               "execute store result score #r t positioned 6 100 12 run vn4test npc 1" \
@@ -247,13 +241,6 @@ jobs:
               "setblock 30 100 0 vn4:noi_lau[facing=south,portions=1]" \
               "execute store result score #r t run vn4test use 30 100 0 none" \
               "execute if block 30 100 0 vn4:noi_dat run say TEST_LAU_END_OK" \
-              "summon minecraft:pig 10.5 100.72 0.5 {Tags:[\"t_pig\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b}" \
-              "execute store result score #s t run vn4test sitpig" \
-              "execute if score #s t matches 1 run say TEST_SEAT_BLOCK_SIT_OK" \
-              "setblock 10 100 0 minecraft:air destroy" \
-              "execute store result score #s t run vn4test seats" \
-              "execute if score #s t matches 0 run say TEST_SEAT_BLOCK_GONE_OK" \
-              "kill @e[tag=t_pig]" \
               "summon minecraft:pig 20.5 100.8 0.5 {Tags:[\"t_pig\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b}" \
               "execute store result score #s t run vn4test sitpig" \
               "execute if score #s t matches 1 run say TEST_HAMMOCK_SIT_OK" \

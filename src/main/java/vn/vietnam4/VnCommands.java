@@ -173,7 +173,7 @@ final class VnCommands {
                 "Ép lễ hội để thử quà và pháo hoa: /lehoi 1..5. Tắt: /lehoi tat"));
         p.sendSystemMessage(entry("Gọi Ông đồ đến ngay (thử)", "/odo", "Ông đồ bán chữ Phúc, Lộc, Thọ, câu đối. Bình thường ông tự đến gần Tết"));
         p.sendSystemMessage(entry("Mời Ông đồ ra về", "/odo ve", "Xóa Ông đồ đang ở gần"));
-        p.sendSystemMessage(entry("Gọi Ông bán hàng đến ngay (thử)", "/thuong", "Bán rổ, bàn, ghế, võng... Bình thường ông tự ghé khoảng 1 ngày trong 3"));
+        p.sendSystemMessage(entry("Gọi Ông bán hàng đến ngay (thử)", "/thuong", "Bán rổ, ấm chén, võng... Bình thường ông tự ghé khoảng 1 ngày trong 3"));
         p.sendSystemMessage(entry("Mời Ông bán hàng ra về", "/thuong ve", "Xóa Ông bán hàng đang ở gần"));
         p.sendSystemMessage(entry("Gọi Đoàn múa lân đến ngay (thử)", "/lan", "Lân, trống múa 3 phút. Bình thường đoàn tự đến dịp Tết, Trung Thu, Giao thừa"));
         p.sendSystemMessage(entry("Mời Đoàn múa lân ra về", "/lan ve", "Xóa Đoàn múa lân đang ở gần"));
