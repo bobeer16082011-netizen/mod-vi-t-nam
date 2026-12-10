@@ -28,6 +28,8 @@ public final class DecorBlocks {
     public static final List<Item> ITEMS = new ArrayList<>();
     /** id → khối, để các khối khác (vd. nồi lẩu thành nồi đất) tìm nhau. */
     public static final Map<String, Block> BLOCKS = new HashMap<>();
+    /** id → vật phẩm khối (để quà lễ hội, cửa hàng... cho khối như vật phẩm thường). */
+    public static final Map<String, Item> ITEM_BY_ID = new HashMap<>();
 
     private DecorBlocks() {}
 
@@ -52,6 +54,10 @@ public final class DecorBlocks {
             case "noi_nau" -> new PotBlock(props, sh, PotBlock.Kind.NAU);
             case "noi_dat" -> new PotBlock(props, sh, PotBlock.Kind.DAT);
             case "noi_lau" -> new PotBlock(props, sh, PotBlock.Kind.LAU);
+            case "ban_che_tao" -> new TableBlock(props, sh);
+            case "lich" -> new LichBlock(props, sh);
+            case "cui" -> new CuiBlock(props.lightLevel(s -> CuiBlock.burning(s) ? 13 : 0), sh);
+            case "long_den" -> new DecorBlock(props.lightLevel(s -> 13), sh);
             default -> new DecorBlock(props, sh);
         };
     }
@@ -66,6 +72,7 @@ public final class DecorBlocks {
             Item item = Registry.register(BuiltInRegistries.ITEM, id,
                     new BlockItem(block, new Item.Properties().setId(ikey).useBlockDescriptionPrefix()));
             ITEMS.add(item);
+            ITEM_BY_ID.put(e.id(), item);
         }
         Identifier tabId = VietNam.id("decor");
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, tabId,

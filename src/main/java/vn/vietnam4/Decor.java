@@ -60,7 +60,11 @@ final class Decor {
         new Entry("com_xanh_dat", 0.0, 0.0, 0.0, 16.0, 5.838, 16.0),
         new Entry("khoai_nuong_dat", 0.0, 0.0, 0.65, 16.0, 6.321, 15.35),
         new Entry("noi_nau", 0.0, 0.0, 0.0, 16.0, 16.0, 16.0),
-        new Entry("noi_lau", 0.0, 0.0, 0.0, 16.0, 14.88, 16.0)
+        new Entry("noi_lau", 0.0, 0.0, 0.0, 16.0, 14.88, 16.0),
+        new Entry("ban_che_tao", 0.2, 0.0, 0.2, 15.8, 11.9, 15.8),
+        new Entry("cui", 0.6, 0.0, 0.6, 15.4, 7.2, 15.4),
+        new Entry("long_den", 1.025, 0.0, 5.4, 14.975, 16.0, 10.6),
+        new Entry("lich", 3.0, 0.0, 5.5, 13.0, 16.0, 10.5)
     };
 
     private Decor() {}

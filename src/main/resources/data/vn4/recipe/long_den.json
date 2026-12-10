@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:paper",
+  "minecraft:paper",
+  "minecraft:torch"
+ ],
+ "result": {
+  "id": "vn4:long_den",
+  "count": 1
+ }
+}

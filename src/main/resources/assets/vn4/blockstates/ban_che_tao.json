@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "vn4:block/ban_che_tao"
+  },
+  "facing=east": {
+   "model": "vn4:block/ban_che_tao",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "vn4:block/ban_che_tao",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "vn4:block/ban_che_tao",
+   "y": 270
+  }
+ }
+}

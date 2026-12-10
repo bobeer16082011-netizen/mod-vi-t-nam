@@ -3,6 +3,7 @@ package vn.vietnam4;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.FakePlayer;
@@ -10,7 +11,15 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.network.chat.HoverEvent;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -37,12 +46,137 @@ final class VnCommands {
             root.then(Commands.literal("vongskip")
                     .then(Commands.literal("on").executes(c -> vongSkip(c.getSource(), true)))
                     .then(Commands.literal("off").executes(c -> vongSkip(c.getSource(), false))));
+            root.then(Commands.literal("phaohoa")
+                    .then(Commands.literal("bat").executes(c -> phaoHoa(c.getSource(), true)))
+                    .then(Commands.literal("tat").executes(c -> phaoHoa(c.getSource(), false))));
             dispatcher.register(root);
+
+            registerPlayerCommands(dispatcher);
 
             if (Boolean.getBoolean("vn4.test")) {
                 registerTests(dispatcher);
             }
         });
+    }
+
+    // ---- lệnh cho người chơi (thay cho các /trigger của datapack cũ) ----
+
+    @FunctionalInterface
+    private interface PlayerAction {
+        void run(ServerLevel level, ServerPlayer p) throws CommandSyntaxException;
+    }
+
+    private static com.mojang.brigadier.Command<CommandSourceStack> player(PlayerAction a) {
+        return c -> {
+            ServerPlayer p = c.getSource().getPlayerOrException();
+            a.run(c.getSource().getLevel(), p);
+            return 1;
+        };
+    }
+
+    private static void both(com.mojang.brigadier.CommandDispatcher<CommandSourceStack> d, String name,
+                             com.mojang.brigadier.Command<CommandSourceStack> cmd) {
+        d.register(Commands.literal(name).executes(cmd));
+    }
+
+    private static void registerPlayerCommands(com.mojang.brigadier.CommandDispatcher<CommandSourceStack> d) {
+        d.register(Commands.literal("viet").executes(player((lv, p) -> menu(p))));
+        both(d, "lich", player((lv, p) -> {
+            Fx.sound(lv, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, 1.0f, 1.0f);
+            Fest.info(lv.getServer(), p);
+        }));
+        both(d, "quale", player((lv, p) -> Fest.claim(p, lv.getServer())));
+        both(d, "lixi", player((lv, p) -> openLiXi(lv, p)));
+        both(d, "sotay", player((lv, p) -> LiXiItem.give(p, ViItems.stack("so_tay", 1))));
+        both(d, "sachct", player((lv, p) -> {
+            LiXiItem.give(p, ViItems.stack("sach_ct", 1));
+            Fx.bar(p, "Đã nhận Sách Công Thức Việt Nam", ChatFormatting.GOLD);
+        }));
+        both(d, "chetao", player((lv, p) -> {
+            LiXiItem.give(p, ViItems.stack("ban_che_tao", 1));
+            Fx.bar(p, "Đã nhận Bàn chế tạo Việt Nam: đặt xuống rồi chuột phải để chế tạo", ChatFormatting.GOLD);
+        }));
+        d.register(Commands.literal("lehoi")
+                .then(Commands.argument("so", IntegerArgumentType.integer(1, 5)).executes(c -> {
+                    int n = IntegerArgumentType.getInteger(c, "so");
+                    Fest.force(c.getSource().getServer(), n);
+                    c.getSource().sendSuccess(() -> Component.literal("Đã bật lễ hội thử cho mọi người. Quà sẽ phát trong vài giây. "
+                            + "Tắt: /lehoi tat"), false);
+                    return 1;
+                }))
+                .then(Commands.literal("tat").executes(c -> {
+                    Fest.forced = 0;
+                    c.getSource().sendSuccess(() -> Component.literal("Đã tắt lễ hội thử."), false);
+                    return 1;
+                }))
+                .executes(c -> {
+                    c.getSource().sendSuccess(() -> Component.literal("Thử lễ hội: /lehoi 1 (Tết) 2 (Đoan Ngọ) 3 (Trung Thu) "
+                            + "4 (Ông Táo) 5 (Giao thừa). Tắt: /lehoi tat"), false);
+                    return 1;
+                }));
+        npcCommand(d, "odo", Npcs.ODO, "Ông đồ");
+        npcCommand(d, "thuong", Npcs.THUONG, "Ông bán hàng");
+        npcCommand(d, "lan", Npcs.LAN, "Đoàn múa lân");
+    }
+
+    private static void npcCommand(com.mojang.brigadier.CommandDispatcher<CommandSourceStack> d, String name, int kind, String who) {
+        d.register(Commands.literal(name)
+                .then(Commands.literal("ve").executes(player((lv, p) -> {
+                    Npcs.leaveAll(lv, kind);
+                    Fx.say(p, "Đã mời " + who + " ra về.", ChatFormatting.WHITE);
+                })))
+                .executes(player((lv, p) -> {
+                    if (Npcs.count(lv, kind) > 0) {
+                        Fx.say(p, who + " đang ở đâu đó gần đây rồi (nhìn quanh), hoặc gõ /" + name + " ve để mời ra về.",
+                                ChatFormatting.GRAY);
+                    } else if (!Npcs.summonFront(lv, p, kind)) {
+                        Fx.say(p, "Không tìm được chỗ trống gần bạn. Hãy ra chỗ thoáng hơn rồi thử lại.", ChatFormatting.GRAY);
+                    }
+                })));
+    }
+
+    private static void openLiXi(ServerLevel lv, ServerPlayer p) {
+        for (ItemStack s : p.getInventory().getNonEquipmentItems()) {
+            if ("li_xi".equals(ViItems.idOf(s))) {
+                s.shrink(1);
+                LiXiItem.open(lv, p);
+                return;
+            }
+        }
+        Fx.say(p, "Bạn không có bao lì xì nào. Lì xì nhận được vào dịp Tết (hoặc /lehoi 1 để thử).", ChatFormatting.GRAY);
+    }
+
+    private static MutableComponent entry(String text, String cmd, String hover) {
+        return Component.literal("  ▸ " + text).withStyle(Style.EMPTY.withColor(ChatFormatting.YELLOW)
+                .withClickEvent(new ClickEvent.RunCommand(cmd))
+                .withHoverEvent(new HoverEvent.ShowText(Component.literal(hover))));
+    }
+
+    private static void menu(ServerPlayer p) {
+        p.sendSystemMessage(Component.empty().append(Component.literal("═══ ").withStyle(ChatFormatting.RED))
+                .append(Component.literal("VIỆT NAM").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
+                .append(Component.literal(" ═══").withStyle(ChatFormatting.RED)));
+        p.sendSystemMessage(entry("Nhận thêm Bàn chế tạo Việt Nam", "/chetao",
+                "Đặt xuống, chuột phải để chế tạo. Công thức Việt Nam dùng được cả ở bàn chế tạo thường"));
+        p.sendSystemMessage(entry("Lịch lễ hội (còn bao nhiêu ngày)", "/lich", "Xem hôm nay và các lễ hội sắp tới"));
+        p.sendSystemMessage(entry("Nhận quà lễ hội hôm nay", "/quale", "Nếu hôm nay có lễ hội mà chưa nhận quà"));
+        p.sendSystemMessage(entry("Mở bao lì xì trong túi", "/lixi", "Mở một bao lì xì (cũng có thể chuột phải)"));
+        p.sendSystemMessage(entry("Sổ tay Việt Nam (nhận sách)", "/sotay", "Sách giới thiệu đất nước, lịch sử, văn hóa"));
+        p.sendSystemMessage(entry("Sách công thức (có hình)", "/sachct", "Mọi công thức, giá hàng, đồ trang trí"));
+        p.sendSystemMessage(entry("Thử lễ hội ngay (Trung Thu)", "/lehoi 3",
+                "Ép lễ hội để thử quà và pháo hoa: /lehoi 1..5. Tắt: /lehoi tat"));
+        p.sendSystemMessage(entry("Gọi Ông đồ đến ngay (thử)", "/odo", "Ông đồ bán chữ Phúc, Lộc, Thọ, câu đối. Bình thường ông tự đến gần Tết"));
+        p.sendSystemMessage(entry("Mời Ông đồ ra về", "/odo ve", "Xóa Ông đồ đang ở gần"));
+        p.sendSystemMessage(entry("Gọi Ông bán hàng đến ngay (thử)", "/thuong", "Bán rổ, bàn, ghế, võng... Bình thường ông tự ghé khoảng 1 ngày trong 3"));
+        p.sendSystemMessage(entry("Mời Ông bán hàng ra về", "/thuong ve", "Xóa Ông bán hàng đang ở gần"));
+        p.sendSystemMessage(entry("Gọi Đoàn múa lân đến ngay (thử)", "/lan", "Lân, trống múa 3 phút. Bình thường đoàn tự đến dịp Tết, Trung Thu, Giao thừa"));
+        p.sendSystemMessage(entry("Mời Đoàn múa lân ra về", "/lan ve", "Xóa Đoàn múa lân đang ở gần"));
+    }
+
+    private static int phaoHoa(CommandSourceStack src, boolean on) {
+        Fest.rockets = on;
+        src.sendSuccess(() -> Component.literal(on ? "Đã bật pháo hoa lễ hội." : "Đã tắt pháo hoa lễ hội."), false);
+        return 1;
     }
 
     private static int vongSkip(CommandSourceStack src, boolean on) {
@@ -70,6 +204,21 @@ final class VnCommands {
                                                                 StringArgumentType.getString(c, "mode"))))))))
                 .then(Commands.literal("seats").executes(c -> Seats.count(c.getSource().getServer())))
                 .then(Commands.literal("itemcheck").executes(c -> testItems()))
+                .then(Commands.literal("npc")
+                        .then(Commands.argument("kind", IntegerArgumentType.integer(1, 3))
+                                .executes(c -> testNpc(c.getSource(), IntegerArgumentType.getInteger(c, "kind")))))
+                .then(Commands.literal("shop")
+                        .then(Commands.argument("kind", IntegerArgumentType.integer(1, 2))
+                                .executes(c -> Npcs.Shops.offers(IntegerArgumentType.getInteger(c, "kind")).size())))
+                .then(Commands.literal("lanclick").executes(c -> testLanClick(c.getSource())))
+                .then(Commands.literal("gift")
+                        .then(Commands.argument("fest", IntegerArgumentType.integer(1, 5))
+                                .executes(c -> testGift(c.getSource(), IntegerArgumentType.getInteger(c, "fest")))))
+                .then(Commands.literal("until")
+                        .then(Commands.argument("i", IntegerArgumentType.integer(0, 10))
+                                .executes(c -> Fest.until(c.getSource().getServer(), Fest.EVENTS[IntegerArgumentType.getInteger(c, "i")]))))
+                .then(Commands.literal("info").executes(c -> testInfo(c.getSource())))
+                .then(Commands.literal("fest").executes(c -> Fest.current(c.getSource().getServer())))
                 .then(Commands.literal("lixi").executes(c -> testLixi(c.getSource())))
                 .then(Commands.literal("count")
                         .then(Commands.argument("id", StringArgumentType.word())
@@ -117,6 +266,38 @@ final class VnCommands {
             }
         }
         return bad;
+    }
+
+    /** Tạo nhóm NPC ngay tại chỗ (không kiểm tra chỗ đứng); trả số thực thể của nhóm. */
+    private static int testNpc(CommandSourceStack src, int kind) {
+        ServerLevel level = src.getLevel();
+        Vec3 at = src.getPosition();
+        Npcs.spawn(level, kind, Math.floor(at.x) + 0.5, Math.floor(at.y), Math.floor(at.z) + 0.5, 0.0f);
+        return Npcs.count(level, kind);
+    }
+
+    /** Người chơi giả bấm vào Lân: nhận 1 lì xì. */
+    private static int testLanClick(CommandSourceStack src) {
+        ServerLevel level = src.getLevel();
+        FakePlayer fp = FakePlayer.get(level);
+        fp.getInventory().clearContent();
+        Npcs.lanClick(level, fp);
+        return testCount(src, "li_xi");
+    }
+
+    /** Phát quà lễ hội cho người chơi giả; trả số ô túi có đồ. */
+    private static int testGift(CommandSourceStack src, int fest) {
+        ServerLevel level = src.getLevel();
+        FakePlayer fp = FakePlayer.get(level);
+        fp.getInventory().clearContent();
+        Fest.gift(fp, fest, 424242L + fest);
+        return fp.getInventory().getNonEquipmentItems().stream().mapToInt(s -> s.isEmpty() ? 0 : 1).sum();
+    }
+
+    private static int testInfo(CommandSourceStack src) {
+        FakePlayer fp = FakePlayer.get(src.getLevel());
+        Fest.info(src.getServer(), fp);
+        return 1;
     }
 
     /** Mở một bao lì xì cho người chơi giả; trả số ô túi có đồ. */

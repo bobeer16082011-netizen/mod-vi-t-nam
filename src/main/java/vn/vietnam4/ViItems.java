@@ -48,6 +48,13 @@ public final class ViItems {
     public static final List<Item> ITEMS = new ArrayList<>();
     public static final Map<String, Item> BY_ID = new HashMap<>();
 
+    /** Hình 3D của NPC (Ông đồ, Ông bán hàng, Lân) và chiếu: chỉ dùng làm mô hình trong item display. */
+    static final String[] PROPS = {"chieu",
+        "npc_odo", "npc_odo_1", "npc_odo_2", "npc_odo_3",
+        "npc_thuong", "npc_thuong_1", "npc_thuong_2", "npc_thuong_3",
+        "lan_dance", "lan_dance_1", "lan_dance_2", "lan_dance_3",
+        "lan_nhac", "lan_nhac_1", "lan_nhac_2", "lan_nhac_3"};
+
     private ViItems() {}
 
     static void init() {
@@ -89,6 +96,13 @@ public final class ViItems {
             Registry.register(BuiltInRegistries.ITEM, id, item);
             ITEMS.add(item);
             BY_ID.put(d.id(), item);
+        }
+        for (String id : PROPS) {
+            // đạo cụ cho hình 3D của khách ghé thăm: không hiện trong thẻ sáng tạo
+            Identifier pid = VietNam.id(id);
+            ResourceKey<Item> pkey = ResourceKey.create(Registries.ITEM, pid);
+            Item item = Registry.register(BuiltInRegistries.ITEM, pid, new Item(new Item.Properties().setId(pkey).useItemDescriptionPrefix()));
+            BY_ID.put(id, item);
         }
         VietNam.LOGGER.info("Da dang ky {} vat pham Java", ITEMS.size());
     }
@@ -140,6 +154,9 @@ public final class ViItems {
 
     public static ItemStack stack(String id, int n) {
         Item i = BY_ID.get(id);
+        if (i == null) {
+            i = DecorBlocks.ITEM_BY_ID.get(id);
+        }
         return i == null ? ItemStack.EMPTY : new ItemStack(i, n);
     }
 

@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:crafting_table",
+  "minecraft:red_dye"
+ ],
+ "result": {
+  "id": "vn4:ban_che_tao",
+  "count": 1
+ }
+}

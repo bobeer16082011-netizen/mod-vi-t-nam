@@ -102,7 +102,11 @@
    "vn4:vong_luoi",
    "vn4:vong_xanh",
    "vn4:xoi_dat",
-   "vn4:xoi_song"
+   "vn4:xoi_song",
+   "vn4:ban_che_tao",
+   "vn4:cui",
+   "vn4:long_den",
+   "vn4:lich"
   ]
  }
 }
