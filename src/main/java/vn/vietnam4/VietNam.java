@@ -19,7 +19,7 @@ public class VietNam implements ModInitializer {
 		Npcs.init();
 		ServerTickEvents.END_SERVER_TICK.register(Sleepers::tick);
 		ServerTickEvents.END_SERVER_TICK.register(Fest::tick);
-		LOGGER.info("Viet Nam (Java) da nap - datapack vn4 va resource pack 3D di kem trong mod.");
+		LOGGER.info("Viet Nam (Java) da nap - toan bo bang Java, khong con ham datapack.");
 	}
 
 	public static Identifier id(String path) {

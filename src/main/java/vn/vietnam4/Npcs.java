@@ -107,6 +107,18 @@ final class Npcs {
         }
     }
 
+    /** Thử nghiệm: số hình đang theo dõi, cộng 1000 nếu hình đầu tiên đọc được vật phẩm hợp lệ. */
+    static int figureFrame() {
+        int n = FIGS.size();
+        for (Display.ItemDisplay d : FIGS) {
+            ItemStack s = d.getSlot(0).get();
+            if (s.isEmpty() || ViItems.idOf(s) == null) {
+                return -n;
+            }
+        }
+        return n;
+    }
+
     private static String figBase(Display.ItemDisplay d) {
         var tags = d.entityTags();
         if (tags.contains("vn_fig_odo")) {

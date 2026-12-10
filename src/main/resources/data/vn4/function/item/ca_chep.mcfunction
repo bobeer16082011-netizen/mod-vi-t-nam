@@ -1,1 +1,0 @@
-give @s minecraft:cod_bucket[minecraft:custom_name={text:"Cá chép tiễn Ông Táo",color:"gold",italic:false},minecraft:lore=[{text:"Thả xuống nước để tiễn Táo quân về trời",color:"gray",italic:false}],minecraft:custom_data={vietnam:"ca_chep"},minecraft:custom_model_data={strings:["ca_chep_i"]}]

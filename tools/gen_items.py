@@ -249,24 +249,34 @@ SECTIONS = [
         "Món chín thì nồi kêu chuông, chuột phải vào nồi để lấy. Nồi đang nấu thì không nhặt được. "
         "Bốn món theo mùa chỉ nấu được đúng mùa: Bánh dày giò (Xuân), Sương sáo (Hạ), Cốm xanh (Thu), Khoai nướng (Đông).",
     ]),
-    ("Củi và lẩu", [
-        "Bó củi: đặt xuống đất, cầm bật lửa chuột phải để nhóm lửa; lửa tự tắt sau vài phút.",
+    ("Củi, lửa và lẩu", [
+        "Bó củi (8 gậy): đặt xuống đất, cầm bật lửa hoặc cục lửa chuột phải để nhóm lửa. "
+        "Cháy 2 phút rưỡi, sáng như đuốc, rồi thành tro; nhóm lại được.",
         "Nồi đất: cầm 1 con cá chuột phải để kho Cá kho tộ, cầm 2 con để làm Nồi lẩu 6 suất. "
         "Chuột phải vào nồi lẩu để ăn.",
     ]),
     ("Đồ trang trí", [
         "Mọi đồ trang trí là khối thật: đặt xuống, nhìn thấy ngay trong bàn chế tạo. "
         "Ghế, ghế đẩu, võng: chuột phải để ngồi hoặc nằm. Đèn, bàn thờ: cầm bật lửa chuột phải để thắp.",
-        "Món ăn bày: 1 món ăn đã nấu + 1 cái bát cho ra món bày tương ứng.",
+        "Món ăn bày: 1 món ăn đã nấu + 1 cái bát cho ra món bày tương ứng. "
+        "Bàn chế tạo Việt Nam: bàn chế tạo + thuốc nhuộm đỏ. Lịch: 2 giấy + thuốc nhuộm đỏ. "
+        "Lồng đèn: 2 giấy + 1 đuốc.",
+    ]),
+    ("Khách ghé thăm", [
+        "Ông đồ ngồi viết chữ gần Tết (cuối Đông, đầu Xuân) và thỉnh thoảng vào ban ngày. "
+        "Chuột phải vào ông để mua chữ Phúc, Lộc, Thọ, câu đối bằng giấy + túi mực, hoặc bàn thờ, cây mai, cây đào bằng ngọc lục bảo.",
+        "Ông bán hàng ghé khoảng 1 ngày trong 3, ban ngày: rổ tre, ghế, bàn, võng... trả bằng ngọc lục bảo. "
+        "Ông không ở lại ban đêm.",
     ]),
     ("Lễ hội và lân", [
         "Lịch riêng của mod: mỗi mùa 30 ngày game, một năm 4 mùa. "
-        "Tết (Xuân 1-3), Đoan Ngọ (Hè 5-6), Trung Thu (Thu 15-16), Ông Công Ông Táo (Đông 23-24), Giao thừa (cuối Đông).",
+        "Tết (Xuân 1-3), Đoan Ngọ (Hè 5-6), Trung Thu (Thu 15-16), Ông Công Ông Táo (Đông 23-24), Giao thừa (cuối Đông). "
+        "Khối Lịch: chuột phải để xem ngày và lễ sắp tới.",
         "Vào ngày lễ có quà, nhạc trống và pháo hoa. Đoàn múa lân ghé thăm vào dịp lễ: chuột phải vào lân để nhận lộc.",
     ]),
     ("Lệnh nhanh", [
-        "/viet: hướng dẫn nhanh\n/sotay: Sổ tay Việt Nam\n/sachct: sách này\n/lich: xem ngày, mùa, lễ sắp tới",
-        "/lixi: mở bao lì xì\n/quale: nhận quà lễ\n/lehoi: danh sách lễ hội",
+        "/viet: menu bấm được\n/sotay: Sổ tay Việt Nam\n/sachct: sách này\n/lich: xem ngày, mùa, lễ sắp tới\n/chetao: nhận Bàn chế tạo",
+        "/lixi: mở bao lì xì\n/quale: nhận quà lễ\n/lehoi 1-5: thử lễ hội (tắt: /lehoi tat)\n/odo /thuong /lan: gọi khách (thử)",
     ]),
 ]
 

@@ -52,7 +52,7 @@
      }
     },
     {
-     "text": "▸ Củi và lẩu\n",
+     "text": "▸ Củi, lửa và lẩu\n",
      "color": "dark_blue",
      "click_event": {
       "action": "change_page",
@@ -76,7 +76,7 @@
      }
     },
     {
-     "text": "▸ Lễ hội và lân\n",
+     "text": "▸ Khách ghé thăm\n",
      "color": "dark_blue",
      "click_event": {
       "action": "change_page",
@@ -88,7 +88,7 @@
      }
     },
     {
-     "text": "▸ Lệnh nhanh\n",
+     "text": "▸ Lễ hội và lân\n",
      "color": "dark_blue",
      "click_event": {
       "action": "change_page",
@@ -97,6 +97,18 @@
      "hover_event": {
       "action": "show_text",
       "value": "Mở trang 23"
+     }
+    },
+    {
+     "text": "▸ Lệnh nhanh\n",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 25
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 25"
      }
     }
    ]
@@ -1132,12 +1144,12 @@
    "text": "",
    "extra": [
     {
-     "text": "Củi và lẩu\n",
+     "text": "Củi, lửa và lẩu\n",
      "color": "dark_green",
      "bold": true
     },
     {
-     "text": "Bó củi: đặt xuống đất, cầm bật lửa chuột phải để nhóm lửa; lửa tự tắt sau vài phút.",
+     "text": "Bó củi (8 gậy): đặt xuống đất, cầm bật lửa hoặc cục lửa chuột phải để nhóm lửa. Cháy 2 phút rưỡi, sáng như đuốc, rồi thành tro; nhóm lại được.",
      "color": "black"
     },
     {
@@ -1227,7 +1239,67 @@
      "bold": true
     },
     {
-     "text": "Món ăn bày: 1 món ăn đã nấu + 1 cái bát cho ra món bày tương ứng.",
+     "text": "Món ăn bày: 1 món ăn đã nấu + 1 cái bát cho ra món bày tương ứng. Bàn chế tạo Việt Nam: bàn chế tạo + thuốc nhuộm đỏ. Lịch: 2 giấy + thuốc nhuộm đỏ. Lồng đèn: 2 giấy + 1 đuốc.",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Khách ghé thăm\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Ông đồ ngồi viết chữ gần Tết (cuối Đông, đầu Xuân) và thỉnh thoảng vào ban ngày. Chuột phải vào ông để mua chữ Phúc, Lộc, Thọ, câu đối bằng giấy + túi mực, hoặc bàn thờ, cây mai, cây đào bằng ngọc lục bảo.",
+     "color": "black"
+    },
+    {
+     "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Ông bán hàng ghé khoảng 1 ngày trong 3, ban ngày: rổ tre, ghế, bàn, võng... trả bằng ngọc lục bảo. Ông không ở lại ban đêm.",
      "color": "black"
     },
     {
@@ -1257,7 +1329,7 @@
      "bold": true
     },
     {
-     "text": "Lịch riêng của mod: mỗi mùa 30 ngày game, một năm 4 mùa. Tết (Xuân 1-3), Đoan Ngọ (Hè 5-6), Trung Thu (Thu 15-16), Ông Công Ông Táo (Đông 23-24), Giao thừa (cuối Đông).",
+     "text": "Lịch riêng của mod: mỗi mùa 30 ngày game, một năm 4 mùa. Tết (Xuân 1-3), Đoan Ngọ (Hè 5-6), Trung Thu (Thu 15-16), Ông Công Ông Táo (Đông 23-24), Giao thừa (cuối Đông). Khối Lịch: chuột phải để xem ngày và lễ sắp tới.",
      "color": "black"
     },
     {
@@ -1317,7 +1389,7 @@
      "bold": true
     },
     {
-     "text": "/viet: hướng dẫn nhanh\n/sotay: Sổ tay Việt Nam\n/sachct: sách này\n/lich: xem ngày, mùa, lễ sắp tới",
+     "text": "/viet: menu bấm được\n/sotay: Sổ tay Việt Nam\n/sachct: sách này\n/lich: xem ngày, mùa, lễ sắp tới\n/chetao: nhận Bàn chế tạo",
      "color": "black"
     },
     {
@@ -1347,7 +1419,7 @@
      "bold": true
     },
     {
-     "text": "/lixi: mở bao lì xì\n/quale: nhận quà lễ\n/lehoi: danh sách lễ hội",
+     "text": "/lixi: mở bao lì xì\n/quale: nhận quà lễ\n/lehoi 1-5: thử lễ hội (tắt: /lehoi tat)\n/odo /thuong /lan: gọi khách (thử)",
      "color": "black"
     },
     {

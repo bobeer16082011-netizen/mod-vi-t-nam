@@ -1,1 +1,0 @@
-give @s minecraft:skull_pottery_sherd[minecraft:custom_name={text:"Nước mắm",color:"gold",italic:false},minecraft:lore=[{text:"Chai nước mắm đậm đà",color:"gray",italic:false},{text:"Nguyên liệu: dùng ở Bàn chế tạo Việt Nam",color:"dark_gray",italic:false}],minecraft:custom_data={vietnam:"nuoc_mam"},minecraft:custom_model_data={strings:["nuoc_mam_i"]}]

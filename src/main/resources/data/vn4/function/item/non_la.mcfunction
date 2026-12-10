@@ -1,1 +1,0 @@
-give @s minecraft:howl_pottery_sherd[minecraft:custom_name={text:"Nón lá",color:"yellow",italic:false},minecraft:lore=[{text:"Chuột phải để đội lên đầu",color:"gray",italic:false}],minecraft:equippable={slot:"head"},minecraft:custom_data={vietnam:"non_la"},minecraft:custom_model_data={strings:["non_la"]}]

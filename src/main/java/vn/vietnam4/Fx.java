@@ -47,7 +47,7 @@ final class Fx {
         level.sendParticles(type, x, y, z, n, spread, spread, spread, speed);
     }
 
-    /** Chạy một lệnh/hàm datapack với người chơi là @s. */
+    /** Chạy một lệnh với người chơi là @s. */
     static void runAs(ServerLevel level, ServerPlayer p, String command) {
         MinecraftServer server = level.getServer();
         CommandSourceStack src = server.createCommandSourceStack()

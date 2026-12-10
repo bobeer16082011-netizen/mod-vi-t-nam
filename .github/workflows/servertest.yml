@@ -45,16 +45,11 @@ jobs:
             done
             sleep 5
             for c in \
-              "datapack list" \
-              "scoreboard objectives list" \
               "scoreboard objectives add t dummy" \
               "time query time" \
               "time of minecraft:overworld set day" \
-              "function vn4:second" \
-              "function vn4:tick" \
               "vn4 vongskip on" \
               "vn4 vongskip off" \
-              "function vn4:admin/vong_skip_on" \
               "weather clear" \
               "forceload add 0 0 31 31" \
               "list" \
@@ -110,18 +105,114 @@ jobs:
               "execute if block 16 100 0 vn4:noi_nau[dish=1,ready=false,portions=3] run say TEST_POT_BEGIN_OK" \
               "execute store result score #r t run vn4test use 16 100 0 rawpho" \
               "execute if block 16 100 0 vn4:noi_nau[dish=1,ready=false,portions=3] run say TEST_POTBUSY_OK" \
+              "execute store result score #r t run vn4test use 16 100 0 none" \
+              "execute if block 16 100 0 vn4:noi_nau[dish=1,ready=false] run say TEST_POT_WAIT_OK" \
               "execute store result score #r t run vn4test itemcheck" \
               "execute if score #r t matches 0 run say TEST_ITEMS_OK" \
               "execute store result score #r t run vn4test lixi" \
               "execute if score #r t matches 1.. run say TEST_LIXI_OK" \
-              "execute store result score #r t run vn4test use 16 100 0 none" \
-              "execute if block 16 100 0 vn4:noi_nau[dish=1,ready=false] run say TEST_POT_WAIT_OK" \
               "execute store result score #r t run vn4test use 28 100 0 fish1" \
               "execute if block 28 100 0 vn4:noi_dat[dish=27,ready=false,portions=1] run say TEST_KHO_OK" \
               "execute store result score #r t run vn4test use 30 100 0 fish2" \
               "execute if block 30 100 0 vn4:noi_lau[facing=south,portions=6] run say TEST_TO_LAU_OK" \
               "execute store result score #r t run vn4test use 30 100 0 none" \
               "execute if block 30 100 0 vn4:noi_lau[portions=5] run say TEST_LAU_EAT_OK" \
+              "setblock 0 100 4 vn4:ban_che_tao[facing=north]" \
+              "setblock 2 100 4 vn4:cui[facing=north,state=0]" \
+              "setblock 4 100 4 vn4:long_den[facing=north]" \
+              "setblock 6 100 4 vn4:lich[facing=north]" \
+              "execute if block 0 100 4 vn4:ban_che_tao if block 2 100 4 vn4:cui[state=0] if block 4 100 4 vn4:long_den if block 6 100 4 vn4:lich run say TEST_BLOCK4_OK" \
+              "execute store result score #r t run vn4test light 4 100 4" \
+              "execute if score #r t matches 13 run say TEST_LANTERN_LIGHT_OK" \
+              "execute store result score #r t run vn4test light 2 100 4" \
+              "execute if score #r t matches 0 run say TEST_CUI_DARK_OK" \
+              "execute store result score #r t run vn4test use 2 100 4 none" \
+              "execute if score #r t matches 1 run say TEST_CUI_HINT_OK" \
+              "execute store result score #r t run vn4test use 2 100 4 flint" \
+              "execute if block 2 100 4 vn4:cui[state=1] run say TEST_CUI_LIT_OK" \
+              "execute store result score #r t run vn4test light 2 100 4" \
+              "execute if score #r t matches 13 run say TEST_CUI_LIGHT_OK" \
+              "execute store result score #r t run vn4test use 6 100 4 none" \
+              "execute if score #r t matches 1 run say TEST_LICH_OK" \
+              "execute store result score #r t run vn4test use 0 100 4 none" \
+              "execute store result score #m t run vn4test menu" \
+              "execute if score #m t matches 1 run say TEST_TABLE_MENU_OK" \
+              "execute store result score #r t run vn4test fest" \
+              "execute if score #r t matches 1 run say TEST_FEST_TET_OK" \
+              "lehoi 3" \
+              "execute store result score #r t run vn4test fest" \
+              "execute if score #r t matches 3 run say TEST_FEST_FORCE_OK" \
+              "lehoi tat" \
+              "execute store result score #r t run vn4test fest" \
+              "execute if score #r t matches 1 run say TEST_FEST_OFF_OK" \
+              "execute store result score #r t run vn4test until 7" \
+              "execute if score #r t matches 74 run say TEST_UNTIL_OK" \
+              "execute store result score #r t run vn4test info" \
+              "execute if score #r t matches 1 run say TEST_INFO_OK" \
+              "execute store result score #r t run vn4test gift 1" \
+              "execute if score #r t matches 2 run say TEST_GIFT_TET_OK" \
+              "execute store result score #r t run vn4test gift 3" \
+              "execute if score #r t matches 3 run say TEST_GIFT_TRUNGTHU_OK" \
+              "execute store result score #r t run vn4test gift 5" \
+              "execute if score #r t matches 2 run say TEST_GIFT_GIAOTHUA_OK" \
+              "execute store result score #r t run vn4test ambient" \
+              "execute if score #r t matches 15 run say TEST_AMBIENT_OK" \
+              "execute store result score #r t run vn4test welcome" \
+              "execute if score #r t matches 1 run say TEST_WELCOME_OK" \
+              "execute store result score #r t run vn4test shop 1" \
+              "execute if score #r t matches 11 run say TEST_SHOP_ODO_OK" \
+              "execute store result score #r t run vn4test shop 2" \
+              "execute if score #r t matches 14 run say TEST_SHOP_THUONG_OK" \
+              "execute store result score #r t run vn4test lanclick" \
+              "execute if score #r t matches 1 run say TEST_LAN_CLICK_OK" \
+              "execute store result score #r t run vn4test npc 1" \
+              "execute if score #r t matches 6 run say TEST_NPC_ODO_OK" \
+              "execute store result score #r t run vn4test npc 2" \
+              "execute if score #r t matches 6 run say TEST_NPC_THUONG_OK" \
+              "execute store result score #r t run vn4test npc 3" \
+              "execute if score #r t matches 4 run say TEST_NPC_LAN_OK" \
+              "@wait1" \
+              "execute store result score #r t run vn4test figs" \
+              "execute if score #r t matches 4 run say TEST_FIGS_OK" \
+              "execute store result score #r t run vn4test leave 1" \
+              "execute store result score #r t run vn4test leave 2" \
+              "@wait1" \
+              "execute store result score #r t run vn4test npccount 1" \
+              "execute if score #r t matches 0 run say TEST_ODO_LEAVE_OK" \
+              "execute store result score #r t run vn4test npccount 2" \
+              "execute if score #r t matches 0 run say TEST_THUONG_LEAVE_OK" \
+              "execute store result score #r t run vn4test npc 1" \
+              "execute if score #r t matches 6 run say TEST_NPC_ODO2_OK" \
+              "scoreboard players set #r t -1" \
+              "execute store success score #r t run viet" \
+              "execute if score #r t matches 0 run say TEST_CMD_viet_OK" \
+              "scoreboard players set #r t -1" \
+              "execute store success score #r t run lich" \
+              "execute if score #r t matches 0 run say TEST_CMD_lich_OK" \
+              "scoreboard players set #r t -1" \
+              "execute store success score #r t run quale" \
+              "execute if score #r t matches 0 run say TEST_CMD_quale_OK" \
+              "scoreboard players set #r t -1" \
+              "execute store success score #r t run lixi" \
+              "execute if score #r t matches 0 run say TEST_CMD_lixi_OK" \
+              "scoreboard players set #r t -1" \
+              "execute store success score #r t run sotay" \
+              "execute if score #r t matches 0 run say TEST_CMD_sotay_OK" \
+              "scoreboard players set #r t -1" \
+              "execute store success score #r t run sachct" \
+              "execute if score #r t matches 0 run say TEST_CMD_sachct_OK" \
+              "scoreboard players set #r t -1" \
+              "execute store success score #r t run chetao" \
+              "execute if score #r t matches 0 run say TEST_CMD_chetao_OK" \
+              "scoreboard players set #r t -1" \
+              "execute store success score #r t run odo" \
+              "execute if score #r t matches 0 run say TEST_CMD_odo_OK" \
+              "scoreboard players set #r t -1" \
+              "execute store success score #r t run thuong ve" \
+              "execute if score #r t matches 0 run say TEST_CMD_thuong_OK" \
+              "scoreboard players set #r t -1" \
+              "execute store success score #r t run lan" \
+              "execute if score #r t matches 0 run say TEST_CMD_lan_OK" \
               "summon minecraft:pig 5 100 5 {Tags:[\"t_pig\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b}" \
               "execute store result score #s t run vn4test sitpig" \
               "execute if score #s t matches 1 run say TEST_SEAT_COUNT_OK" \
@@ -136,10 +227,16 @@ jobs:
               "setblock 20 100 9 minecraft:oak_log" \
               "execute if block 20 100 8 vn4:vong[facing=east,post_l=true,post_r=false] run say TEST_POST_ROT_OK" \
               "setblock 20 100 8 minecraft:air destroy" \
+              "time of minecraft:overworld set day" \
               "tick sprint 3300" \
               "@wait" \
               "execute if block 16 100 0 vn4:noi_nau[dish=1,ready=true,portions=3] run say TEST_POT_READY_OK" \
               "execute if block 28 100 0 vn4:noi_dat[dish=27,ready=true] run say TEST_KHO_READY_OK" \
+              "execute if block 2 100 4 vn4:cui[state=2] run say TEST_CUI_ASH_OK" \
+              "execute store result score #r t run vn4test npccount 3" \
+              "execute if score #r t matches 0 run say TEST_LAN_BYE_OK" \
+              "execute store result score #r t run vn4test npccount 1" \
+              "execute if score #r t matches 6 run say TEST_ODO_ALIVE_OK" \
               "execute if block 24 100 0 vn4:ban_tho[lit=false] run say TEST_ALTAR_OUT_OK" \
               "execute store result score #s t run vn4test seats" \
               "execute if score #s t matches 0 run say TEST_SEAT_SWEEP_OK" \
@@ -167,10 +264,9 @@ jobs:
               "execute store result score #s t run vn4test seats" \
               "execute if score #s t matches 0 run say TEST_HAMMOCK_SEAT_GONE_OK" \
               "kill @e[tag=t_pig]" \
-              "function vn4:second" \
-              "function vn4:tick" \
               "list" ; do
               if [ "$c" = "@wait" ]; then sleep 40; continue; fi
+              if [ "$c" = "@wait1" ]; then sleep 3; continue; fi
               echo "$c"
               sleep 2
             done

@@ -1,1 +1,0 @@
-execute on target run tellraw @s [{"text":"[Việt Nam] ","color":"red","bold":true},{"text":"Đây là nồi đất rỗng. Hãy chế tạo Nồi lẩu ở Bàn chế tạo (gõ /trigger chetao) rồi đặt lên củi.","color":"gray","bold":false}]

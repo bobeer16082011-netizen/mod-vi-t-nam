@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.ChatFormatting;
@@ -46,6 +47,11 @@ final class VnCommands {
             root.then(Commands.literal("vongskip")
                     .then(Commands.literal("on").executes(c -> vongSkip(c.getSource(), true)))
                     .then(Commands.literal("off").executes(c -> vongSkip(c.getSource(), false))));
+            root.then(Commands.literal("donsach").executes(c -> {
+                int n = Legacy.cleanup(c.getSource().getServer());
+                c.getSource().sendSuccess(() -> Component.literal("Đã dọn " + n + " thực thể của bản datapack cũ và các bảng điểm cũ."), true);
+                return n;
+            }));
             root.then(Commands.literal("phaohoa")
                     .then(Commands.literal("bat").executes(c -> phaoHoa(c.getSource(), true)))
                     .then(Commands.literal("tat").executes(c -> phaoHoa(c.getSource(), false))));
@@ -218,6 +224,30 @@ final class VnCommands {
                         .then(Commands.argument("i", IntegerArgumentType.integer(0, 10))
                                 .executes(c -> Fest.until(c.getSource().getServer(), Fest.EVENTS[IntegerArgumentType.getInteger(c, "i")]))))
                 .then(Commands.literal("info").executes(c -> testInfo(c.getSource())))
+                .then(Commands.literal("light")
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> c.getSource().getLevel()
+                                .getBlockState(BlockPosArgument.getLoadedBlockPos(c, "pos")).getLightEmission())))
+                .then(Commands.literal("menu").executes(c -> {
+                    var m = FakePlayer.get(c.getSource().getLevel()).containerMenu;
+                    return m instanceof net.minecraft.world.inventory.CraftingMenu ? 1
+                            : m instanceof net.minecraft.world.inventory.MerchantMenu ? 2 : 0;
+                }))
+                .then(Commands.literal("npccount")
+                        .then(Commands.argument("kind", IntegerArgumentType.integer(1, 3))
+                                .executes(c -> Npcs.count(c.getSource().getLevel(), IntegerArgumentType.getInteger(c, "kind")))))
+                .then(Commands.literal("leave")
+                        .then(Commands.argument("kind", IntegerArgumentType.integer(1, 3)).executes(c -> {
+                            Npcs.leaveAll(c.getSource().getLevel(), IntegerArgumentType.getInteger(c, "kind"));
+                            return 1;
+                        })))
+                .then(Commands.literal("figs").executes(c -> Npcs.figureFrame()))
+                .then(Commands.literal("welcome").executes(c -> {
+                    FakePlayer fp = FakePlayer.get(c.getSource().getLevel());
+                    fp.getInventory().clearContent();
+                    Welcome.greet(fp);
+                    return testCount(c.getSource(), "ban_che_tao");
+                }))
+                .then(Commands.literal("ambient").executes(c -> testAmbient(c.getSource())))
                 .then(Commands.literal("fest").executes(c -> Fest.current(c.getSource().getServer())))
                 .then(Commands.literal("lixi").executes(c -> testLixi(c.getSource())))
                 .then(Commands.literal("count")
@@ -292,6 +322,24 @@ final class VnCommands {
         fp.getInventory().clearContent();
         Fest.gift(fp, fest, 424242L + fest);
         return fp.getInventory().getNonEquipmentItems().stream().mapToInt(s -> s.isEmpty() ? 0 : 1).sum();
+    }
+
+    /** Chạy thử mọi hiệu ứng lễ hội (hạt, pháo, thỏ, trống) quanh người chơi giả. Không được ném lỗi. */
+    private static int testAmbient(CommandSourceStack src) {
+        ServerLevel level = src.getLevel();
+        FakePlayer fp = FakePlayer.get(level);
+        fp.snapTo(8.5, 101.0, 8.5);
+        int n = 0;
+        for (int fest = 1; fest <= 5; fest++) {
+            for (int tod : new int[] {1000, 13000, 18010}) {
+                Fest.ambient(level, fp, fest, tod);
+                n++;
+            }
+        }
+        for (int beat = 0; beat < 4; beat++) {
+            Fest.drums(src.getServer(), beat);
+        }
+        return n;
     }
 
     private static int testInfo(CommandSourceStack src) {

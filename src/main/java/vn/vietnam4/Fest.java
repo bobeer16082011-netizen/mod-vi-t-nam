@@ -237,7 +237,7 @@ final class Fest {
 
     // ---- không khí lễ hội (mỗi giây, quanh từng người chơi ở Overworld) ----
 
-    private static void ambient(ServerLevel level, ServerPlayer p, int fest, int tod) {
+    static void ambient(ServerLevel level, ServerPlayer p, int fest, int tod) {
         double x = p.getX();
         double y = p.getY();
         double z = p.getZ();
@@ -297,7 +297,7 @@ final class Fest {
                 if (tod >= 12000) {
                     burst(level, x, y + 18, z, 12, 6, 60);
                 }
-                if (tod >= 18000 && tod < 18020) {
+                if (tod >= 18000 && tod < 18020 && p.connection != null) {
                     p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(
                             Component.literal("GIAO THỪA").withStyle(ChatFormatting.RED, ChatFormatting.BOLD)));
                     p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(
@@ -367,7 +367,7 @@ final class Fest {
 
     // ---- trống Trung Thu (4 nhịp mỗi giây) ----
 
-    private static void drums(MinecraftServer server, int beat) {
+    static void drums(MinecraftServer server, int beat) {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (p.isSpectator() || !(p.level() instanceof ServerLevel sl) || sl.dimension() != Level.OVERWORLD) {
                 continue;

@@ -1,1 +1,0 @@
-summon minecraft:firework_rocket ~ ~ ~ {LifeTime:34,FireworksItem:{id:"minecraft:firework_rocket",count:1,components:{"minecraft:fireworks":{flight_duration:2,explosions:[{shape:"star",colors:[I;65280,16776960],fade_colors:[I;65280],has_trail:true,has_twinkle:true}]}}}}

@@ -1,1 +1,0 @@
-give @s minecraft:snort_pottery_sherd[minecraft:custom_name={text:"Rau thơm",color:"green",italic:false},minecraft:lore=[{text:"Rau thơm, húng, tía tô",color:"gray",italic:false},{text:"Nguyên liệu: dùng ở Bàn chế tạo Việt Nam",color:"dark_gray",italic:false}],minecraft:custom_data={vietnam:"rau_thom"},minecraft:custom_model_data={strings:["rau_thom_i"]}]

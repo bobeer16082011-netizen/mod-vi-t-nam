@@ -1,1 +1,0 @@
-give @s minecraft:scrape_pottery_sherd[minecraft:custom_name={text:"Bánh tráng",color:"yellow",italic:false},minecraft:lore=[{text:"Bánh tráng mỏng để cuốn, rán",color:"gray",italic:false},{text:"Nguyên liệu: dùng ở Bàn chế tạo Việt Nam",color:"dark_gray",italic:false}],minecraft:custom_data={vietnam:"banh_trang"},minecraft:custom_model_data={strings:["banh_trang_i"]}]

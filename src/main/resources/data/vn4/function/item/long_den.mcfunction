@@ -1,1 +1,0 @@
-give @s minecraft:lantern[minecraft:custom_name={text:"Lồng đèn Trung Thu",color:"red",italic:false},minecraft:lore=[{text:"Đặt xuống để thắp sáng đêm rằm",color:"gray",italic:false}],minecraft:custom_data={vietnam:"long_den"},minecraft:max_stack_size=1,minecraft:custom_model_data={strings:["long_den"]}]

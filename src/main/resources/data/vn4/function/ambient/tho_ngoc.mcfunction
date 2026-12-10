@@ -1,2 +1,0 @@
-execute store result score #q vn4 run random value 1..100
-execute if score #q vn4 matches ..12 unless entity @e[type=minecraft:rabbit,tag=vn_tho,distance=..40] positioned ~4 ~ ~4 if block ~ ~ ~ #minecraft:air if block ~ ~1 ~ #minecraft:air run summon minecraft:rabbit ~ ~ ~ {variant:"white",Tags:["vn_tho"],CustomName:{text:"Thỏ ngọc",color:"light_purple"},CustomNameVisible:1b,Glowing:1b,PersistenceRequired:1b,Invulnerable:1b}
