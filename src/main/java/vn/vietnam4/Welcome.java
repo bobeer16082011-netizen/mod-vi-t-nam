@@ -11,7 +11,7 @@ final class Welcome {
         p.addTag("vn_welcome4");
         LiXiItem.give(p, ViItems.stack("ban_che_tao", 1));
         Fx.say(p, "Chào mừng! Bạn nhận được Bàn chế tạo Việt Nam: chuột phải xuống đất để đặt, rồi chuột phải vào bàn để "
-                + "chế tạo (mọi công thức Việt Nam cũng dùng được ở bàn chế tạo thường). Gõ /viet để xem hướng dẫn nhanh.",
+                + "chế tạo (công thức Việt Nam chỉ chế được ở bàn này, hoặc khi cầm Sách Công Thức ở tay trái). Gõ /viet để xem hướng dẫn nhanh.",
                 ChatFormatting.WHITE);
     }
 }

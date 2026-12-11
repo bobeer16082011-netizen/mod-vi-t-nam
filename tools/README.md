@@ -17,3 +17,11 @@ Các script này **chạy lại được** (cần Python + Pillow + numpy), do m
 - `furn_render.py`: bộ xem trước 3D đơn giản + tạo icon 2D.
 - `furn.py`: sinh mô hình, blockstate, icon, công thức, loot, lang, tag, `Decor.java`. Chạy: `python3 tools/furn.py`.
 - `check_assets.py`: kiểm tra blockstate/mô hình/texture/item có đủ và hợp lệ. Chạy: `python3 tools/check_assets.py`.
+
+## Dựng mô hình kiểu Blockbench (9.2.0)
+
+- `bbgen.py`: dựng mô hình từ danh sách hộp: mỗi mô hình một texture riêng 32x32 (phức tạp hơn thì 64/128), UV tự chia không chồng chéo, tô có đổ bóng, viền sáng cạnh trên/trái, viền tối cạnh dưới/phải, bỏ mặt bị che. Góc xoay làm tròn về -45/-22.5/0/22.5/45 (game chỉ cho các góc này).
+- `furn_hand.py`: 10 mô hình dựng tay (ghế tựa, bàn trà, bình hoa đào đã dựng trong Blockbench 5.2.4; ghế đẩu, ghế dài, gối đệm, chậu cây, chum, trống đồng, cờ).
+- `retex.py`: dựng lại texture cho mô hình có sẵn mà giữ hình khối (lấy màu trung bình từng mặt, xếp UV lại, tô bóng); texture động giữ số khung hình, mặt nước sôi có sóng và bọt. Đã dùng cho họ nồi (`noi_*`). Chạy: `python3 tools/retex.py block/noi_nau ...`.
+- `jrender.py`: xem trước mọi mô hình JSON (uv, xoay, alpha) để so sánh trước/sau: `python3 tools/jrender.py block/ghe_tua -o anh.png`.
+- `furn.py` nay dùng `bbgen` + `furn_hand`; bảng 16x16 vật liệu cũ (`furn_tex.py`) chỉ còn làm hoa văn nguồn.

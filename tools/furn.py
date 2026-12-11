@@ -9,11 +9,15 @@ import os
 import re
 import sys
 
+from PIL import Image
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import bbgen  # noqa: E402
+import furn_hand  # noqa: E402
 import furn_pieces as P  # noqa: E402
-import furn_render as R  # noqa: E402
 import furn_tex  # noqa: E402
+import jrender  # noqa: E402
 
 ROOT = os.path.dirname(HERE)
 RES = os.path.join(ROOT, "src/main/resources")
@@ -72,19 +76,54 @@ def item_def(m3d, m2d):
                       "fallback": {"type": "minecraft:model", "model": m3d}}}
 
 
-def write_item(pid, boxes, textures, new_def, block_model_name=None):
+TILES = furn_tex.all_textures()
+
+
+def make_model(mname, boxes):
+    """Dung mo hinh cho khoi mname: dung tay (furn_hand) neu co, khong thi doi hop cu sang hop moi.
+    Ghi texture rieng 32x32 (hoac 64x64 neu phuc tap) va mo hinh JSON; tra ve (mo hinh, danh sach hop)."""
+    defs = furn_hand.HAND.get(mname) or bbgen.boxes_to_defs(boxes)
+    seed = sum(ord(c) * (i + 1) for i, c in enumerate(mname))
+    els, img, size, scale = bbgen.build(defs, seed, TILES)
+    tdir = os.path.join(RES, f"assets/{NS}/textures/block/m")
+    os.makedirs(tdir, exist_ok=True)
+    img.save(os.path.join(tdir, mname + ".png"))
+    model = bbgen.model_json(els, f"{NS}:block/m/{mname}")
+    jw(os.path.join(RES, f"assets/{NS}/models/block/{mname}.json"), model)
+    print("  %-14s %2d hop %3d mat  texture %dx%d  ti le %.2f" % (mname, len(defs), sum(len(e["faces"]) for e in els), size, size, scale))
+    return model, [(d[1][0], d[1][1], d[1][2], d[2][0], d[2][1], d[2][2]) for d in defs]
+
+
+def icon_of(model, px=32, hi=512):
+    """Icon 2D: ve mo hinh that, thu nho bang trung binh (giu vien), cat vua khung."""
+    big = jrender.render_model({"elements": model["elements"], "textures": model["textures"]}, hi)
+    bbox = big.getbbox()
+    if bbox is None:
+        return Image.new("RGBA", (px, px))
+    big = big.crop(bbox)
+    w, h = big.size
+    s = (px - 2) / max(w, h)
+    nw, nh = max(1, round(w * s)), max(1, round(h * s))
+    small = big.resize((nw, nh), Image.BOX)
+    small.putalpha(small.getchannel("A").point(lambda v: 255 if v >= 128 else 0))
+    out = Image.new("RGBA", (px, px), (0, 0, 0, 0))
+    out.paste(small, ((px - nw) // 2, px - nh - 1), small)
+    return out
+
+
+def write_item(pid, model, new_def, block_model_name=None):
     jw(os.path.join(RES, f"assets/{NS}/models/item/{pid}.json"), {"parent": f"{NS}:block/{block_model_name or pid}"})
     jw(os.path.join(RES, f"assets/{NS}/models/item/{pid}_2d.json"),
        {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/icon/{pid}"}})
-    ic = R.icon(boxes, textures, px=32)
     p = os.path.join(RES, f"assets/{NS}/textures/item/icon/{pid}.png")
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    ic.save(p)
+    icon_of(model).save(p)
     if new_def:
         jw(os.path.join(RES, f"assets/{NS}/items/{pid}.json"), item_def(f"{NS}:item/{pid}", f"{NS}:item/{pid}_2d"))
 
 
 def extent(boxes):
+    """boxes: danh sach (x0,y0,z0,x1,y1,z1,...)."""
     x0, y0, z0, x1, y1, z1 = P.boxes_extent(boxes)
     return [max(0.0, x0), 0.0, max(0.0, z0), min(16.0, x1), min(16.0, max(y1, 1.0)), min(16.0, z1)]
 
@@ -137,20 +176,21 @@ def recipe_json(pid):
 
 
 def main():
-    textures = furn_tex.all_textures()
     tdir = os.path.join(RES, f"assets/{NS}/textures/block/m")
     os.makedirs(tdir, exist_ok=True)
-    for name, im in textures.items():
-        im.save(os.path.join(tdir, name + ".png"))
+    for name in TILES:  # o texture vat lieu 16x16 cu khong con dung (moi mo hinh co texture rieng)
+        old = os.path.join(tdir, name + ".png")
+        if os.path.exists(old):
+            os.remove(old)
 
     entries = {}
     names = {}
     # ---- do moi
     for pid, (vn, boxes, seat) in P.PIECES.items():
         names[pid] = vn
-        jw(os.path.join(RES, f"assets/{NS}/models/block/{pid}.json"), block_model(boxes))
+        model, ext = make_model(pid, boxes)
         jw(os.path.join(RES, f"assets/{NS}/blockstates/{pid}.json"), {"variants": variants4(f"{NS}:block/{pid}")})
-        write_item(pid, boxes, textures, True)
+        write_item(pid, model, True)
         jw(os.path.join(RES, f"data/{NS}/loot_table/blocks/{pid}.json"), {
             "type": "minecraft:block",
             "pools": [{"rolls": 1, "bonus_rolls": 0, "conditions": [{"condition": "minecraft:survives_explosion"}],
@@ -158,19 +198,18 @@ def main():
             "random_sequence": f"{NS}:blocks/{pid}",
         })
         jw(os.path.join(RES, f"data/{NS}/recipe/{pid}.json"), recipe_json(pid))
-        entries[pid] = extent(boxes)
+        entries[pid] = extent(ext)
         for old in (f"assets/{NS}/textures/block/{pid}.png", f"assets/{NS}/textures/item/{pid}.png"):
             if os.path.exists(os.path.join(RES, old)):
                 os.remove(os.path.join(RES, old))
 
     # ---- do cu ve lai
     for pid, models in P.REDO.items():
-        for mname, boxes in models.items():
-            jw(os.path.join(RES, f"assets/{NS}/models/block/{mname}.json"), block_model(boxes))
-        main_boxes = models[pid]
+        built = {mname: make_model(mname, boxes) for mname, boxes in models.items()}
         # den dau: bieu tuong/vat pham la ban tat (khong lua)
-        write_item(pid, main_boxes, textures, True, "den_dau_tat" if pid == "den_dau" else None)
-        entries[pid] = extent(main_boxes)
+        icon_name = "den_dau_tat" if pid == "den_dau" else pid
+        write_item(pid, built[icon_name][0], True, icon_name if pid == "den_dau" else None)
+        entries[pid] = extent(built[pid][1])
         old = os.path.join(RES, f"assets/{NS}/textures/item/{pid}.png")
         if os.path.exists(old):
             os.remove(old)

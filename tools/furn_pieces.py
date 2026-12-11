@@ -360,7 +360,7 @@ PIECES = {
     "ke_sach": ("Kệ sách", ke_sach(), None),
     "tu_thap": ("Tủ thấp", tu_thap(), None),
     "goi_dem": ("Gối đệm", goi_dem(), None),
-    "binh_gom": ("Bình gốm", binh_gom(), None),
+    "binh_gom": ("Bình hoa đào", binh_gom(), None),
     "lu_gom": ("Chum sành", lu_gom(), None),
     "chau_cay": ("Chậu cây cảnh", chau_cay(), None),
     "bat_dua": ("Bộ bát đũa", bat_dua(), None),

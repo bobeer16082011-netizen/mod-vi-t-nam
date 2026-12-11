@@ -163,7 +163,7 @@ final class VnCommands {
                 .append(Component.literal("VIỆT NAM").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD))
                 .append(Component.literal(" ═══").withStyle(ChatFormatting.RED)));
         p.sendSystemMessage(entry("Nhận thêm Bàn chế tạo Việt Nam", "/chetao",
-                "Đặt xuống, chuột phải để chế tạo. Công thức Việt Nam dùng được cả ở bàn chế tạo thường"));
+                "Đặt xuống, chuột phải để chế tạo. Công thức Việt Nam chỉ chế được ở bàn này, hoặc khi cầm Sách Công Thức ở tay trái"));
         p.sendSystemMessage(entry("Lịch lễ hội (còn bao nhiêu ngày)", "/lich", "Xem hôm nay và các lễ hội sắp tới"));
         p.sendSystemMessage(entry("Nhận quà lễ hội hôm nay", "/quale", "Nếu hôm nay có lễ hội mà chưa nhận quà"));
         p.sendSystemMessage(entry("Mở bao lì xì trong túi", "/lixi", "Mở một bao lì xì (cũng có thể chuột phải)"));
@@ -177,6 +177,30 @@ final class VnCommands {
         p.sendSystemMessage(entry("Mời Ông bán hàng ra về", "/thuong ve", "Xóa Ông bán hàng đang ở gần"));
         p.sendSystemMessage(entry("Gọi Đoàn múa lân đến ngay (thử)", "/lan", "Lân, trống múa 3 phút. Bình thường đoàn tự đến dịp Tết, Trung Thu, Giao thừa"));
         p.sendSystemMessage(entry("Mời Đoàn múa lân ra về", "/lan ve", "Xóa Đoàn múa lân đang ở gần"));
+    }
+
+    /** Thử khóa công thức bằng người chơi giả: đặt sẵn kết quả vào ô 0 rồi gọi CraftLock.check. Trả 1 nếu đúng mong đợi. */
+    private static int testCraftLock(CommandSourceStack src, int mode) {
+        ServerLevel lv = src.getLevel();
+        FakePlayer fp = FakePlayer.get(lv);
+        net.minecraft.world.inventory.AbstractContainerMenu menu = switch (mode) {
+            case 0, 1, 5 -> fp.inventoryMenu;
+            case 2 -> new TableBlock.VnMenu(71, fp.getInventory(), lv, BlockPos.ZERO);
+            default -> new net.minecraft.world.inventory.CraftingMenu(72, fp.getInventory(),
+                    net.minecraft.world.inventory.ContainerLevelAccess.create(lv, BlockPos.ZERO));
+        };
+        fp.containerMenu = menu;
+        fp.setItemInHand(InteractionHand.OFF_HAND, mode == 1 || mode == 4 ? ViItems.stack(CraftLock.BOOK, 1) : ItemStack.EMPTY);
+        ItemStack result = mode == 5 ? new ItemStack(Items.STICK) : ViItems.stack("goi_dem", 1);
+        menu.getSlot(0).set(result);
+        boolean cleared = CraftLock.check(fp, 1000000 + mode * 100);
+        boolean kept = !menu.getSlot(0).getItem().isEmpty();
+        fp.containerMenu = fp.inventoryMenu;
+        fp.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+        fp.inventoryMenu.getSlot(0).set(ItemStack.EMPTY);
+        boolean mustClear = mode == 0 || mode == 3;
+        VietNam.LOGGER.info("TEST craftlock mode={} cleared={} kept={}", mode, cleared, kept);
+        return (mustClear ? cleared && !kept : !cleared && kept) ? 1 : 0;
     }
 
     private static int phaoHoa(CommandSourceStack src, boolean on) {
@@ -236,6 +260,9 @@ final class VnCommands {
                     var m = TableBlock.provider(lv, mp).createMenu(1, fp.getInventory(), fp);
                     return m instanceof net.minecraft.world.inventory.CraftingMenu && m.stillValid(fp) ? 1 : 0;
                 })))
+                .then(Commands.literal("craftlock")
+                        .then(Commands.argument("mode", IntegerArgumentType.integer(0, 5))
+                                .executes(c -> testCraftLock(c.getSource(), IntegerArgumentType.getInteger(c, "mode")))))
                 .then(Commands.literal("npccount")
                         .then(Commands.argument("kind", IntegerArgumentType.integer(1, 3))
                                 .executes(c -> Npcs.count(c.getSource().getLevel(), IntegerArgumentType.getInteger(c, "kind")))))
