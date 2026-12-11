@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "result": {
+  "id": "vn4:ban_tre",
+  "count": 1
+ },
+ "pattern": [
+  "BBB",
+  "S S",
+  "S S"
+ ],
+ "key": {
+  "B": "minecraft:bamboo",
+  "S": "minecraft:stick"
+ }
+}

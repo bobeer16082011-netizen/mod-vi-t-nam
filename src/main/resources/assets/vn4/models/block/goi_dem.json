@@ -1,0 +1,202 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "dong": "vn4:block/m/dong",
+  "vai_do": "vn4:block/m/vai_do",
+  "particle": "vn4:block/m/vai_do"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    3,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#vai_do"
+    },
+    "east": {
+     "texture": "#vai_do"
+    },
+    "south": {
+     "texture": "#vai_do"
+    },
+    "west": {
+     "texture": "#vai_do"
+    },
+    "up": {
+     "texture": "#vai_do"
+    },
+    "down": {
+     "texture": "#vai_do"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    3,
+    4
+   ],
+   "to": [
+    12,
+    4,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#vai_do"
+    },
+    "east": {
+     "texture": "#vai_do"
+    },
+    "south": {
+     "texture": "#vai_do"
+    },
+    "west": {
+     "texture": "#vai_do"
+    },
+    "up": {
+     "texture": "#vai_do"
+    },
+    "down": {
+     "texture": "#vai_do"
+    }
+   }
+  },
+  {
+   "from": [
+    2.4,
+    0.2,
+    2.4
+   ],
+   "to": [
+    3.2,
+    1.4,
+    3.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dong"
+    },
+    "east": {
+     "texture": "#dong"
+    },
+    "south": {
+     "texture": "#dong"
+    },
+    "west": {
+     "texture": "#dong"
+    },
+    "up": {
+     "texture": "#dong"
+    },
+    "down": {
+     "texture": "#dong"
+    }
+   }
+  },
+  {
+   "from": [
+    12.8,
+    0.2,
+    2.4
+   ],
+   "to": [
+    13.6,
+    1.4,
+    3.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dong"
+    },
+    "east": {
+     "texture": "#dong"
+    },
+    "south": {
+     "texture": "#dong"
+    },
+    "west": {
+     "texture": "#dong"
+    },
+    "up": {
+     "texture": "#dong"
+    },
+    "down": {
+     "texture": "#dong"
+    }
+   }
+  },
+  {
+   "from": [
+    2.4,
+    0.2,
+    12.8
+   ],
+   "to": [
+    3.2,
+    1.4,
+    13.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dong"
+    },
+    "east": {
+     "texture": "#dong"
+    },
+    "south": {
+     "texture": "#dong"
+    },
+    "west": {
+     "texture": "#dong"
+    },
+    "up": {
+     "texture": "#dong"
+    },
+    "down": {
+     "texture": "#dong"
+    }
+   }
+  },
+  {
+   "from": [
+    12.8,
+    0.2,
+    12.8
+   ],
+   "to": [
+    13.6,
+    1.4,
+    13.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#dong"
+    },
+    "east": {
+     "texture": "#dong"
+    },
+    "south": {
+     "texture": "#dong"
+    },
+    "west": {
+     "texture": "#dong"
+    },
+    "up": {
+     "texture": "#dong"
+    },
+    "down": {
+     "texture": "#dong"
+    }
+   }
+  }
+ ]
+}

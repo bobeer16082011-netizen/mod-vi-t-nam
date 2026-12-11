@@ -59,6 +59,21 @@
   "vn4:ban_che_tao",
   "vn4:cui",
   "vn4:long_den",
-  "vn4:lich"
+  "vn4:lich",
+  "vn4:ghe_dau_tre",
+  "vn4:ghe_tre",
+  "vn4:ban_go",
+  "vn4:ban_tre",
+  "vn4:ghe_dai",
+  "vn4:phan_go",
+  "vn4:choung_tre",
+  "vn4:tu_go",
+  "vn4:ke_sach",
+  "vn4:tu_thap",
+  "vn4:goi_dem",
+  "vn4:binh_gom",
+  "vn4:lu_gom",
+  "vn4:chau_cay",
+  "vn4:bat_dua"
  ]
 }

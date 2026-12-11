@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "result": {
+  "id": "vn4:chau_cay",
+  "count": 1
+ },
+ "ingredients": [
+  "minecraft:flower_pot",
+  "minecraft:oak_sapling"
+ ]
+}

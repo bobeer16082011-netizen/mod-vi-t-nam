@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "result": {
+  "id": "vn4:choung_tre",
+  "count": 1
+ },
+ "pattern": [
+  "BBB",
+  "SSS"
+ ],
+ "key": {
+  "B": "minecraft:bamboo",
+  "S": "minecraft:stick"
+ }
+}

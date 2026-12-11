@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "result": {
+  "id": "vn4:ban_go",
+  "count": 1
+ },
+ "pattern": [
+  "PPP",
+  "S S",
+  "S S"
+ ],
+ "key": {
+  "P": "#minecraft:planks",
+  "S": "minecraft:stick"
+ }
+}

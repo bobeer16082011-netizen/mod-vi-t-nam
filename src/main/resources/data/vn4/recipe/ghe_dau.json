@@ -1,15 +1,13 @@
 {
- "type": "minecraft:crafting_shaped",
+ "type": "minecraft:crafting_shapeless",
  "category": "misc",
- "pattern": [
-  "PP",
-  "P "
- ],
- "key": {
-  "P": "minecraft:bamboo_planks"
- },
  "result": {
   "id": "vn4:ghe_dau",
   "count": 1
- }
+ },
+ "ingredients": [
+  "#minecraft:planks",
+  "minecraft:stick",
+  "minecraft:stick"
+ ]
 }

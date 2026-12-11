@@ -74,6 +74,22 @@ jobs:
               "setblock 26 100 0 vn4:tho_ngoc[facing=north]" \
               "setblock 28 100 0 vn4:noi_dat[facing=north]" \
               "setblock 30 100 0 vn4:noi_dat[facing=south]" \
+              "setblock 0 100 8 vn4:ghe_dau_tre[facing=north]" \
+              "setblock 1 100 8 vn4:ghe_tre[facing=north]" \
+              "setblock 2 100 8 vn4:ban_go[facing=north]" \
+              "setblock 3 100 8 vn4:ban_tre[facing=north]" \
+              "setblock 4 100 8 vn4:ghe_dai[facing=north]" \
+              "setblock 5 100 8 vn4:phan_go[facing=north]" \
+              "setblock 6 100 8 vn4:choung_tre[facing=north]" \
+              "setblock 7 100 8 vn4:tu_go[facing=north]" \
+              "setblock 8 100 8 vn4:ke_sach[facing=north]" \
+              "setblock 9 100 8 vn4:tu_thap[facing=north]" \
+              "setblock 10 100 8 vn4:goi_dem[facing=north]" \
+              "setblock 11 100 8 vn4:binh_gom[facing=north]" \
+              "setblock 12 100 8 vn4:lu_gom[facing=north]" \
+              "setblock 13 100 8 vn4:chau_cay[facing=north]" \
+              "setblock 14 100 8 vn4:bat_dua[facing=north]" \
+              "execute if block 0 100 8 vn4:ghe_dau_tre if block 1 100 8 vn4:ghe_tre if block 2 100 8 vn4:ban_go if block 3 100 8 vn4:ban_tre if block 4 100 8 vn4:ghe_dai if block 5 100 8 vn4:phan_go if block 6 100 8 vn4:choung_tre if block 7 100 8 vn4:tu_go if block 8 100 8 vn4:ke_sach if block 9 100 8 vn4:tu_thap if block 10 100 8 vn4:goi_dem if block 11 100 8 vn4:binh_gom if block 12 100 8 vn4:lu_gom if block 13 100 8 vn4:chau_cay if block 14 100 8 vn4:bat_dua run say TEST_FURN_OK" \
               "execute unless entity @e[type=minecraft:interaction] unless entity @e[type=minecraft:item_display] unless entity @e[type=minecraft:armor_stand] run say TEST_NO_ENTITY_OK" \
               "execute if block 18 100 0 vn4:den_dau[lit=false] run say TEST_LAMP_DEFAULT_OK" \
               "execute if block 16 100 0 vn4:noi_nau[dish=0,ready=false] run say TEST_POT_IDLE_OK" \
@@ -87,6 +103,8 @@ jobs:
               "execute if score #r t matches 1 run say TEST_USE_RABBIT_OK" \
               "execute store result score #r t run vn4test use 14 100 0 none" \
               "execute if score #r t matches 1 run say TEST_USE_STOOL_OK" \
+              "execute store result score #r t run vn4test use 4 100 8 none" \
+              "execute if score #r t matches 1 run say TEST_USE_BENCH_OK" \
               "execute store result score #r t run vn4test use 18 100 0 none" \
               "execute if block 18 100 0 vn4:den_dau[lit=false] run say TEST_LAMP_HINT_OK" \
               "execute store result score #r t run vn4test use 18 100 0 flint" \
@@ -162,7 +180,7 @@ jobs:
               "execute store result score #r t run vn4test shop 1" \
               "execute if score #r t matches 11 run say TEST_SHOP_ODO_OK" \
               "execute store result score #r t run vn4test shop 2" \
-              "execute if score #r t matches 14 run say TEST_SHOP_THUONG_OK" \
+              "execute if score #r t matches 29 run say TEST_SHOP_THUONG_OK" \
               "execute store result score #r t run vn4test lanclick" \
               "execute if score #r t matches 1 run say TEST_LAN_CLICK_OK" \
               "execute store result score #r t positioned 6 100 12 run vn4test npc 1" \

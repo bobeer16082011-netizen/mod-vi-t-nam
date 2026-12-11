@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "result": {
+  "id": "vn4:goi_dem",
+  "count": 1
+ },
+ "ingredients": [
+  "minecraft:red_wool",
+  "minecraft:gold_nugget"
+ ]
+}

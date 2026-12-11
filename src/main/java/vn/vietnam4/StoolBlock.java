@@ -19,8 +19,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Bộ bàn ghế: bốn ghế đẩu quanh bàn, ngồi vào ghế còn trống gần người chơi nhất. */
 public class StoolBlock extends DecorBlock {
-    private static final double OFFSET = 0.8;
-    private static final double HEIGHT = 0.7;
+    private static final double OFFSET = 0.3125;
+    private static final double HEIGHT = 0.45;
 
     public StoolBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes) {
         super(props, shapes);

@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "vn4:block/tu_thap"
+  },
+  "facing=east": {
+   "model": "vn4:block/tu_thap",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "vn4:block/tu_thap",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "vn4:block/tu_thap",
+   "y": 270
+  }
+ }
+}

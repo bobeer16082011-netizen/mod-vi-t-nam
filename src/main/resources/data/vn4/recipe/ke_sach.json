@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "result": {
+  "id": "vn4:ke_sach",
+  "count": 1
+ },
+ "pattern": [
+  "PBP",
+  "PPP",
+  "PBP"
+ ],
+ "key": {
+  "P": "#minecraft:planks",
+  "B": "minecraft:book"
+ }
+}

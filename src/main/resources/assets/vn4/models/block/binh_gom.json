@@ -1,0 +1,169 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "gom": "vn4:block/m/gom",
+  "particle": "vn4:block/m/gom"
+ },
+ "elements": [
+  {
+   "from": [
+    5.5,
+    0,
+    5.5
+   ],
+   "to": [
+    10.5,
+    1.5,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gom"
+    },
+    "east": {
+     "texture": "#gom"
+    },
+    "south": {
+     "texture": "#gom"
+    },
+    "west": {
+     "texture": "#gom"
+    },
+    "up": {
+     "texture": "#gom"
+    },
+    "down": {
+     "texture": "#gom"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    1.5,
+    4
+   ],
+   "to": [
+    12,
+    8.5,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gom"
+    },
+    "east": {
+     "texture": "#gom"
+    },
+    "south": {
+     "texture": "#gom"
+    },
+    "west": {
+     "texture": "#gom"
+    },
+    "up": {
+     "texture": "#gom"
+    },
+    "down": {
+     "texture": "#gom"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    8.5,
+    5
+   ],
+   "to": [
+    11,
+    10.5,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gom"
+    },
+    "east": {
+     "texture": "#gom"
+    },
+    "south": {
+     "texture": "#gom"
+    },
+    "west": {
+     "texture": "#gom"
+    },
+    "up": {
+     "texture": "#gom"
+    },
+    "down": {
+     "texture": "#gom"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    10.5,
+    6.5
+   ],
+   "to": [
+    9.5,
+    13,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gom"
+    },
+    "east": {
+     "texture": "#gom"
+    },
+    "south": {
+     "texture": "#gom"
+    },
+    "west": {
+     "texture": "#gom"
+    },
+    "up": {
+     "texture": "#gom"
+    },
+    "down": {
+     "texture": "#gom"
+    }
+   }
+  },
+  {
+   "from": [
+    5.7,
+    13,
+    5.7
+   ],
+   "to": [
+    10.3,
+    14,
+    10.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "#gom"
+    },
+    "east": {
+     "texture": "#gom"
+    },
+    "south": {
+     "texture": "#gom"
+    },
+    "west": {
+     "texture": "#gom"
+    },
+    "up": {
+     "texture": "#gom"
+    },
+    "down": {
+     "texture": "#gom"
+    }
+   }
+  }
+ ]
+}

@@ -106,7 +106,22 @@
    "vn4:vong_luoi",
    "vn4:vong_xanh",
    "vn4:xoi_dat",
-   "vn4:xoi_song"
+   "vn4:xoi_song",
+   "vn4:ghe_dau_tre",
+   "vn4:ghe_tre",
+   "vn4:ban_go",
+   "vn4:ban_tre",
+   "vn4:ghe_dai",
+   "vn4:phan_go",
+   "vn4:choung_tre",
+   "vn4:tu_go",
+   "vn4:ke_sach",
+   "vn4:tu_thap",
+   "vn4:goi_dem",
+   "vn4:binh_gom",
+   "vn4:lu_gom",
+   "vn4:chau_cay",
+   "vn4:bat_dua"
   ]
  }
 }

@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "result": {
+  "id": "vn4:bat_dua",
+  "count": 1
+ },
+ "ingredients": [
+  "minecraft:bowl",
+  "minecraft:bowl",
+  "minecraft:stick",
+  "minecraft:stick"
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "go_h": "vn4:block/m/go_h",
+  "go_v": "vn4:block/m/go_v",
+  "mun_h": "vn4:block/m/mun_h",
+  "particle": "vn4:block/m/go_h"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    8,
+    4.5
+   ],
+   "to": [
+    16,
+    10,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#go_h"
+    },
+    "east": {
+     "texture": "#go_h"
+    },
+    "south": {
+     "texture": "#go_h"
+    },
+    "west": {
+     "texture": "#go_h"
+    },
+    "up": {
+     "texture": "#go_h"
+    },
+    "down": {
+     "texture": "#go_h"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    0,
+    5
+   ],
+   "to": [
+    3,
+    8,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#go_h"
+    },
+    "east": {
+     "texture": "#go_h"
+    },
+    "south": {
+     "texture": "#go_h"
+    },
+    "west": {
+     "texture": "#go_h"
+    },
+    "up": {
+     "texture": "#go_v"
+    },
+    "down": {
+     "texture": "#go_v"
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    0,
+    5
+   ],
+   "to": [
+    15,
+    8,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#go_h"
+    },
+    "east": {
+     "texture": "#go_h"
+    },
+    "south": {
+     "texture": "#go_h"
+    },
+    "west": {
+     "texture": "#go_h"
+    },
+    "up": {
+     "texture": "#go_v"
+    },
+    "down": {
+     "texture": "#go_v"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    3,
+    7
+   ],
+   "to": [
+    13,
+    4.5,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#mun_h"
+    },
+    "east": {
+     "texture": "#mun_h"
+    },
+    "south": {
+     "texture": "#mun_h"
+    },
+    "west": {
+     "texture": "#mun_h"
+    },
+    "up": {
+     "texture": "#mun_h"
+    },
+    "down": {
+     "texture": "#mun_h"
+    }
+   }
+  }
+ ]
+}

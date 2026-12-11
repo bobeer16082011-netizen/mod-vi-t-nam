@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "result": {
+  "id": "vn4:lu_gom",
+  "count": 1
+ },
+ "pattern": [
+  "C C",
+  "C C",
+  "CCC"
+ ],
+ "key": {
+  "C": "minecraft:clay_ball"
+ }
+}

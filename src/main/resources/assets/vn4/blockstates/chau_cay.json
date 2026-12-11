@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "vn4:block/chau_cay"
+  },
+  "facing=east": {
+   "model": "vn4:block/chau_cay",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "vn4:block/chau_cay",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "vn4:block/chau_cay",
+   "y": 270
+  }
+ }
+}

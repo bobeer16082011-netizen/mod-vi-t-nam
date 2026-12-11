@@ -1,6 +1,10 @@
 {
  "type": "minecraft:crafting_shaped",
  "category": "misc",
+ "result": {
+  "id": "vn4:bo_ban_ghe",
+  "count": 1
+ },
  "pattern": [
   "PPP",
   "PPP",
@@ -9,9 +13,5 @@
  "key": {
   "P": "minecraft:bamboo_planks",
   "S": "minecraft:stick"
- },
- "result": {
-  "id": "vn4:bo_ban_ghe",
-  "count": 1
  }
 }

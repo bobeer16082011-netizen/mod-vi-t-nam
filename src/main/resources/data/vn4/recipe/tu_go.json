@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "result": {
+  "id": "vn4:tu_go",
+  "count": 1
+ },
+ "pattern": [
+  "PPP",
+  "SPS",
+  "PPP"
+ ],
+ "key": {
+  "P": "#minecraft:planks",
+  "S": "minecraft:stick"
+ }
+}

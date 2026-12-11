@@ -1,17 +1,17 @@
 {
  "type": "minecraft:crafting_shaped",
  "category": "misc",
+ "result": {
+  "id": "vn4:ghe_tua",
+  "count": 1
+ },
  "pattern": [
   "P  ",
   "PPP",
   "S S"
  ],
  "key": {
-  "P": "minecraft:bamboo_planks",
+  "P": "#minecraft:planks",
   "S": "minecraft:stick"
- },
- "result": {
-  "id": "vn4:ghe_tua",
-  "count": 1
  }
 }
