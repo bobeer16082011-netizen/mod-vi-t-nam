@@ -277,6 +277,49 @@ def tho_ngoc():
             solid(6, 1.2, 4.2, 7.4, 3, 5.2, "ngoc"), solid(8.6, 1.2, 4.2, 10, 3, 5.2, "ngoc")]
 
 
+STAR = [
+    ".......X.......",
+    ".......X.......",
+    "......XXX......",
+    "......XXX......",
+    ".....XXXXX.....",
+    "XXXXXXXXXXXXXXX",
+    ".XXXXXXXXXXXXX.",
+    "..XXXXXXXXXXX..",
+    "...XXXXXXXXX...",
+    "....XXXXXXX....",
+    "....XXXXXXX....",
+    "...XXXX.XXXX...",
+    "...XXX...XXX...",
+    "..XXX.....XXX..",
+    "..XX.......XX..",
+]
+
+
+def long_den():
+    """Den ong sao Trung Thu cam tren que tre: sao nam vien vang, ruot do, day 3px (mat truoc huong bac)."""
+    boxes = [post(7.2, 7.2, 8.8, 8.8, 0, 6, "tre")]
+    h = len(STAR)
+    for r, row in enumerate(STAR):
+        y1 = 16 - r
+        y0 = y1 - 1
+        c = 0
+        while c < len(row):
+            if row[c] != "X":
+                c += 1
+                continue
+            edge = lambda cc: (r == 0 or cc == 0 or cc == len(row) - 1 or row[cc - 1] != "X" or row[cc + 1] != "X"
+                               or STAR[r - 1][cc] != "X" or (r + 1 < h and STAR[r + 1][cc] != "X") or r + 1 == h)
+            col = "long_vang" if edge(c) else "long_do"
+            d = c
+            while d + 1 < len(row) and row[d + 1] == "X" and ("long_vang" if edge(d + 1) else "long_do") == col:
+                d += 1
+            boxes.append(solid(0.5 + c, y0, 6.5, 0.5 + d + 1, y1, 9.5, col))
+            c = d + 1
+    boxes.append(solid(7.5, 0, 7.5, 8.5, 2, 8.5, "dong"))
+    return boxes
+
+
 def boxes_extent(boxes):
     xs0 = min(b[0] for b in boxes)
     ys0 = min(b[1] for b in boxes)
@@ -297,6 +340,7 @@ REDO = {
     "mam_ngu_qua": {"mam_ngu_qua": mam_ngu_qua()},
     "co_dat": {"co_dat": co_dat()},
     "tho_ngoc": {"tho_ngoc": tho_ngoc()},
+    "long_den": {"long_den": long_den()},
 }
 
 # id -> (ten, hop, loai ghe/None, kieu cong thuc)

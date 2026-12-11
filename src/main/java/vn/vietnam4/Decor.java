@@ -63,7 +63,7 @@ final class Decor {
         new Entry("noi_lau", 0.0, 0.0, 0.0, 16.0, 14.88, 16.0),
         new Entry("ban_che_tao", 0.2, 0.0, 0.2, 15.8, 11.9, 15.8),
         new Entry("cui", 0.6, 0.0, 0.6, 15.4, 7.2, 15.4),
-        new Entry("long_den", 1.025, 0.0, 5.4, 14.975, 16.0, 10.6),
+        new Entry("long_den", 0.5, 0.0, 6.5, 15.5, 16.0, 9.5),
         new Entry("lich", 3.0, 0.0, 5.5, 13.0, 16.0, 10.5),
         new Entry("ghe_dau_tre", 2.0, 0.0, 2.0, 14.0, 11.5, 14.0),
         new Entry("ghe_tre", 2.0, 0.0, 2.0, 14.0, 16.0, 14.0),

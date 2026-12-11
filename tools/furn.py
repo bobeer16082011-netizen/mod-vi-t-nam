@@ -72,8 +72,8 @@ def item_def(m3d, m2d):
                       "fallback": {"type": "minecraft:model", "model": m3d}}}
 
 
-def write_item(pid, boxes, textures, new_def):
-    jw(os.path.join(RES, f"assets/{NS}/models/item/{pid}.json"), {"parent": f"{NS}:block/{pid}"})
+def write_item(pid, boxes, textures, new_def, block_model_name=None):
+    jw(os.path.join(RES, f"assets/{NS}/models/item/{pid}.json"), {"parent": f"{NS}:block/{block_model_name or pid}"})
     jw(os.path.join(RES, f"assets/{NS}/models/item/{pid}_2d.json"),
        {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/icon/{pid}"}})
     ic = R.icon(boxes, textures, px=32)
@@ -168,7 +168,8 @@ def main():
         for mname, boxes in models.items():
             jw(os.path.join(RES, f"assets/{NS}/models/block/{mname}.json"), block_model(boxes))
         main_boxes = models[pid]
-        write_item(pid, main_boxes, textures, False)
+        # den dau: bieu tuong/vat pham la ban tat (khong lua)
+        write_item(pid, main_boxes, textures, True, "den_dau_tat" if pid == "den_dau" else None)
         entries[pid] = extent(main_boxes)
         old = os.path.join(RES, f"assets/{NS}/textures/item/{pid}.png")
         if os.path.exists(old):

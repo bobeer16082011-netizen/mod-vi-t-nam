@@ -7,13 +7,13 @@
     "when": "gui",
     "model": {
      "type": "minecraft:model",
-     "model": "vn4:item/co_stand_2d"
+     "model": "vn4:item/co_dat_2d"
     }
    }
   ],
   "fallback": {
    "type": "minecraft:model",
-   "model": "vn4:item/co_stand"
+   "model": "vn4:item/co_dat"
   }
  }
 }

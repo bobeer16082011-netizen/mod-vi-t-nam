@@ -289,6 +289,40 @@ def fruit(base, seed):
     return im
 
 
+def lantern_paper(base, rib, seed):
+    """Giay dan long den: nen sang, gan doc toi hon, vien nhe."""
+    c = hexc(base)
+    dark = hexc(rib)
+    lite = tuple(min(255, v + 28) for v in c[:3]) + (255,)
+    rng = random.Random(seed)
+    im, px = new(c)
+    for y in range(16):
+        for x in range(16):
+            if x % 4 == 0:
+                px[x, y] = dark
+            elif x % 4 == 1:
+                px[x, y] = lite
+            if rng.random() < 0.05:
+                px[x, y] = lite
+    return im
+
+
+def tone(im, mul=0.80, sat=0.92):
+    """Lam toi va bot ruc nhe (dung cho ca bo texture noi that)."""
+    out = im.copy()
+    px = out.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            r, g, b, a = px[x, y]
+            gray = 0.3 * r + 0.59 * g + 0.11 * b
+            r = gray + (r - gray) * sat
+            g = gray + (g - gray) * sat
+            b = gray + (b - gray) * sat
+            px[x, y] = (int(max(0, min(255, r * mul))), int(max(0, min(255, g * mul))),
+                        int(max(0, min(255, b * mul))), a)
+    return out
+
+
 WOOD = [hexc("#5a3718"), hexc("#7d5026"), hexc("#9c6b36"), hexc("#b98748")]
 WOOD_DARK = [hexc("#2b180b"), hexc("#43281a"), hexc("#5a3a26"), hexc("#6d4a32")]
 BAMBOO_G = [hexc("#42601c"), hexc("#678f2e"), hexc("#86ac45"), hexc("#a8c966")]
@@ -337,6 +371,11 @@ def all_textures():
     t["qua_luc"] = fruit("#7aa83a", 35)
     t["qua_hong"] = fruit("#d6407a", 36)
     t["qua_do"] = fruit("#c9302c", 37)
+    # toi hon mot chut so voi ban dau (lua, co va long den giu nguyen vi la do phat sang/co)
+    keep = {"lua", "co"}
+    t = {k: (v if k in keep else tone(v)) for k, v in t.items()}
+    t["long_do"] = lantern_paper("#d8321f", "#8e1a10", 41)
+    t["long_vang"] = lantern_paper("#f2c32e", "#b8861a", 42)
     return t
 
 

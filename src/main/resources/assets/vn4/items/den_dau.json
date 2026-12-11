@@ -13,7 +13,7 @@
   ],
   "fallback": {
    "type": "minecraft:model",
-   "model": "vn4:item/den_dau_tat"
+   "model": "vn4:item/den_dau"
   }
  }
 }

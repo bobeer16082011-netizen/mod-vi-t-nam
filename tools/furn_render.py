@@ -171,3 +171,26 @@ def icon(boxes, textures, px=32, hi=256):
     out = Image.new("RGBA", (px, px), (0, 0, 0, 0))
     out.paste(small, ((px - nw) // 2, px - nh - 1), small)
     return out
+
+
+def front(boxes, textures, size=256):
+    """Nhin thang tu phia bac (mat truoc): ve cac mat bac, hop gan (z nho) de len tren."""
+    s = size / 16.0
+    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    px = img.load()
+    tex = {k: v.convert("RGBA").load() for k, v in textures.items()}
+    for b in sorted(boxes, key=lambda b: -b[2]):
+        x0, y0, z0, x1, y1, z1 = b[:6]
+        tx = tex[b[6]]
+        for X in range(int(x0 * s), int(x1 * s)):
+            for Y in range(int((16 - y1) * s), int((16 - y0) * s)):
+                if not (0 <= X < size and 0 <= Y < size):
+                    continue
+                x = X / s
+                y = 16 - Y / s
+                u = int(math.floor(16 - x)) % 16
+                v = int(math.floor(16 - y)) % 16
+                c = tx[u, v]
+                if c[3] >= 128:
+                    px[X, Y] = (int(c[0] * 0.9), int(c[1] * 0.9), int(c[2] * 0.9), 255)
+    return img
