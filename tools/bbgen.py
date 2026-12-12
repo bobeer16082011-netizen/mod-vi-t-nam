@@ -13,6 +13,8 @@ import math
 import numpy as np
 from PIL import Image
 
+import bbpaint
+
 MAT = {
     "go": dict(base=(124, 78, 42), grain=1),
     "gomun": dict(base=(68, 42, 26), grain=1),
@@ -136,6 +138,12 @@ def pack(items, W, H, smin=0.3):
 def paint_face(px, x0, y0, w, h, mat, dr, rnd, tiles, frame=0):
     rowk = [1 + (rnd() - 0.5) * 0.18 for _ in range(h)]
     colk = [1 + (rnd() - 0.5) * 0.18 for _ in range(w)]
+    if isinstance(mat, str) and "|" in mat:  # "ben|tren": vat lieu cho mat ben, vat lieu cho mat tren/duoi
+        a, _, b = mat.partition("|")
+        mat = b if dr in ("up", "down") else a
+    if isinstance(mat, str) and bbpaint.has(mat):
+        bbpaint.paint(px, x0, y0, w, h, mat, dr, rnd)
+        return
     tile = None
     ox = oy = 0
     cm = mat if isinstance(mat, CMat) else None
@@ -333,10 +341,18 @@ def octa(name, cx, cz, y0, y1, L, mat, skip=None):
     return out
 
 
+TILEMAP = {"go_h": "go", "go_v": "go", "mun_h": "gomun", "mun_v": "gomun", "tre_h": "tre", "tre_v": "tre", "trekho_h": "trekho",
+           "trekho_v": "trekho", "may": "tresan", "chieu": "chieu", "son": "son", "dong": "dong", "dongco": "dongco", "gom": "gom",
+           "giay": "giay", "ngoc": "ngoc", "qua_cam": "cam", "qua_do": "do", "qua_hong": "hong", "qua_luc": "buoi", "qua_vang": "chuoi",
+           "sach_do": "sach_do", "sach_luc": "sach_luc", "sach_nau": "sach_nau", "sach_xanh": "sach_xanh", "vai_do": "vai", "dat": "dat",
+           "dat_nung": "datnung", "la": "la", "co": "co", "long_do": "son", "long_vang": "vang", "lua": "lua", "dat_toi": "dattoi"}
+
+
 def boxes_to_defs(boxes):
+    """Doi hop cu (ten gach texture) sang hop moi dung bang mau pixel-art (bbpal.json)."""
     out = []
     for i, b in enumerate(boxes):
-        side = b[6]
-        top = b[7] if len(b) > 7 and b[7] else side
-        out.append(("b%d" % i, list(b[:3]), list(b[3:6]), "T:%s/%s" % (side, top), None, None))
+        side = TILEMAP.get(b[6], "go")
+        top = TILEMAP.get(b[7], side) if len(b) > 7 and b[7] else side
+        out.append(("b%d" % i, list(b[:3]), list(b[3:6]), side if side == top else side + "|" + top, None, None))
     return out

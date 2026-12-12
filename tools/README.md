@@ -25,3 +25,11 @@ Các script này **chạy lại được** (cần Python + Pillow + numpy), do m
 - `retex.py`: dựng lại texture cho mô hình có sẵn mà giữ hình khối (lấy màu trung bình từng mặt, xếp UV lại, tô bóng); texture động giữ số khung hình, mặt nước sôi có sóng và bọt. Đã dùng cho họ nồi (`noi_*`). Chạy: `python3 tools/retex.py block/noi_nau ...`.
 - `jrender.py`: xem trước mọi mô hình JSON (uv, xoay, alpha) để so sánh trước/sau: `python3 tools/jrender.py block/ghe_tua -o anh.png`.
 - `furn.py` nay dùng `bbgen` + `furn_hand`; bảng 16x16 vật liệu cũ (`furn_tex.py`) chỉ còn làm hoa văn nguồn.
+
+## Tô màu pixel-art và dựng lại đợt 2 (9.3.0)
+
+- `bbpal.json`: bảng màu 4 tông (tối, vừa, sáng, điểm sáng) cho mỗi vật liệu; `bbpaint.py`: tô theo hướng ánh sáng + hoa văn
+  (vân gỗ, mắt tre, đan, men sứ, sơn bóng, mặt trống đồng...), viền sáng/tối chỉ trên mặt từ 4 texel. `bbgen.boxes_to_defs` đổi tên gạch cũ sang vật liệu mới.
+- `furn_hand2.py`: mô hình dựng tay đợt 2 (ghế dài, mâm ngũ quả, trống đồng, thỏ ngọc, rổ tre, đèn dầu, ấm chén, bàn, tủ, phản, chõng,
+  cây/cành đào-mai...). Chạy `python3 tools/furn.py` để sinh mô hình, texture, icon.
+- `bbexport2.py <tên>`: in đoạn JS (VN2.q) để nạp mô hình vào Blockbench và chụp viewport kiểm tra tỉ lệ.

@@ -241,3 +241,8 @@ HAND = {
     "trong_ech": _drum(),
     "co_dat": _flag(),
 }
+
+
+from furn_hand2 import HAND2 as _H2  # noqa: E402
+
+HAND.update(_H2)

@@ -214,6 +214,16 @@ def main():
         if os.path.exists(old):
             os.remove(old)
 
+    # ---- do cu (cay/canh dao mai) dung tay hoan toan, thay texture dong 64x64 cu
+    for pid in ("cay_dao", "cay_mai", "canh_dao", "canh_mai"):
+        model, ext = make_model(pid, None)
+        write_item(pid, model, True)
+        entries[pid] = extent(ext)
+        for old in (f"assets/{NS}/textures/block/{pid}.png", f"assets/{NS}/textures/block/{pid}.png.mcmeta",
+                    f"assets/{NS}/textures/item/{pid}.png", f"assets/{NS}/textures/item/{pid}.png.mcmeta"):
+            if os.path.exists(os.path.join(RES, old)):
+                os.remove(os.path.join(RES, old))
+
     set_decor_entries(entries)
 
     # lang
