@@ -147,15 +147,15 @@ def tho_ngoc():
 
 def ro_tre():
     b = B()
-    b.oc("de", 8, 8, 0, 1.0, 7.0, "tre")
+    b.oc("de", 8, 8, 0, 1.0, 7.0, "trevang")
     b.oc("than1", 8, 8, 1.0, 4.2, 9.2, "tresan")
-    b.oc("dai1", 8, 8, 4.2, 4.8, 10.0, "tre")
+    b.oc("dai1", 8, 8, 4.2, 4.8, 10.0, "trevang")
     b.oc("than2", 8, 8, 4.8, 7.4, 11.0, "tresan")
-    b.ring("mieng", 8, 8, 7.4, 8.8, 12.0, 1.0, "tre")
-    b.ring("mieng_ngoai", 8, 8, 7.4, 8.0, 12.6, 0.4, "trekho")
-    b.box("quai_t1", 2.4, 8.8, 7.2, 3.4, 13.8, 8.8, "tre")
-    b.box("quai_p1", 12.6, 8.8, 7.2, 13.6, 13.8, 8.8, "tre")
-    b.box("quai_ngang", 2.4, 13.8, 7.2, 13.6, 14.9, 8.8, "tre")
+    b.ring("mieng", 8, 8, 7.4, 8.8, 12.0, 1.0, "trevang")
+    b.ring("mieng_ngoai", 8, 8, 7.4, 8.0, 12.6, 0.4, "trenut")
+    b.box("quai_t1", 2.4, 8.8, 7.2, 3.4, 13.8, 8.8, "trevang")
+    b.box("quai_p1", 12.6, 8.8, 7.2, 13.6, 13.8, 8.8, "trevang")
+    b.box("quai_ngang", 2.4, 13.8, 7.2, 13.6, 14.9, 8.8, "trevang")
     b.box("buoc_t", 2.2, 9.6, 7.0, 3.6, 10.4, 9.0, "la")
     b.box("buoc_p", 12.4, 9.6, 7.0, 13.8, 10.4, 9.0, "la")
     b.box("nut_t", 2.3, 12.4, 7.0, 3.5, 13.2, 9.0, "dat")
@@ -239,25 +239,168 @@ def ban_go():
     return b.L
 
 
+def vpole(b, n, x, z, y0, y1, t, nodes=(), m="trevang", nm="trenut"):
+    """Cot tre dung (t x t), co cac mat tre (nut) tai do cao trong `nodes`."""
+    b.box(n, x, y0, z, x + t, y1, z + t, m, None, ["up"] if y1 - y0 > 3 else None)
+    for i, y in enumerate(nodes):
+        b.box("%s_nut%d" % (n, i), x - 0.3, y, z - 0.3, x + t + 0.3, y + 0.55, z + t + 0.3, nm, None, ["up", "down"])
+
+
+def xpole(b, n, x0, x1, y, z, t, m="trevang", nm="trenut", knots=True):
+    b.box(n, x0, y, z, x1, y + t, z + t, m, None, ["east", "west"] if False else None)
+    if knots:
+        for i, x in enumerate((x0 + (x1 - x0) * 0.25, x0 + (x1 - x0) * 0.75)):
+            b.box("%s_nut%d" % (n, i), x - 0.25, y - 0.25, z - 0.25, x + 0.25, y + t + 0.25, z + t + 0.25, nm)
+
+
+def zpole(b, n, x, y, z0, z1, t, m="trevang", nm="trenut", knots=True):
+    b.box(n, x, y, z0, x + t, y + t, z1, m)
+    if knots:
+        for i, z in enumerate((z0 + (z1 - z0) * 0.25, z0 + (z1 - z0) * 0.75)):
+            b.box("%s_nut%d" % (n, i), x - 0.25, y - 0.25, z - 0.25, x + t + 0.25, y + t + 0.25, z + 0.25, nm)
+
+
+def lash(b, n, x0, y0, z0, x1, y1, z1):
+    b.box(n, x0, y0, z0, x1, y1, z1, "day")
+
+
+def slats_z(b, n, x0, x1, z0, z1, y0, y1, k, gap=0.24, m="tretam"):
+    """k thanh tre cheo chay doc theo z, xep theo x."""
+    w = (x1 - x0 - gap * (k - 1)) / k
+    for i in range(k):
+        xa = x0 + i * (w + gap)
+        b.box("%s%d" % (n, i), xa, y0, z0, xa + w, y1, z1, m, None, ["down"])
+
+
+def slats_x(b, n, x0, x1, z0, z1, y0, y1, k, gap=0.24, m="tretam"):
+    w = (z1 - z0 - gap * (k - 1)) / k
+    for i in range(k):
+        za = z0 + i * (w + gap)
+        b.box("%s%d" % (n, i), x0, y0, za, x1, y1, za + w, m, None, ["down"])
+
+
 def ban_tre():
     b = B()
-    for i, (x, z) in enumerate(((1.0, 1.0), (12.4, 1.0), (1.0, 12.4), (12.4, 12.4))):
-        b.box("chan_%d" % i, x, 0, z, x + 2.6, 12.6, z + 2.6, "tre", None, ["up"])
-        b.box("mat_1_%d" % i, x - 0.25, 3.4, z - 0.25, x + 2.85, 4.4, z + 2.85, "trekho", None, ["up"])
-        b.box("mat_2_%d" % i, x - 0.25, 8.4, z - 0.25, x + 2.85, 9.4, z + 2.85, "trekho", None, ["up"])
-    b.box("giang_truoc", 3.6, 4.6, 1.6, 12.4, 6.0, 2.8, "tre", None, ["up"])
-    b.box("giang_sau", 3.6, 4.6, 13.2, 12.4, 6.0, 14.4, "tre", None, ["up"])
-    b.box("giang_trai", 1.6, 4.6, 3.6, 2.8, 6.0, 12.4, "tre", None, ["up"])
-    b.box("giang_phai", 13.2, 4.6, 3.6, 14.4, 6.0, 12.4, "tre", None, ["up"])
-    b.box("dai_truoc", 0.4, 12.2, 0.4, 15.6, 13.4, 1.6, "tre", None, ["up"])
-    b.box("dai_sau", 0.4, 12.2, 14.4, 15.6, 13.4, 15.6, "tre", None, ["up"])
-    b.box("dai_trai", 0.4, 12.2, 1.6, 1.6, 13.4, 14.4, "tre", None, ["up"])
-    b.box("dai_phai", 14.4, 12.2, 1.6, 15.6, 13.4, 14.4, "tre", None, ["up"])
-    for i in range(5):
-        x = 1.6 + i * 2.55
-        b.box("nan_%d" % i, x, 12.6, 1.6, x + 2.35, 14.0, 14.4, "trekho", None, ["down"])
-    b.box("day_buoc_1", 1.2, 14.0, 4.2, 14.8, 14.3, 5.0, "la", None, ["down"])
-    b.box("day_buoc_2", 1.2, 14.0, 11.0, 14.8, 14.3, 11.8, "la", None, ["down"])
+    for i, (x, z) in enumerate(((1.2, 1.2), (13.0, 1.2), (1.2, 13.0), (13.0, 13.0))):
+        vpole(b, "chan%d" % i, x, z, 0, 12.4, 1.8, (2.4, 7.2))
+        lash(b, "buoc%d" % i, x - 0.3, 10.0, z - 0.3, x + 2.1, 11.0, z + 2.1)
+    xpole(b, "giang_tr", 3.0, 13.0, 3.6, 1.6, 1.1)
+    xpole(b, "giang_s", 3.0, 13.0, 3.6, 13.3, 1.1)
+    zpole(b, "giang_t", 1.6, 3.6, 3.0, 13.0, 1.1)
+    zpole(b, "giang_p", 13.3, 3.6, 3.0, 13.0, 1.1)
+    xpole(b, "ray_tr", 3.0, 13.0, 10.4, 1.4, 1.4)
+    xpole(b, "ray_s", 3.0, 13.0, 10.4, 13.2, 1.4)
+    zpole(b, "ray_t", 1.4, 10.4, 3.0, 13.0, 1.4)
+    zpole(b, "ray_p", 13.2, 10.4, 3.0, 13.0, 1.4)
+    zpole(b, "xa1", 5.0, 11.8, 2.0, 14.0, 0.8, "trevang", "trenut", False)
+    zpole(b, "xa2", 10.2, 11.8, 2.0, 14.0, 0.8, "trevang", "trenut", False)
+    xpole(b, "vien_tr", 0.4, 15.6, 12.4, 0.5, 1.5)
+    xpole(b, "vien_s", 0.4, 15.6, 12.4, 14.0, 1.5)
+    zpole(b, "vien_t", 0.5, 12.4, 2.0, 14.0, 1.5)
+    zpole(b, "vien_p", 14.0, 12.4, 2.0, 14.0, 1.5)
+    for i, (x, z) in enumerate(((0.2, 0.3), (13.8, 0.3), (0.2, 13.9), (13.8, 13.9))):
+        lash(b, "buoc_goc%d" % i, x, 13.0, z, x + 2.0, 13.7, z + 1.8)
+    b.box("nen_toi", 2.0, 12.4, 2.0, 14.0, 12.8, 14.0, "dattoi", None, ["up", "down"])
+    slats_z(b, "nan", 2.0, 14.0, 2.0, 14.0, 12.6, 13.5, 6)
+    return b.L
+
+
+def ghe_tre():
+    b = B()
+    for i, (x, z, top, nodes) in enumerate(((2.2, 2.4, 9.4, (2.4, 6.0)), (12.2, 2.4, 9.4, (2.4, 6.0)),
+                                           (2.2, 12.2, 14.0, (2.4, 6.0, 10.4)), (12.2, 12.2, 14.0, (2.4, 6.0, 10.4)))):
+        vpole(b, "chan%d" % i, x, z, 0, top, 1.6, nodes)
+    for i, x in enumerate((2.0, 11.9)):
+        b.box("nut_dinh_t%d" % i, x, 9.4, 2.2, x + 2.2, 10.0, 4.2, "trenut")
+        b.box("nut_dinh_s%d" % i, x, 14.0, 12.0, x + 2.2, 14.6, 14.0, "trenut")
+    zpole(b, "tay_t", 2.4, 8.6, 2.4, 13.8, 1.2)
+    zpole(b, "tay_p", 12.4, 8.6, 2.4, 13.8, 1.2)
+    xpole(b, "ray_tr", 3.8, 12.2, 5.0, 2.6, 1.2, "trevang", "trenut", False)
+    xpole(b, "ray_s", 3.8, 12.2, 5.0, 12.4, 1.2, "trevang", "trenut", False)
+    zpole(b, "ray_t", 2.5, 5.0, 4.0, 12.2, 1.2, "trevang", "trenut", False)
+    zpole(b, "ray_p", 12.3, 5.0, 4.0, 12.2, 1.2, "trevang", "trenut", False)
+    b.box("nen_toi", 3.6, 5.6, 3.8, 12.4, 6.0, 12.4, "dattoi", None, ["up", "down"])
+    slats_x(b, "nan_ghe", 3.6, 12.4, 3.8, 12.4, 6.0, 6.8, 5)
+    xpole(b, "lung_duoi", 3.8, 12.2, 8.8, 12.4, 1.1)
+    xpole(b, "lung_tren", 3.8, 12.2, 12.2, 12.4, 1.1)
+    for i, x in enumerate((4.9, 6.9, 9.0, 11.0)):
+        b.box("song_%d" % i, x, 9.9, 12.55, x + 0.8, 12.2, 13.35, "trevang")
+    xpole(b, "giang_tr", 3.8, 12.2, 2.6, 2.7, 1.0, "trevang", "trenut", False)
+    xpole(b, "giang_s", 3.8, 12.2, 2.6, 12.5, 1.0, "trevang", "trenut", False)
+    lash(b, "buoc_a", 2.0, 4.6, 2.2, 4.0, 5.2, 4.2)
+    lash(b, "buoc_b", 12.0, 4.6, 2.2, 14.0, 5.2, 4.2)
+    return b.L
+
+
+def ghe_dau_tre():
+    b = B()
+    for i, (x, z) in enumerate(((4.0, 4.0), (10.4, 4.0), (4.0, 10.4), (10.4, 10.4))):
+        vpole(b, "chan%d" % i, x, z, 0, 8.4, 1.6, (2.2, 5.4))
+    xpole(b, "giang_tr", 5.6, 10.4, 3.4, 4.2, 1.0, "trevang", "trenut", False)
+    xpole(b, "giang_s", 5.6, 10.4, 3.4, 10.8, 1.0, "trevang", "trenut", False)
+    zpole(b, "giang_t", 4.2, 3.4, 5.6, 10.4, 1.0, "trevang", "trenut", False)
+    zpole(b, "giang_p", 10.8, 3.4, 5.6, 10.4, 1.0, "trevang", "trenut", False)
+    b.oc("ngoi_duoi", 8, 8, 8.2, 8.8, 10.6, "dattoi")
+    b.oc("ngoi", 8, 8, 8.8, 10.2, 11.4, "tresan")
+    b.ring("ngoi_vanh", 8, 8, 10.2, 11.0, 12.0, 0.9, "trevang")
+    b.ring("ngoi_vanh2", 8, 8, 8.8, 10.2, 12.4, 0.5, "trenut")
+    for i, (x, z) in enumerate(((3.7, 3.7), (10.1, 3.7), (3.7, 10.1), (10.1, 10.1))):
+        lash(b, "buoc%d" % i, x, 7.4, z, x + 2.2, 8.2, z + 2.2)
+    return b.L
+
+
+def choung_tre():
+    b = B()
+    for i, (x, z) in enumerate(((0.8, 0.8), (13.4, 0.8), (0.8, 13.4), (13.4, 13.4))):
+        vpole(b, "chan%d" % i, x, z, 0, 6.6, 1.8, (2.0, 4.2))
+        lash(b, "buoc%d" % i, x - 0.3, 5.0, z - 0.3, x + 2.1, 5.8, z + 2.1)
+    xpole(b, "ray_tr", 2.6, 13.4, 4.8, 1.2, 1.5)
+    xpole(b, "ray_s", 2.6, 13.4, 4.8, 13.3, 1.5)
+    zpole(b, "ray_t", 1.2, 4.8, 2.6, 13.4, 1.5)
+    zpole(b, "ray_p", 13.3, 4.8, 2.6, 13.4, 1.5)
+    xpole(b, "giang_tr", 2.6, 13.4, 2.0, 1.4, 1.0, "trevang", "trenut", False)
+    xpole(b, "giang_s", 2.6, 13.4, 2.0, 13.6, 1.0, "trevang", "trenut", False)
+    xpole(b, "vien_tr", 0.3, 15.7, 6.4, 0.4, 1.4)
+    xpole(b, "vien_s", 0.3, 15.7, 6.4, 14.2, 1.4)
+    zpole(b, "vien_t", 0.4, 6.4, 1.8, 14.2, 1.4)
+    zpole(b, "vien_p", 14.2, 6.4, 1.8, 14.2, 1.4)
+    zpole(b, "xa1", 4.6, 5.8, 1.8, 14.2, 0.8, "trevang", "trenut", False)
+    zpole(b, "xa2", 10.6, 5.8, 1.8, 14.2, 0.8, "trevang", "trenut", False)
+    b.box("nen_toi", 1.8, 6.4, 1.8, 14.2, 6.8, 14.2, "dattoi", None, ["up", "down"])
+    slats_x(b, "nan", 1.8, 14.2, 1.8, 14.2, 6.6, 7.4, 9, 0.2)
+    b.box("chieu_cuon", 2.4, 7.4, 11.6, 13.6, 9.2, 13.6, "tresan", None, ["down"])
+    b.box("chieu_cuon_dau", 2.2, 7.6, 11.8, 2.5, 9.0, 13.4, "trenut")
+    lash(b, "day_cuon1", 4.0, 7.3, 11.5, 4.7, 9.3, 13.7)
+    lash(b, "day_cuon2", 11.3, 7.3, 11.5, 12.0, 9.3, 13.7)
+    return b.L
+
+
+def bo_ban_ghe():
+    b = B()
+    for i, (x, z) in enumerate(((2.0, 1.0), (12.6, 1.0), (2.0, 6.4), (12.6, 6.4))):
+        vpole(b, "ban_chan%d" % i, x, z, 0, 7.0, 1.4, (2.0, 4.6))
+    xpole(b, "ban_ray_tr", 3.4, 12.6, 5.4, 1.1, 1.2, "trevang", "trenut", False)
+    xpole(b, "ban_ray_s", 3.4, 12.6, 5.4, 6.5, 1.2, "trevang", "trenut", False)
+    zpole(b, "ban_ray_t", 2.1, 5.4, 2.4, 6.4, 1.2, "trevang", "trenut", False)
+    zpole(b, "ban_ray_p", 12.7, 5.4, 2.4, 6.4, 1.2, "trevang", "trenut", False)
+    xpole(b, "ban_vien_tr", 1.0, 15.0, 6.8, 0.6, 1.1)
+    xpole(b, "ban_vien_s", 1.0, 15.0, 6.8, 7.0, 1.1)
+    b.box("ban_nen", 1.6, 6.8, 1.7, 14.4, 7.2, 7.0, "dattoi", None, ["up", "down"])
+    slats_z(b, "ban_nan", 1.6, 14.4, 1.7, 7.0, 7.0, 7.8, 7, 0.2)
+    b.oc("bat", 8, 4.4, 7.8, 8.2, 3.6, "gom")
+    b.oc("bat2", 8, 4.4, 8.2, 8.8, 3.0, "gom")
+    b.oc("bat_xanh", 8, 4.4, 8.6, 9.0, 3.2, "xanh")
+    for k, x in enumerate((1.6, 9.0)):
+        for i, (dx, dz) in enumerate(((0, 0), (4.8, 0), (0, 4.4), (4.8, 4.4))):
+            vpole(b, "g%d_chan%d" % (k, i), x + dx, 9.4 + dz, 0, 5.0 if dz == 0 else 11.8, 1.0, (2.0,) if dz == 0 else (2.0, 6.0))
+        xpole(b, "g%d_ray_tr" % k, x + 1.0, x + 4.8, 3.0, 9.6, 0.8, "trevang", "trenut", False)
+        xpole(b, "g%d_ray_s" % k, x + 1.0, x + 4.8, 3.0, 13.6, 0.8, "trevang", "trenut", False)
+        b.box("g%d_nen" % k, x + 0.5, 4.7, 9.9, x + 5.3, 5.0, 14.0, "dattoi", None, ["up", "down"])
+        slats_x(b, "g%d_nan" % k, x, x + 5.8, 9.4, 14.4, 5.0, 5.7, 4, 0.2)
+        xpole(b, "g%d_lung_duoi" % k, x + 1.0, x + 4.8, 7.8, 13.7, 0.9)
+        xpole(b, "g%d_lung_tren" % k, x + 1.0, x + 4.8, 10.8, 13.7, 0.9)
+        b.box("g%d_nut_t" % k, x - 0.1, 11.8, 13.3, x + 1.3, 12.4, 14.7, "trenut")
+        b.box("g%d_nut_p" % k, x + 4.5, 11.8, 13.3, x + 5.9, 12.4, 14.7, "trenut")
     return b.L
 
 
@@ -281,28 +424,6 @@ def phan_go():
     b.ball("goi", 4.4, 8.3, 11.4, 2.4, 1.2, 1.6, "vai", 0.4)
     b.box("goi_dau", 1.8, 7.7, 10.9, 2.3, 8.9, 11.9, "vang")
     b.box("goi_dau_2", 6.5, 7.7, 10.9, 7.0, 8.9, 11.9, "vang")
-    return b.L
-
-
-def choung_tre():
-    b = B()
-    for i, (x, z) in enumerate(((0.6, 0.6), (13.4, 0.6), (0.6, 13.4), (13.4, 13.4))):
-        b.box("chan_%d" % i, x, 0, z, x + 2.0, 6.4, z + 2.0, "tre", None, ["up"])
-        b.box("mat_%d" % i, x - 0.2, 2.6, z - 0.2, x + 2.2, 3.4, z + 2.2, "trekho", None, ["up"])
-    b.box("giang_truoc", 2.6, 2.8, 1.0, 13.4, 3.8, 2.0, "tre", None, ["up"])
-    b.box("giang_sau", 2.6, 2.8, 14.0, 13.4, 3.8, 15.0, "tre", None, ["up"])
-    b.box("giang_trai", 1.0, 2.8, 2.6, 2.0, 3.8, 13.4, "tre", None, ["up"])
-    b.box("giang_phai", 14.0, 2.8, 2.6, 15.0, 3.8, 13.4, "tre", None, ["up"])
-    b.box("dai_truoc", 0.2, 6.2, 0.2, 15.8, 7.6, 1.6, "tre", None, ["up"])
-    b.box("dai_sau", 0.2, 6.2, 14.4, 15.8, 7.6, 15.8, "tre", None, ["up"])
-    b.box("dai_trai", 0.2, 6.2, 1.6, 1.6, 7.6, 14.4, "tre", None, ["up"])
-    b.box("dai_phai", 14.4, 6.2, 1.6, 15.8, 7.6, 14.4, "tre", None, ["up"])
-    for i in range(7):
-        z = 1.6 + i * 1.8
-        b.box("nan_%d" % i, 1.6, 7.0, z, 14.4, 8.2, z + 1.4, "trekho", None, ["down"])
-    b.box("buoc_t", 1.4, 8.2, 3.4, 14.6, 8.5, 4.0, "la", None, ["down"])
-    b.box("buoc_s", 1.4, 8.2, 11.8, 14.6, 8.5, 12.4, "la", None, ["down"])
-    b.box("dau_chong", 0.2, 7.6, 0.2, 15.8, 9.8, 1.0, "tre", None, ["up"])
     return b.L
 
 
@@ -363,48 +484,6 @@ def tu_thap():
     b.box("mat_duoi", 0.2, 9.4, 1.2, 15.8, 10.2, 14.8, "gomun", None, ["up"])
     b.box("mat_tren", 0.0, 10.2, 1.0, 16.0, 11.0, 15.0, "go", None, ["down"])
     b.box("lot_tren", 2.0, 11.0, 3.0, 14.0, 11.2, 13.0, "sonvang", None, ["down"])
-    return b.L
-
-
-def bo_ban_ghe():
-    b = B()
-    for i, (x, z) in enumerate(((2.8, 1.4), (11.4, 1.4), (2.8, 5.6), (11.4, 5.6))):
-        b.box("ban_chan_%d" % i, x, 0, z, x + 1.8, 7.0, z + 1.8, "go", None, ["up"])
-    b.box("ban_giang_t", 2.2, 3.2, 3.0, 4.2, 4.2, 5.8, "canh", None, ["up"])
-    b.box("ban_giang_s", 11.8, 3.2, 3.0, 13.8, 4.2, 5.8, "canh", None, ["up"])
-    b.box("ban_dai_t", 4.4, 6.0, 1.6, 11.6, 7.2, 3.0, "gomun", None, ["up", "down"])
-    b.box("ban_dai_s", 4.4, 6.0, 6.0, 11.6, 7.2, 7.4, "gomun", None, ["up", "down"])
-    b.box("ban_mat_duoi", 1.4, 7.0, 0.6, 14.6, 8.0, 8.4, "go", None, ["up"])
-    b.box("ban_mat", 1.0, 8.0, 0.2, 15.0, 8.8, 8.8, "chieu", None, ["down"])
-    b.box("ban_vien", 0.6, 8.0, 0.0, 15.4, 8.4, 9.0, "go", None, ["up", "down"])
-    b.box("ban_bat", 6.2, 8.8, 3.0, 9.8, 9.2, 6.0, "gom", None, ["down"])
-    b.box("ban_bat_t", 6.6, 9.2, 3.4, 9.4, 10.0, 5.6, "gom", None, ["down"])
-    for k, x in enumerate((1.6, 9.0)):
-        for i, (dx, dz) in enumerate(((0, 0), (4.6, 0), (0, 4.4), (4.6, 4.4))):
-            b.box("g%d_chan_%d" % (k, i), x + dx, 0, 9.4 + dz, x + dx + 1.2, 5.0, 9.4 + dz + 1.2, "tre", None, ["up"])
-        b.box("g%d_giang" % k, x, 2.4, 9.8, x + 5.8, 3.0, 10.4, "trekho", None, ["up"])
-        b.box("g%d_ngoi_d" % k, x - 0.3, 5.0, 9.1, x + 6.1, 5.8, 14.6, "go", None, ["up"])
-        b.box("g%d_ngoi" % k, x - 0.5, 5.8, 8.9, x + 6.3, 6.4, 14.8, "tresan", None, ["down"])
-        b.box("g%d_lung_t" % k, x, 6.4, 13.6, x + 1.2, 11.0, 14.6, "tre", None, ["down"])
-        b.box("g%d_lung_p" % k, x + 4.6, 6.4, 13.6, x + 5.8, 11.0, 14.6, "tre", None, ["down"])
-        b.box("g%d_thanh_tren" % k, x - 0.2, 11.0, 13.4, x + 6.0, 12.2, 14.8, "tre", None, ["down"])
-        b.box("g%d_thanh_giua" % k, x + 1.2, 8.0, 13.8, x + 4.6, 8.8, 14.4, "trekho")
-        b.box("g%d_thanh_giua2" % k, x + 1.2, 9.6, 13.8, x + 4.6, 10.4, 14.4, "trekho")
-    return b.L
-
-
-def ghe_dau_tre():
-    b = B()
-    for i, (x, z) in enumerate(((3.6, 3.6), (10.2, 3.6), (3.6, 10.2), (10.2, 10.2))):
-        b.box("chan_%d" % i, x, 0, z, x + 2.2, 8.6, z + 2.2, "tre", None, ["up"])
-        b.box("mat_%d" % i, x - 0.25, 3.0, z - 0.25, x + 2.45, 3.9, z + 2.45, "trekho", None, ["up"])
-    b.box("giang_t", 5.8, 4.6, 4.2, 10.2, 5.6, 5.2, "tre", None, ["up"])
-    b.box("giang_s", 5.8, 4.6, 10.8, 10.2, 5.6, 11.8, "tre", None, ["up"])
-    b.box("giang_tr", 4.2, 4.6, 5.8, 5.2, 5.6, 10.2, "tre", None, ["up"])
-    b.box("giang_ph", 10.8, 4.6, 5.8, 11.8, 5.6, 10.2, "tre", None, ["up"])
-    b.oc("ngoi_duoi", 8, 8, 8.4, 9.2, 10.6, "tre")
-    b.oc("ngoi", 8, 8, 9.2, 10.6, 11.6, "tresan")
-    b.ring("ngoi_vanh", 8, 8, 10.6, 11.2, 12.0, 0.7, "tre")
     return b.L
 
 
@@ -554,4 +633,4 @@ def canh_mai():
 HAND2 = {"ghe_dai": ghe_dai(), "mam_ngu_qua": mam_ngu_qua(), "trong_ech": trong_ech(), "tho_ngoc": tho_ngoc(), "ro_tre": ro_tre(),
          "den_dau": den_dau(True), "den_dau_tat": den_dau(False), "am_chen": am_chen(), "ban_go": ban_go(), "ban_tre": ban_tre(),
          "phan_go": phan_go(), "choung_tre": choung_tre(), "tu_go": tu_go(), "tu_thap": tu_thap(), "bo_ban_ghe": bo_ban_ghe(),
-         "ghe_dau_tre": ghe_dau_tre(), "cay_dao": cay_dao(), "cay_mai": cay_mai(), "canh_dao": canh_dao(), "canh_mai": canh_mai()}
+         "ghe_dau_tre": ghe_dau_tre(), "ghe_tre": ghe_tre(), "cay_dao": cay_dao(), "cay_mai": cay_mai(), "canh_dao": canh_dao(), "canh_mai": canh_mai()}

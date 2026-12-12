@@ -9,7 +9,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAL = {k: [tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) for h in v] for k, v in json.load(open(os.path.join(HERE, "bbpal.json"))).items()}
-PAT = {"go": "grain", "gomun": "grain", "canh": "grain", "tre": "bamboo", "trekho": "bamboo", "son": "gloss", "sonvang": "inlay",
+PAT = {"go": "grain", "gomun": "grain", "canh": "grain", "tre": "trepole", "trekho": "tretam", "trevang": "trepole", "trenut": "clay", "tretam": "tretam", "day": "rope", "son": "gloss", "sonvang": "inlay",
        "vang": "metal", "nhuy": "metal", "may": "weave", "chieu": "weave", "gom": "porcelain", "la": "leaf", "hoa": "petal",
        "mai": "petal", "dat": "clay", "datnung": "clay", "dattoi": "clay", "sat": "metal", "vai": "cloth", "vaixanh": "cloth",
        "vaitrang": "cloth", "giay": "plain", "ngoc": "gloss", "dongco": "patina", "dong": "metal", "lua": "flame", "co": "flag", "mattrong": "trong", "tresan": "weave", "sach_do": "cloth", "sach_luc": "cloth",
@@ -44,6 +44,30 @@ def paint(px, x0, y0, w, h, mat, dr, rnd):
                 d = lk(cols[i]) if h > w else lk(rows[j])
                 if u < 0.06:
                     d -= 1
+            elif pat == "trepole":
+                if w <= 3 and h <= 3:
+                    d = -1 if (i in (0, w - 1) or j in (0, h - 1)) else -2 if (w >= 2 and h >= 2) else 0
+                    idx = 2
+                else:
+                    lat, span = (i, w) if h >= w else (j, h)
+                    if span >= 3:
+                        idx = 3 if lat == 0 else (1 if lat == span - 1 else 2)
+                        if span >= 4 and lat == span - 2:
+                            idx = 1
+                    else:
+                        idx = 2 if lat == 0 else 1
+                    if u < 0.05:
+                        d = -1
+            elif pat == "tretam":
+                lat, span = (j, h) if w >= h else (i, w)
+                if span >= 2:
+                    idx = 3 if lat == 0 else (0 if lat == span - 1 else 2)
+                else:
+                    idx = 2
+                if u < 0.07 and 0 < lat < span - 1:
+                    d = -1
+            elif pat == "rope":
+                d = -1 if (i + j) % 3 == 0 else (1 if (i + j) % 3 == 1 else 0)
             elif pat == "bamboo":
                 n = (j if h >= w else i) % 6
                 d = -1 if n == 0 else (1 if n == 1 else 0)
@@ -63,8 +87,8 @@ def paint(px, x0, y0, w, h, mat, dr, rnd):
                 elif u > 0.94:
                     d += 1
             elif pat == "weave":
-                d = 1 if ((i >> 1) + (j >> 1)) % 2 else 0
-                if u < 0.05:
+                d = 1 if (((i >> 1) + j) % 2 == 0) else 0
+                if u < 0.04:
                     d -= 1
             elif pat == "cloth":
                 d = 1 if (i + j) % 2 else 0
@@ -139,6 +163,8 @@ def paint(px, x0, y0, w, h, mat, dr, rnd):
                     use, idx, d = PAL["sao"], 2, 0
                 elif u < 0.06:
                     d = -1
+            if pat in ("trepole", "tretam"):
+                d += BASE[dr] - 1
             if w >= 4 and h >= 4 and pat != "flame":
                 if dr in ("up", "down"):
                     if i == 0 or j == 0:
