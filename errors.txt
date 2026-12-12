@@ -1,0 +1,6 @@
+## Dong loi / canh bao trong log may chu
+63:[15:03:37] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+64:[15:03:37] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+65:[15:03:37] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+66:[15:03:37] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+76:[15:03:39] [Server thread/WARN] (TranslationConventionLogWarnings) 
