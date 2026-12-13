@@ -34,6 +34,7 @@ else if(pat=='grain'){var g=hs(k,l>>3,7)%5;if(g==0)tn=b-1;else if(g==1&&hs(k,l,3
 else if(pat=='weave'){tn=(((i>>1)+j)&1)?b:b-1;}
 else if(pat=='rope'){tn=((i+j)%4<2)?b:b-1;}
 else if(pat=='gloss'){if(i+j<=1&&w>=3)tn=b+1;else if(hs(i,j,sd)%11==0)tn=b-1;}
+else if(pat=='gan'){var m=w>>1;if(i==m)tn=b+1;else if(((j+Math.abs(i-m))&3)==0)tn=b-1;}
 else{var r=hs(i,j,sd);if(r%17==0)tn=b+1;else if(r%13==0)tn=b-1;}
 if(pat!='pole'&&pat!='plank'&&w>=4&&h>=4){if(i==0||j==0)tn+=1;else if(i==w-1||j==h-1)tn-=1;}
 tn=Math.max(0,Math.min(3,tn));var q=H.rgb(e[tn]);var o=((it.y+j)*S+(it.x+i))*4;dt[o]=q[0];dt[o+1]=q[1];dt[o+2]=q[2];dt[o+3]=255;}};
@@ -72,5 +73,6 @@ return [c.name,c.from.map(r3),c.to.map(r3),ro,uv];});
 var js=JSON.stringify({n:name,S:S,px:o,pal:pl,els:els});var cs=0;for(i=0;i<js.length;i++)cs+=js.charCodeAt(i);
 return 'CHK='+cs+'\n'+js;};
 B.export3=function(name){var r=B.export(name);var js=JSON.parse(r.split('\n')[1]);var els=JSON.stringify(js.els);var e=0,i,k;for(i=0;i<els.length;i++)e+=els.charCodeAt(i);var head=JSON.stringify({n:js.n,S:js.S,pal:js.pal});var c=0;for(i=0;i<head.length;i++)c+=head.charCodeAt(i);var out=['BB3 ECK='+e+' N='+js.els.length+' HK='+c,head];var px=js.px;for(i=0;i<px.length;i+=100){var t=px.substr(i,100),s=0;for(k=0;k<t.length;k++)s+=t.charCodeAt(k);out.push((i/100)+':'+s+':'+t);}return out.join('\n');};
+B.export4=function(name){var r=B.export(name);var js=JSON.parse(r.split('\n')[1]);var els=JSON.stringify(js.els);var e=0,i;for(i=0;i<els.length;i++)e+=els.charCodeAt(i);var t=js.px+'|'+JSON.stringify(js.pal);var p=0;for(i=0;i<t.length;i++)p+=t.charCodeAt(i);return 'S='+js.S+' N='+js.els.length+' ECK='+e+' PCK='+p;};
 window.bbPal={"trevang":["6d6431","998339","c5aa4a","e6cd67","pole"],"trenut":["433e1b","5a5426","6d6431","928034","plain"],"tretam":["928034","c5aa4a","dac659","e9d57a","plank"],"day":["3e3416","5e4c24","7e6834","a08848","rope"],"dattoi":["2b1b12","3b2619","4d3322","5f4430","plain"],"tre":["2a3911","424c17","657329","8a9a3a","pole"],"tresan":["6d6431","928034","c5aa4a","dac659","weave"],"gom":["8e9aa8","b6c1ce","dbe3ec","f6f9fc","plain"],"xanh":["16335e","244b86","3a68ae","6f97d1","plain"]};
 return Object.keys(B);})()

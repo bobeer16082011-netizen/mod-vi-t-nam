@@ -117,7 +117,121 @@ def layout(defs, S0=32, k32=10, kmin=5, maxS=128):
         if c["r"]:
             ro = [c["r"][0], c["r"][1]] + [r3(v) for v in c["r"][2:5]]
         els.append([c["n"], [r3(v) for v in c["f"]], [r3(v) for v in c["t"]], ro, uv])
-    return S, els
+    return S, els, items, cs
+
+
+def imul(a, b):
+    v = (a * b) & 0xFFFFFFFF
+    return v - (1 << 32) if v & 0x80000000 else v
+
+
+def hs(a, b, c):
+    h = imul(a, 73856093) ^ imul(b, 19349663) ^ imul(c, 83492791)
+    h = imul(h ^ ((h & 0xFFFFFFFF) >> 13), 1274126177)
+    return ((h ^ ((h & 0xFFFFFFFF) >> 16)) & 0xFFFFFFFF) % 1000
+
+
+BASE = {"up": 2, "north": 1, "east": 1, "south": 1, "west": 0, "down": 0}
+
+
+def paint_face(it, c, e, w, h):
+    """Cong lai H.paint cua bb4.js: tra ve danh sach mau (hex) theo hang."""
+    d = it["d"]
+    pat = e[4] if len(e) > 4 else "plain"
+    b = BASE[d]
+    cap = d in ("up", "down")
+    n = min(w, h)
+    sd = len(c["n"])
+    out = []
+    for j in range(h):
+        for i in range(w):
+            tn = b
+            k = i if w <= h else j
+            l = j if w <= h else i
+            if pat in ("pole", "plank"):
+                if cap:
+                    if i == 0 or j == 0 or i == w - 1 or j == h - 1:
+                        tn = b - 1
+                    elif w >= 4 and h >= 4 and i == (w >> 1) and j == (h >> 1):
+                        tn = b - 2
+                else:
+                    if n >= 2:
+                        if k == 0:
+                            tn = b + 1
+                        elif k == n - 1:
+                            tn = b - 1
+                    if n >= 4 and 0 < k < n - 1 and hs(k, l >> 2, sd) % 4 == 0:
+                        tn = b - 1
+                    if pat == "plank" and l % 11 == 10 and k > 0:
+                        tn = b - 1
+            elif pat == "grain":
+                g = hs(k, l >> 3, 7) % 5
+                if g == 0:
+                    tn = b - 1
+                elif g == 1 and hs(k, l, 3) % 4 == 0:
+                    tn = b + 1
+            elif pat == "weave":
+                tn = b if (((i >> 1) + j) & 1) else b - 1
+            elif pat == "rope":
+                tn = b if ((i + j) % 4) < 2 else b - 1
+            elif pat == "gloss":
+                if i + j <= 1 and w >= 3:
+                    tn = b + 1
+                elif hs(i, j, sd) % 11 == 0:
+                    tn = b - 1
+            elif pat == "gan":
+                m = w >> 1
+                if i == m:
+                    tn = b + 1
+                elif ((j + abs(i - m)) & 3) == 0:
+                    tn = b - 1
+            else:
+                r = hs(i, j, sd)
+                if r % 17 == 0:
+                    tn = b + 1
+                elif r % 13 == 0:
+                    tn = b - 1
+            if pat not in ("pole", "plank") and w >= 4 and h >= 4:
+                if i == 0 or j == 0:
+                    tn += 1
+                elif i == w - 1 or j == h - 1:
+                    tn -= 1
+            tn = max(0, min(3, tn))
+            out.append(e[tn])
+    return out
+
+
+def simulate(defs, pal):
+    """Dung lai dung mo hinh + texture nhu BB4.build trong Blockbench. Tra ve (S, els, px_rle, pal_list)."""
+    S, els, items, cs = layout(defs, 32)
+    grid = [None] * (S * S)
+    for it in items:
+        c = cs[it["c"]]
+        parts = c["m"].split("|")
+        d = it["d"]
+        s = (parts[1] if len(parts) > 1 else parts[0]) if d == "up" else ((parts[2] if len(parts) > 2 else (parts[1] if len(parts) > 1 else parts[0])) if d == "down" else parts[0])
+        e = pal.get(s) or pal[parts[0]]
+        cols = paint_face(it, c, e, it["w"], it["h"])
+        for j in range(it["h"]):
+            for i in range(it["w"]):
+                grid[(it["y"] + j) * S + it["x"] + i] = cols[j * it["w"] + i]
+    plist, idx, s = [], {}, []
+    for g in grid:
+        key = "t" if g is None else g
+        if key not in idx:
+            idx[key] = len(plist)
+            plist.append("00000000" if g is None else g + "ff")
+        s.append(L[idx[key]])
+    s = "".join(s)
+    out, i = [], 0
+    while i < len(s):
+        j = i
+        while j < len(s) and s[j] == s[i]:
+            j += 1
+        r = j - i
+        out.append(s[i] + str(r) if r >= 4 else s[i] * r)
+        i = j
+    return S, els, "".join(out), plist
 
 
 def decode(px, S):
@@ -128,35 +242,49 @@ def decode(px, S):
     return out
 
 
-def run(name):
-    lines = open(os.path.join(HERE, "bb", name + ".bb"), encoding="utf-8").read().rstrip("\n").split("\n")
-    if lines[0].startswith("BB3"):  # xuat tung dong co tong kiem rieng
-        head = dict(kv.split("=") for kv in lines[0].split()[1:])
-        assert sum(ord(c) for c in lines[1]) == int(head["HK"]), "dong tieu de chep sai"
-        d = json.loads(lines[1])
-        px, bad = "", []
-        for ln in lines[2:]:
-            i, sm, t = ln.split(":", 2)
-            if sum(ord(c) for c in t) != int(sm):
-                bad.append(int(i))
-            px += t
-        assert not bad, "dong texture chep sai: %s" % bad
-        d["px"] = px
-    else:
-        raw = "\n".join(lines).split("\n", 1)
-        head = dict(kv.split("=") for kv in raw[0].split(";"))
-        chk = int(head["CHK"])
-        body = raw[1].strip()
-        assert sum(ord(c) for c in body) == chk, "tong kiem sai: %d != %d (chep sai)" % (sum(ord(c) for c in body), chk)
-        d = json.loads(body)
-    S = d["S"]
-    if "els" not in d:  # xuat gon: hinh hop/UV tai tao tu tools/bb/<ten>.defs.json, doi chieu tong kiem voi Blockbench
+def run(name, chk=None):
+    bbf = os.path.join(HERE, "bb", name + ".bb")
+    if chk is not None or not os.path.exists(bbf):
+        # che do gon: dung lai tu tools/bb/<ten>.defs.json + .pal.json, doi chieu tong kiem voi so Blockbench tra ve
         defs = json.load(open(os.path.join(HERE, "bb", name + ".defs.json"), encoding="utf-8"))
-        S2, els = layout(defs, 32)
-        assert S2 == S, "kich thuoc texture khac: %d vs %d" % (S2, S)
+        pal0 = json.load(open(os.path.join(HERE, "bb", name + ".pal.json"), encoding="utf-8"))
+        S, els, px, pl = simulate(defs, pal0)
         ej = json.dumps(els, separators=(",", ":"), ensure_ascii=False)
-        assert sum(ord(c) for c in ej) == int(head["ECK"]) and len(els) == int(head["N"]), "hinh hop/UV khac Blockbench: %d vs %s" % (sum(ord(c) for c in ej), head["ECK"])
-        d["els"] = els
+        got = {"S": S, "N": len(els), "ECK": sum(ord(c) for c in ej), "PCK": sum(ord(c) for c in px + "|" + json.dumps(pl, separators=(",", ":")))}
+        if chk is not None:
+            want = dict((k, int(v)) for k, v in (kv.split("=") for kv in chk.split()))
+            assert got == want, "KHAC Blockbench: dung lai %s, Blockbench tra ve %s" % (got, want)
+        d = {"n": name, "S": S, "px": px, "pal": pl, "els": els}
+    else:
+        d = None
+    if d is None:
+        lines = open(bbf, encoding="utf-8").read().rstrip("\n").split("\n")
+        if lines[0].startswith("BB3"):  # xuat tung dong co tong kiem rieng
+            head = dict(kv.split("=") for kv in lines[0].split()[1:])
+            assert sum(ord(c) for c in lines[1]) == int(head["HK"]), "dong tieu de chep sai"
+            d = json.loads(lines[1])
+            px, bad = "", []
+            for ln in lines[2:]:
+                i, sm, t = ln.split(":", 2)
+                if sum(ord(c) for c in t) != int(sm):
+                    bad.append(int(i))
+                px += t
+            assert not bad, "dong texture chep sai: %s" % bad
+            d["px"] = px
+        else:
+            raw = "\n".join(lines).split("\n", 1)
+            head = dict(kv.split("=") for kv in raw[0].split(";"))
+            body = raw[1].strip()
+            assert sum(ord(c) for c in body) == int(head["CHK"]), "tong kiem sai (chep sai)"
+            d = json.loads(body)
+        S = d["S"]
+        if "els" not in d:
+            defs = json.load(open(os.path.join(HERE, "bb", name + ".defs.json"), encoding="utf-8"))
+            S2, els, _it, _cs = layout(defs, 32)
+            assert S2 == S
+            ej = json.dumps(els, separators=(",", ":"), ensure_ascii=False)
+            assert sum(ord(c) for c in ej) == int(head["ECK"]) and len(els) == int(head["N"]), "hinh hop/UV khac Blockbench"
+            d["els"] = els
     pal = [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4, 6)) for h in d["pal"]]
     img = Image.new("RGBA", (S, S))
     img.putdata([pal[L.index(c)] for c in decode(d["px"], S)])
@@ -183,9 +311,15 @@ def run(name):
     furn.jw(mp, model)
     ip = os.path.join(furn.RES, "assets/%s/textures/item/icon/%s.png" % (furn.NS, name))
     furn.icon_of(model).save(ip)
+    open(os.path.join(HERE, "bb", name + ".imported"), "w").write("S=%d cubes=%d\n" % (S, len(els)))
     print(name, "S=%d" % S, "cubes=%d" % len(els), "mau=%d" % len(pal))
 
 
 if __name__ == "__main__":
-    for n in sys.argv[1:]:
-        run(n)
+    a = sys.argv[1:]
+    if "--chk" in a:  # python3 tools/bbimport.py ten --chk "S=64 N=65 ECK=.. PCK=.."
+        k = a.index("--chk")
+        run(a[0], a[k + 1])
+    else:
+        for n in a:
+            run(n)
