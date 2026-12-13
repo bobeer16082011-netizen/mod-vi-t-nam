@@ -82,6 +82,10 @@ TILES = furn_tex.all_textures()
 def make_model(mname, boxes):
     """Dung mo hinh cho khoi mname: dung tay (furn_hand) neu co, khong thi doi hop cu sang hop moi.
     Ghi texture rieng 32x32 (hoac 64x64 neu phuc tap) va mo hinh JSON; tra ve (mo hinh, danh sach hop)."""
+    bbf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "bb", mname + ".bb")
+    if os.path.exists(bbf):  # mo hinh da dung/to mau trong Blockbench: giu nguyen, khong sinh lai
+        model = json.load(open(os.path.join(RES, f"assets/{NS}/models/block/{mname}.json"), encoding="utf-8"))
+        return model, [tuple(e["from"]) + tuple(e["to"]) for e in model["elements"]]
     defs = furn_hand.HAND.get(mname) or bbgen.boxes_to_defs(boxes)
     seed = sum(ord(c) * (i + 1) for i, c in enumerate(mname))
     els, img, size, scale = bbgen.build(defs, seed, TILES)
