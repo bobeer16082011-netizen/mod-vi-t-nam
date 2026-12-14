@@ -460,5 +460,383 @@
 "d82a24",
 "ff5a48",
 "weave"
+],
+"nuocdo": [
+"b8340a",
+"e0500e",
+"ff7424",
+"ffa050",
+"gloss"
+],
+"nuocdo_mat": [
+"a82a0a",
+"d8480e",
+"f26a1c",
+"ff9040",
+"dom"
+],
+"bunsoi": [
+"c8c0a0",
+"e6dfc4",
+"f8f2da",
+"ffffff",
+"weave"
+],
+"thitbo": [
+"a8442a",
+"cf6440",
+"ec8458",
+"ffa87c",
+"plain"
+],
+"chalua": [
+"e0b078",
+"f0c898",
+"fce0b4",
+"fff0d4",
+"min"
+],
+"hong": [
+"e06a70",
+"f88a8c",
+"ffa8a8",
+"ffc8c8",
+"min"
+],
+"chanh": [
+"d8b838",
+"f0d44c",
+"fff070",
+"fffaa0",
+"gloss"
+],
+"dua": [
+"a87c3a",
+"cfa24f",
+"e8c46e",
+"fce8a0",
+"pole"
+],
+"nuocmam2": [
+"b8581a",
+"e0782a",
+"f89a3a",
+"ffc070",
+"gloss"
+],
+"chanuong": [
+"9a5214",
+"c47a24",
+"e8a040",
+"ffc462",
+"dom"
+],
+"chacay": [
+"8a3c14",
+"b45f30",
+"d47c44",
+"f0a068",
+"dom"
+],
+"chacay_top": [
+"5a2a10",
+"7e3c18",
+"a05224",
+"c87a40",
+"dom"
+],
+"nuocpho": [
+"c88a1c",
+"e8aa34",
+"ffc84e",
+"ffe48c",
+"gloss"
+],
+"banhpho": [
+"c8c0a8",
+"e6dfc8",
+"f8f2e0",
+"ffffff",
+"weave"
+],
+"minghe": [
+"d09a10",
+"f0bc28",
+"ffd648",
+"ffee88",
+"weave"
+],
+"topmo": [
+"c88a20",
+"e8aa3a",
+"ffc860",
+"ffe4a0",
+"dom"
+],
+"xaxiu": [
+"8a2a18",
+"b04228",
+"d4623e",
+"f08a68",
+"gloss"
+],
+"xaxiu_do": [
+"a01410",
+"d41b15",
+"f0382c",
+"ff7060",
+"gloss"
+],
+"comtam": [
+"d0ccbc",
+"eae6d6",
+"fbf8ec",
+"ffffff",
+"dom"
+],
+"suon": [
+"7a3410",
+"a8561c",
+"d27a2e",
+"f4a448",
+"gloss"
+],
+"suon_chay": [
+"5a2a0c",
+"7e3c14",
+"a05a24",
+"c8783c",
+"gloss"
+],
+"chatrung": [
+"e0a010",
+"f8c830",
+"ffe060",
+"fff2a0",
+"min"
+],
+"comxanh1": [
+"5ca83a",
+"84cc50",
+"a4e46c",
+"c8f898",
+"dom"
+],
+"comxanh2": [
+"90c850",
+"b8e870",
+"d4f890",
+"eeffb8",
+"dom"
+],
+"comtrang": [
+"d8d4a8",
+"eee8c4",
+"fff8dc",
+"ffffff",
+"min"
+],
+"noidat": [
+"7a3c18",
+"a55525",
+"c4743a",
+"e09a60",
+"gloss"
+],
+"noidat_d": [
+"6a3414",
+"92461d",
+"b0602e",
+"cc8450",
+"gloss"
+],
+"noidat_vien": [
+"5a2810",
+"813a16",
+"a05428",
+"bc7646",
+"gloss"
+],
+"nuockho": [
+"4a1e0a",
+"6a3010",
+"8a4418",
+"aa6228",
+"gloss"
+],
+"cakho": [
+"9a4a12",
+"c46a1c",
+"e48a30",
+"ffb04c",
+"gloss"
+],
+"cakho_toi": [
+"704010",
+"98591a",
+"b87428",
+"d89440",
+"gloss"
+],
+"giolua2": [
+"d8c8b4",
+"f0e2d0",
+"fff4e6",
+"ffffff",
+"min"
+],
+"thitdong": [
+"d89c28",
+"f0bc48",
+"ffd878",
+"fff0b0",
+"gloss"
+],
+"thitdong2": [
+"c08a20",
+"dca540",
+"f0c060",
+"ffe090",
+"gloss"
+],
+"thitdong_thit": [
+"d06068",
+"ec8088",
+"ffa0a4",
+"ffc4c4",
+"plain"
+],
+"mocnhi": [
+"3a3038",
+"564a58",
+"72667a",
+"948898",
+"gloss"
+],
+"kinh": [
+"bcd8e4",
+"dcf0fa",
+"f2fbff",
+"ffffff",
+"gloss"
+],
+"daudo": [
+"7a1c20",
+"a82c30",
+"c84444",
+"e86a64",
+"dom"
+],
+"dauxanh": [
+"d8b830",
+"f0d44a",
+"ffe86c",
+"fff6a0",
+"dom"
+],
+"thachxanh": [
+"2c8a3a",
+"44b44e",
+"6cd870",
+"9cf8a0",
+"gloss"
+],
+"cotdua": [
+"e8dcc0",
+"f8f0dc",
+"fffaee",
+"ffffff",
+"min"
+],
+"muongdo": [
+"a01e18",
+"d42a22",
+"f2483c",
+"ff7a6a",
+"gloss"
+],
+"nuocduong": [
+"e8c060",
+"f8d878",
+"ffe898",
+"fff4c4",
+"gloss"
+],
+"thachden": [
+"3a3a48",
+"585868",
+"7a7a8c",
+"a4a4b8",
+"gloss"
+],
+"da": [
+"bcdcea",
+"d8f0fa",
+"eefaff",
+"ffffff",
+"gloss"
+],
+"suadac": [
+"e8cc90",
+"f8e2a8",
+"fff0c4",
+"fffadc",
+"min"
+],
+"caphe": [
+"4a2a10",
+"6a4020",
+"8a5a30",
+"aa7848",
+"gloss"
+],
+"bot": [
+"dcd8cc",
+"f0ece0",
+"fffdf4",
+"ffffff",
+"min"
+],
+"nhom": [
+"8a94a4",
+"b4bfcc",
+"d8e0ea",
+"ffffff",
+"gloss"
+],
+"nhom_toi": [
+"6c7684",
+"90a0b0",
+"b4c4d4",
+"dce8f4",
+"gloss"
+],
+"nuocmia": [
+"a8c850",
+"c8e870",
+"e4f890",
+"f6ffb4",
+"gloss"
+],
+"ongdut": [
+"5a2a70",
+"7a3c90",
+"9c58b0",
+"c080d0",
+"pole"
+],
+"chanhxanh": [
+"78b820",
+"9cd830",
+"c0f050",
+"e0ff88",
+"gloss"
+],
+"nemran": [
+"a05a0c",
+"d4860e",
+"f4a824",
+"ffd058",
+"dom"
 ]
 }
