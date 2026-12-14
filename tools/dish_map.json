@@ -1,0 +1,186 @@
+{
+ "banh_chung": {
+  "map": {
+   "3e8e41": "ladong",
+   "4fa14f": "ladong",
+   "2c6b2f": "ladong2",
+   "3a7d3b": "ladong2",
+   "e6d3a0": "lat"
+  }
+ },
+ "banh_day": {
+  "map": {
+   "51b54c": "lachuoi",
+   "46ab46": "lachuoi",
+   "359738": "lachuoi",
+   "268131": "lachuoi2",
+   "fffdf7": "banhday",
+   "fbf8ee": "banhday",
+   "ffd5c0": "giolua",
+   "b19d97": "giolua"
+  }
+ },
+ "banh_tro": {
+  "map": {
+   "7e9830": "hophach",
+   "88a638": "hophach",
+   "6a8825": "hophach",
+   "f4dc9c": "matmia"
+  },
+  "el": {
+   "0": "lachuoi"
+  }
+ },
+ "banh_trung_thu": {
+  "map": {
+   "944401": "banhnuong_toi",
+   "88470f": "banhnuong",
+   "d57e1a": "banhnuong",
+   "c9812f": "banhnuong_hoa"
+  }
+ },
+ "banh_xeo": {
+  "map": {
+   "f2f2f2": "gom",
+   "3a75cb": "xanh",
+   "f6bd25": "vanxeo",
+   "fece34": "vanxeo",
+   "fff25c": "vanxeo2",
+   "ffd147": "vanxeo2",
+   "fff9e0": "giaxeo",
+   "fe8311": "tom",
+   "50ca40": "rau"
+  }
+ },
+ "banh_mi": {
+  "map": {
+   "d58827": "vobanhmi",
+   "f88368": "thit",
+   "ffa023": "carot",
+   "f4f1e6": "dochua",
+   "75d566": "rau",
+   "267935": "rauthom",
+   "ff3225": "ot",
+   "e6a52d": "vobanhmi2",
+   "f0b740": "vobanhmi2",
+   "fffdb3": "vobanhmi2",
+   "fecd66": "rachbanhmi"
+  }
+ },
+ "banh_flan": {
+  "map": {
+   "f2f2f2": "gom",
+   "ffd85b": "flan",
+   "ffdd38": "flan",
+   "924414": "caramel",
+   "aa5c1c": "caramel",
+   "fffdf7": "kem",
+   "f73428": "cherry"
+  }
+ },
+ "banh_cuon": {
+  "map": {
+   "fffdf7": "banhcuon",
+   "f7f4ea": "banhcuon",
+   "fdf8e2": "banhcuon",
+   "d47406": "hanhphi",
+   "ce8950": "cha",
+   "b27330": "nuocmam",
+   "50ca40": "rau"
+  },
+  "el": {
+   "0": "gom",
+   "1": "gom",
+   "2": "gom",
+   "3": "gom",
+   "4": "gom",
+   "5": "gom",
+   "6": "gom",
+   "7": "gom",
+   "19": "gom|nuocmam|gom",
+   "20": "gom|nuocmam|gom",
+   "21": "gom|nuocmam|gom",
+   "22": "gom|nuocmam|gom"
+  }
+ },
+ "goi_cuon": {
+  "map": {
+   "fffdee": "banhtrang",
+   "fbf2d3": "banhtrang",
+   "fffdf7": "banhtrang",
+   "1f59b2": "xanh",
+   "fe815a": "tom",
+   "50ca40": "rau",
+   "813d14": "tuong"
+  },
+  "el": {
+   "0": "gom",
+   "1": "gom",
+   "2": "gom",
+   "3": "gom",
+   "18": "gom|tuong|gom",
+   "19": "gom|tuong|gom",
+   "20": "gom|tuong|gom",
+   "21": "gom|tuong|gom"
+  }
+ },
+ "xoi": {
+  "map": {
+   "276a2d": "lachuoi",
+   "46ab46": "lachuoi",
+   "359738": "lachuoi",
+   "419e45": "lachuoi2",
+   "ff8922": "xoigac",
+   "fe8221": "xoigac",
+   "ff9a35": "xoigac",
+   "ffb849": "xoigac",
+   "ffaf4e": "xoigac",
+   "d47406": "hanhphi",
+   "ffdc5b": "hanhphi2"
+  }
+ },
+ "mut_tet": {
+  "map": {
+   "a7030f": "khay_do",
+   "d41206": "khay_do2",
+   "a51a15": "khay_do2",
+   "b18a14": "vang",
+   "b72317": "khay_do2",
+   "fff5de": "mutrang",
+   "fff8e5": "mutrang",
+   "ffa023": "mutcam",
+   "ffb94b": "mutcam",
+   "a95d63": "mutgung",
+   "ffbfbc": "mutgung",
+   "50ca40": "mutxanh",
+   "77e166": "mutxanh",
+   "b1973f": "vang",
+   "a44192": "mutim",
+   "c25ead": "mutim",
+   "b1a99d": "hatdua",
+   "b1b1b5": "hatdua",
+   "fff4dc": "hatdua"
+  }
+ },
+ "khoai_nuong": {
+  "map": {
+   "c48647": "khaygo",
+   "a06b3a": "khaygo_in",
+   "923035": "vokhoai",
+   "a34146": "vokhoai",
+   "81262c": "vokhoai",
+   "ffa328": "ruotkhoai",
+   "ffdc57": "ruotkhoai2",
+   "f6e39c": "ruotkhoai2"
+  }
+ },
+ "ruou_nep": {
+  "map": {
+   "92461a": "sanh_toi",
+   "aa4b1e": "sanh",
+   "944f24": "sanh_dai",
+   "df2620": "vaido",
+   "fffdb4": "lat"
+  }
+ }
+}

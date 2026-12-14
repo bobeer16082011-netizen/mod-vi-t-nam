@@ -144,7 +144,7 @@ AXN = {"north": 2, "south": 2, "west": 0, "east": 0, "down": 1, "up": 1}
 
 
 def fix(defs, maxit=12):
-    """Lui mat cua khoi lon hon vao trong de hai mat cach nhau >= SEP. Chi sua khoi khong xoay hoac xoay quanh Y voi mat len/xuong."""
+    """Lui mat cua khoi lon hon vao trong de hai mat cach nhau >= SEP. Chi sua khoi khong xoay hoac xoay quanh Y."""
     defs = [list(d) for d in defs]
     left = []
     for _ in range(maxit):
@@ -158,7 +158,7 @@ def fix(defs, maxit=12):
             d = big["d"]
             ax = AXN[d]
             r = defs[big["c"]][4] if len(defs[big["c"]]) > 4 else 0
-            if r and not (r[0] == 1 and d in ("up", "down")):
+            if r and r[0] != 1:
                 left.append((big["name"], d, small["name"]))
                 continue
             key = (big["c"], d)
@@ -172,7 +172,7 @@ def fix(defs, maxit=12):
             delta = target - cur
             idx = 2 if sgn > 0 else 1  # 2 = 'to', 1 = 'from'
             v = list(defs[big["c"]][idx])
-            v[ax] = round(v[ax] + delta, 4)
+            v[ax] = round(v[ax] + (delta if sgn > 0 else -delta), 4)
             defs[big["c"]][idx] = v
         if left and not moved:
             break

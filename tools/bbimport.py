@@ -85,7 +85,7 @@ def pack(items, S):
     return True
 
 
-def layout(defs, S0=32, k32=10, kmin=5, maxS=128):
+def layout(defs, S0=32, k32=10, kmin=3, maxS=128):
     """Cong lai dung thuat toan BB4.build trong Blockbench (tools/bb/bb4.js) de tai tao UV va hop."""
     cs = [{"n": d[0], "f": d[1], "t": d[2], "m": d[3], "r": d[4] if len(d) > 4 and d[4] else 0, "s": d[5] if len(d) > 5 and d[5] else ""} for d in defs]
     S, ok = S0, False
@@ -114,7 +114,7 @@ def layout(defs, S0=32, k32=10, kmin=5, maxS=128):
             it = next((i for i in items if i["c"] == ci and i["d"] == d), None)
             uv.append(0 if not it else [r3(v * S / 16) for v in (it["x"] * u, it["y"] * u, (it["x"] + it["w"]) * u, (it["y"] + it["h"]) * u)])
         ro = 0
-        if c["r"]:
+        if c["r"] and c["r"][1]:
             ro = [c["r"][0], c["r"][1]] + [r3(v) for v in c["r"][2:5]]
         els.append([c["n"], [r3(v) for v in c["f"]], [r3(v) for v in c["t"]], ro, uv])
     return S, els, items, cs
@@ -185,12 +185,44 @@ def paint_face(it, c, e, w, h):
                     tn = b + 1
                 elif ((j + abs(i - m)) & 3) == 0:
                     tn = b - 1
+            elif pat == "min":
+                pass
+            elif pat == "dom":
+                r = hs(i, j, sd)
+                if r % 47 == 0:
+                    tn = b - 2
+                elif r % 13 == 0:
+                    tn = b - 1
+                elif r % 17 == 0:
+                    tn = b + 1
+            elif pat == "hoa":
+                R = (w if w < h else h) - 1
+                X = 2 * i - (w - 1)
+                Y = 2 * j - (h - 1)
+                q = X * X + Y * Y
+                R2 = R * R
+                ax = -X if X < 0 else X
+                ay = -Y if Y < 0 else Y
+                df = ax - ay if ax > ay else ay - ax
+                if q * 100 >= R2 * 100:
+                    tn = -9
+                elif q * 100 >= R2 * 81:
+                    tn = b - 1
+                elif q * 100 >= R2 * 56 and q * 100 < R2 * 72:
+                    tn = b + 1
+                elif q * 100 < R2 * 50 and (ax * 100 <= R * 14 or ay * 100 <= R * 14):
+                    tn = b + 1
+                elif q * 100 < R2 * 50 and df * 100 <= R * 12:
+                    tn = b - 1
             else:
                 r = hs(i, j, sd)
                 if r % 17 == 0:
                     tn = b + 1
                 elif r % 13 == 0:
                     tn = b - 1
+            if tn < -5:
+                out.append(None)
+                continue
             if pat not in ("pole", "plank") and w >= 4 and h >= 4:
                 if i == 0 or j == 0:
                     tn += 1
@@ -242,7 +274,7 @@ def decode(px, S):
     return out
 
 
-def run(name, chk=None):
+def run(name, chk=None, icon=True):
     bbf = os.path.join(HERE, "bb", name + ".bb")
     if chk is not None or not os.path.exists(bbf):
         # che do gon: dung lai tu tools/bb/<ten>.defs.json + .pal.json, doi chieu tong kiem voi so Blockbench tra ve
@@ -309,8 +341,9 @@ def run(name, chk=None):
         if k not in model:
             model[k] = v
     furn.jw(mp, model)
-    ip = os.path.join(furn.RES, "assets/%s/textures/item/icon/%s.png" % (furn.NS, name))
-    furn.icon_of(model).save(ip)
+    if icon:
+        ip = os.path.join(furn.RES, "assets/%s/textures/item/icon/%s.png" % (furn.NS, name))
+        furn.icon_of(model).save(ip)
     open(os.path.join(HERE, "bb", name + ".imported"), "w").write("S=%d cubes=%d\n" % (S, len(els)))
     print(name, "S=%d" % S, "cubes=%d" % len(els), "mau=%d" % len(pal))
 

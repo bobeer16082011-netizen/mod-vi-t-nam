@@ -73,9 +73,9 @@ def _emit(name, out, used):
             pal[k] = ["%02x%02x%02x" % bbpaint.PAL[k][i] for i in range(4)] + [TOOLPAT.get(bbpaint.PAT.get(k, "plain"), "plain")]
     json.dump(out, open(os.path.join(HERE, "bb", name + ".defs.json"), "w"), separators=(",", ":"))
     json.dump(pal, open(os.path.join(HERE, "bb", name + ".pal.json"), "w"), separators=(",", ":"))
-    return ("(function(){var P=%s;var D=%s;BB4.clear();var r=BB4.build(%s,D,P,32);"
-            "if(typeof r=='string')return r;return JSON.stringify(r)+' '+BB4.export4(%s);})()"
-            % (json.dumps(pal, separators=(",", ":")), json.dumps(out, separators=(",", ":")), json.dumps(name), json.dumps(name)))
+    return ("(function(){var P=%s;var D=%s;BB4.opt.k=3;BB4.clear();var r=BB4.build(%s,D,P,32);"
+            "if(typeof r=='string')return r;return JSON.stringify(r);})()"
+            % (json.dumps(pal, separators=(",", ":")), json.dumps(out, separators=(",", ":")), json.dumps(name)))
 
 
 if __name__ == "__main__":
