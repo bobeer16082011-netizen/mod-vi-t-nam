@@ -11,12 +11,15 @@ RES = os.path.join(ROOT, "src/main/resources/assets/vn4")
 D2 = ["north", "east", "south", "west", "up", "down"]
 
 
-def swatch(im, uv, S):
-    x0, y0, x1, y1 = [v * S / 16 for v in uv]
+def swatch(im, uv, S, sy=None):
+    S = im.size[0]
+    sy = S if getattr(im, "anim", False) else im.size[1]
+    x0, x1 = uv[0] * S / 16, uv[2] * S / 16
+    y0, y1 = uv[1] * sy / 16, uv[3] * sy / 16
     px = []
     for y in range(int(y0), max(int(y0) + 1, int(round(y1)))):
         for x in range(int(x0), max(int(x0) + 1, int(round(x1)))):
-            if 0 <= x < S and 0 <= y < S:
+            if 0 <= x < im.size[0] and 0 <= y < im.size[1]:
                 px.append(im.getpixel((x, y)))
     if not px:
         return None
@@ -25,12 +28,17 @@ def swatch(im, uv, S):
 
 
 def load(name):
-    m = json.load(open(os.path.join(RES, "models/block/%s_dat.json" % name), encoding="utf-8"))
+    fn = os.path.join(RES, "models/block/%s_dat.json" % name)
+    if not os.path.exists(fn):
+        fn = os.path.join(RES, "models/block/%s.json" % name)
+    m = json.load(open(fn, encoding="utf-8"))
     tex = m["textures"]
     ims = {}
     for k, v in tex.items():
         if k != "particle":
-            ims[k] = Image.open(os.path.join(RES, "textures/%s.png" % v.split(":")[1])).convert("RGBA")
+            fp = os.path.join(RES, "textures/%s.png" % v.split(":")[1])
+            ims[k] = Image.open(fp).convert("RGBA")
+            ims[k].anim = os.path.exists(fp + ".mcmeta")
     return m, ims
 
 

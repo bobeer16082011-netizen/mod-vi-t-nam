@@ -42,7 +42,7 @@ else{var r=hs(i,j,sd);if(r%17==0)tn=b+1;else if(r%13==0)tn=b-1;}
 if(tn<-5)continue;
 if(pat!='pole'&&pat!='plank'&&w>=4&&h>=4){if(i==0||j==0)tn+=1;else if(i==w-1||j==h-1)tn-=1;}
 tn=Math.max(0,Math.min(3,tn));var q=H.rgb(e[tn]);var o=((it.y+j)*S+(it.x+i))*4;dt[o]=q[0];dt[o+1]=q[1];dt[o+2]=q[2];dt[o+3]=255;}};
-B.clear=function(){Cube.all.slice().forEach(function(c){c.remove();});Texture.all.slice().forEach(function(t){t.remove();});Canvas.updateAll();};
+B.clear=function(){B._dt={};Cube.all.slice().forEach(function(c){c.remove();});Texture.all.slice().forEach(function(t){t.remove();});Canvas.updateAll();};
 B.build=function(name,defs,pal,S0){var DIRS=H.DIRS;
 var cs=defs.map(function(d){return {n:d[0],f:d[1],t:d[2],m:d[3],r:d[4]||0,s:d[5]||''};});
 var S=S0||32,items,ok=false,sc,kk;
@@ -52,7 +52,7 @@ ok=H.pack(items,S);}
 if(!ok)S*=2;}
 if(!ok)return 'KHONG_VUA';
 var cv=document.createElement('canvas');cv.width=S;cv.height=S;var x=cv.getContext('2d');var im=x.createImageData(S,S);var dt=im.data;
-function mp(c,d){var p=c.m.split('|');var s=d=='up'?(p[1]||p[0]):(d=='down'?(p[2]||p[1]||p[0]):p[0]);return pal[s]||pal[p[0]];}
+function mp(c,d){var p=c.m.split('|');var s=d=='up'?(p[1]||p[0]):(d=='down'?(p[2]||p[1]||p[0]):((d=='north'||d=='south')?(p[3]||p[0]):(p[4]||p[0])));return pal[s]||pal[p[0]];}
 items.forEach(function(it){H.paint(it,cs[it.c],mp(cs[it.c],it.d),dt,S);});
 x.putImageData(im,0,0);
 var tex=new Texture({name:name}).fromDataURL(cv.toDataURL('image/png')).add(false);
@@ -72,11 +72,12 @@ if(!(kk in mp)){mp[kk]=pl.length;var hx=function(v){return ('0'+v.toString(16)).
 s+=L.charAt(mp[kk]);}
 var o='',p=0;while(p<s.length){var ch=s.charAt(p),q=p;while(q<s.length&&s.charAt(q)==ch)q++;var rn=q-p;o+=rn>=4?ch+rn:ch.repeat(rn);p=q;}
 var els=Cube.all.map(function(c){var ro=0;var r=c.rotation||[0,0,0];if(r[0]||r[1]||r[2]){var ax=r[0]?0:(r[1]?1:2);ro=[ax,r[ax]].concat(c.origin.map(r3));}
-var uv=DIRS.map(function(d){var f=c.faces[d];if(!f||f.texture===false||f.texture===null)return 0;return f.uv.map(function(v){return r3(v*S/16);});});
+var uv=DIRS.map(function(d){var f=c.faces[d];if(!f||f.texture!==tex.uuid)return 0;return f.uv.map(function(v){return r3(v*S/16);});});
 return [c.name,c.from.map(r3),c.to.map(r3),ro,uv];});
 var js=JSON.stringify({n:name,S:S,px:o,pal:pl,els:els});var cs=0;for(i=0;i<js.length;i++)cs+=js.charCodeAt(i);
 return 'CHK='+cs+'\n'+js;};
 B.export3=function(name){var r=B.export(name);var js=JSON.parse(r.split('\n')[1]);var els=JSON.stringify(js.els);var e=0,i,k;for(i=0;i<els.length;i++)e+=els.charCodeAt(i);var head=JSON.stringify({n:js.n,S:js.S,pal:js.pal});var c=0;for(i=0;i<head.length;i++)c+=head.charCodeAt(i);var out=['BB3 ECK='+e+' N='+js.els.length+' HK='+c,head];var px=js.px;for(i=0;i<px.length;i+=100){var t=px.substr(i,100),s=0;for(k=0;k<t.length;k++)s+=t.charCodeAt(k);out.push((i/100)+':'+s+':'+t);}return out.join('\n');};
 B.export4=function(name){var r=B.export(name);var js=JSON.parse(r.split('\n')[1]);var els=JSON.stringify(js.els);var e=0,i;for(i=0;i<els.length;i++)e+=els.charCodeAt(i);var t=js.px+'|'+JSON.stringify(js.pal);var p=0;for(i=0;i<t.length;i++)p+=t.charCodeAt(i);return 'S='+js.S+' N='+js.els.length+' ECK='+e+' PCK='+p;};
+B.decal=function(cn,dirs,url,tn,uv){var cu=Cube.all.filter(function(c){return c.name==cn;})[0];if(!cu)return 'NO_CUBE '+cn;B._dt=B._dt||{};var tex=B._dt[tn];if(!tex){tex=new Texture({name:tn}).fromDataURL(url).add(false);B._dt[tn]=tex;}cu.applyTexture(tex,dirs);dirs.forEach(function(d){cu.faces[d].uv=uv||[0,0,16,16];});Canvas.updateAll();return 'ok';};
 window.bbPal={"trevang":["6d6431","998339","c5aa4a","e6cd67","pole"],"trenut":["433e1b","5a5426","6d6431","928034","plain"],"tretam":["928034","c5aa4a","dac659","e9d57a","plank"],"day":["3e3416","5e4c24","7e6834","a08848","rope"],"dattoi":["2b1b12","3b2619","4d3322","5f4430","plain"],"tre":["2a3911","424c17","657329","8a9a3a","pole"],"tresan":["6d6431","928034","c5aa4a","dac659","weave"],"gom":["8e9aa8","b6c1ce","dbe3ec","f6f9fc","plain"],"xanh":["16335e","244b86","3a68ae","6f97d1","plain"]};
 return Object.keys(B);})()

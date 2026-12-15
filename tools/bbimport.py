@@ -241,7 +241,15 @@ def simulate(defs, pal):
         c = cs[it["c"]]
         parts = c["m"].split("|")
         d = it["d"]
-        s = (parts[1] if len(parts) > 1 else parts[0]) if d == "up" else ((parts[2] if len(parts) > 2 else (parts[1] if len(parts) > 1 else parts[0])) if d == "down" else parts[0])
+        pp = parts + [""] * (5 - len(parts))
+        if d == "up":
+            s = pp[1] or pp[0]
+        elif d == "down":
+            s = pp[2] or pp[1] or pp[0]
+        elif d in ("north", "south"):
+            s = pp[3] or pp[0]
+        else:
+            s = pp[4] or pp[0]
         e = pal.get(s) or pal[parts[0]]
         cols = paint_face(it, c, e, it["w"], it["h"])
         for j in range(it["h"]):
@@ -322,7 +330,24 @@ def run(name, chk=None, icon=True):
     img.putdata([pal[L.index(c)] for c in decode(d["px"], S)])
     tdir = os.path.join(furn.RES, "assets/%s/textures/block/m" % furn.NS)
     os.makedirs(tdir, exist_ok=True)
-    img.save(os.path.join(tdir, name + ".png"))
+    anp = os.path.join(HERE, "bb", name + ".anim.json")
+    if os.path.exists(anp):  # texture dong: moi khung ve lai cung bo cuc voi bang mau doi (vd than hong nhap nhay)
+        assert chk is not None, "texture dong can che do --chk"
+        an = json.load(open(anp, encoding="utf-8"))
+        strip = Image.new("RGBA", (S, S * len(an["frames"])))
+        for k, fr in enumerate(an["frames"]):
+            pk = dict(pal0)
+            pk.update(fr)
+            S2, _e2, px2, pl2 = simulate(defs, pk)
+            assert S2 == S
+            pal2 = [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4, 6)) for h in pl2]
+            fi = Image.new("RGBA", (S, S))
+            fi.putdata([pal2[L.index(c)] for c in decode(px2, S)])
+            strip.paste(fi, (0, k * S))
+        strip.save(os.path.join(tdir, name + ".png"))
+        json.dump({"animation": {"frametime": an.get("frametime", 2), "interpolate": True}}, open(os.path.join(tdir, name + ".png.mcmeta"), "w"), indent=2)
+    else:
+        img.save(os.path.join(tdir, name + ".png"))
     els = []
     for nm, f, t, ro, uvs in d["els"]:
         e = {"name": nm, "from": f, "to": t}
@@ -337,6 +362,17 @@ def run(name, chk=None, icon=True):
     mp = os.path.join(furn.RES, "assets/%s/models/block/%s.json" % (furn.NS, name))
     old = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}
     model = {"parent": old.get("parent", "block/block"), "textures": {"0": "%s:block/m/%s" % (furn.NS, name), "particle": "%s:block/m/%s" % (furn.NS, name)}, "elements": els}
+    dcp = os.path.join(HERE, "bb", name + ".decals.json")
+    if os.path.exists(dcp):  # tem trang tri (chu, sao, luoi...): mat rieng dung texture phu, tao bang tools/d4decal.py
+        for dc in json.load(open(dcp, encoding="utf-8")):
+            el = [e for e in els if e["name"] == dc["cube"]]
+            assert len(el) == 1, "khong thay khoi decal %s" % dc["cube"]
+            for fd in dc["faces"]:
+                assert fd not in el[0]["faces"], "mat decal trung mat da dan texture chinh"
+                el[0]["faces"][fd] = {"uv": dc.get("uv", [0, 0, 16, 16]), "texture": "#" + dc["tex"]}
+            model["textures"][dc["tex"]] = "%s:block/m/%s_%s" % (furn.NS, name, dc["tex"])
+            src = os.path.join(HERE, "bb", "decal", "%s_%s.png" % (name, dc["tex"]))
+            Image.open(src).save(os.path.join(tdir, "%s_%s.png" % (name, dc["tex"])))
     for k, v in old.items():
         if k not in model:
             model[k] = v
