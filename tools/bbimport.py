@@ -134,7 +134,7 @@ def hs(a, b, c):
 BASE = {"up": 2, "north": 1, "east": 1, "south": 1, "west": 0, "down": 0}
 
 
-def paint_face(it, c, e, w, h):
+def paint_face(it, c, e, w, h, frame=0):
     """Cong lai H.paint cua bb4.js: tra ve danh sach mau (hex) theo hang."""
     d = it["d"]
     pat = e[4] if len(e) > 4 else "plain"
@@ -195,6 +195,21 @@ def paint_face(it, c, e, w, h):
                     tn = b - 1
                 elif r % 17 == 0:
                     tn = b + 1
+            elif pat == "sui":
+                r = hs(i, j, sd + frame * 131)
+                if r % 7 == 0:
+                    tn = b - 1
+                elif r % 5 == 0:
+                    tn = b + 1
+            elif pat == "lua":
+                tp = (h >> 2) + hs(i, frame, sd) % ((h >> 1) + 1)
+                eg = min(i, w - 1 - i)
+                if eg < 2:
+                    tp += (2 - eg) * (h >> 3)
+                if j < tp:
+                    tn = -9
+                else:
+                    tn = min(3, ((j - tp) * 4) // max(1, h - tp))
             elif pat == "hoa":
                 R = (w if w < h else h) - 1
                 X = 2 * i - (w - 1)
@@ -223,7 +238,7 @@ def paint_face(it, c, e, w, h):
             if tn < -5:
                 out.append(None)
                 continue
-            if pat not in ("pole", "plank") and w >= 4 and h >= 4:
+            if pat not in ("pole", "plank", "lua") and w >= 4 and h >= 4:
                 if i == 0 or j == 0:
                     tn += 1
                 elif i == w - 1 or j == h - 1:
@@ -233,7 +248,7 @@ def paint_face(it, c, e, w, h):
     return out
 
 
-def simulate(defs, pal):
+def simulate(defs, pal, frame=0):
     """Dung lai dung mo hinh + texture nhu BB4.build trong Blockbench. Tra ve (S, els, px_rle, pal_list)."""
     S, els, items, cs = layout(defs, 32)
     grid = [None] * (S * S)
@@ -251,7 +266,7 @@ def simulate(defs, pal):
         else:
             s = pp[4] or pp[0]
         e = pal.get(s) or pal[parts[0]]
-        cols = paint_face(it, c, e, it["w"], it["h"])
+        cols = paint_face(it, c, e, it["w"], it["h"], frame)
         for j in range(it["h"]):
             for i in range(it["w"]):
                 grid[(it["y"] + j) * S + it["x"] + i] = cols[j * it["w"] + i]
@@ -338,7 +353,7 @@ def run(name, chk=None, icon=True):
         for k, fr in enumerate(an["frames"]):
             pk = dict(pal0)
             pk.update(fr)
-            S2, _e2, px2, pl2 = simulate(defs, pk)
+            S2, _e2, px2, pl2 = simulate(defs, pk, k)
             assert S2 == S
             pal2 = [tuple(int(h[i:i + 2], 16) for i in (0, 2, 4, 6)) for h in pl2]
             fi = Image.new("RGBA", (S, S))

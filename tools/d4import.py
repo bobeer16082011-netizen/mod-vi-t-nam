@@ -12,8 +12,8 @@ import furn  # noqa: E402
 
 
 def run(name, chk):
-    bbimport.run(name, chk, icon=True)
     R = os.path.join(furn.RES, "assets/%s/models" % furn.NS)
+    bbimport.run(name, chk, icon=os.path.exists(os.path.join(R, "item/%s_2d.json" % name)))
     blk = json.load(open(os.path.join(R, "block/%s.json" % name), encoding="utf-8"))
     xf = json.load(open(os.path.join(HERE, "bb", name + ".xf4.json")))
     s, t = xf["s"], xf["t"]

@@ -8,14 +8,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import bbdefs  # noqa: E402
 import d4cfg  # noqa: E402
+import d5cfg  # noqa: E402
 
 
 def gen(name):
     dp = os.path.join(HERE, "bb", name + ".defs.json")
     pp = os.path.join(HERE, "bb", name + ".pal.json")
+    if name.startswith("noi_"):
+        d5cfg.register(name)
     if name in d4cfg.MAP:
         import d4defs
         defs, man = d4defs.build(name)
+        defs = d5cfg.edit(name, defs)
         json.dump(defs, open(dp, "w"), separators=(",", ":"))
         json.dump(man, open(os.path.join(HERE, "bb", name + ".decals.json"), "w"))
         an = d4cfg.ANIM.get(name)
