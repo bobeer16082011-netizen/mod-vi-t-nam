@@ -50,6 +50,9 @@ OV = {
     "bun_cha": {"8f612d": "nuocmam2", "c9792f": "nuocmam2", "d36467": "chacay", "f48488": "chacay"},
     "cao_lau": {"c9792f": "topmo", "ce8a3a": "topmo", "97783e": "minghe", "facf6c": "minghe", "eac966": "minghe"},
     "com_tam": {"ffffff": "comtam", "e5e2da": "comtam", "f68f87": "suon"},
+    "pho": {"8f612d": "nuocpho", "e76d71": "thitbo", "eae4d2": "banhpho"},
+    "ruou_nep": {"e5ddc5": "kem", "fff6d2": "kem", "eae4d2": "comtrang"},
+    "xoi": {"eaeaea": "comtrang"},
 }
 SHELL = (["chan"] * 3 + ["gang"] * 2 + ["thanden|than", "thanden|than", "than|than|thanden"] + ["gang"] * 8
          + ["gangsang"] * 4 + ["gang"] * 2 + ["gangsang"] * 2)
@@ -178,7 +181,8 @@ def explicit(name):
 
 
 # tach z-fight chua tu sua duoc (khoi xoay quanh Z): ten khoi -> (from, to)
-FIXES = {"noi_nau_soi_banh_day": {"f_banhday34": ([8.32, 17.12, 10.27], [16.0, 18.4, 13.4304])}}
+FIXES = {"noi_nau_soi_banh_day": {"f_banhday34": ([8.32, 17.12, 10.27], [16.0, 18.4, 13.4304])},
+         "noi_nau_soi_thit_dong": {"f_thitdong33": ([9.6, 17.12, 10.27], [11.2, 18.08, 11.84])}}
 
 
 # noi dat nam tren cui: bo chan cot + ngon lua, ha ca mo hinh xuong cho cui cham dat
