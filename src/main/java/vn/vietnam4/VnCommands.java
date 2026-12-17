@@ -444,7 +444,10 @@ final class VnCommands {
         ServerLevel level = src.getLevel();
         FakePlayer fp = FakePlayer.get(level);
         fp.snapTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 3.5);
-        fp.stopRiding();
+        fp.removeVehicle();
+        for (int i = 0; i < 70; i++) {
+            fp.baseTick();
+        }
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof NapBlock b)) {
             return -1;
@@ -453,7 +456,7 @@ final class VnCommands {
         InteractionResult r = b.interact(state, level, pos, fp, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
         int flags = (Naps.count() == 1 ? 1 : 0) + (NapBlock.hasPillow(level, pos) ? 10 : 0)
                 + (fp.isPassenger() ? 100 : 0) + (r.consumesAction() ? 1000 : 0);
-        fp.stopRiding();
+        fp.removeVehicle();
         Seats.discardAt(level, new Vec3(pos.getX() + 0.5, pos.getY() + 0.62, pos.getZ() + 0.5));
         Seats.discardAt(level, new Vec3(pos.getX() + 0.5, pos.getY() + 0.53, pos.getZ() + 0.5));
         return flags;
