@@ -2,7 +2,8 @@
  "parent": "minecraft:block/block",
  "textures": {
   "0": "vn4:block/m/cui_chay",
-  "particle": "vn4:block/m/cui_chay"
+  "particle": "vn4:block/m/cui_chay",
+  "fire": "minecraft:block/fire_0"
  },
  "elements": [
   {
@@ -1395,6 +1396,160 @@
      ],
      "texture": "#0"
     }
+   }
+  },
+  {
+   "name": "fire_a",
+   "from": [
+    3.0,
+    6.4,
+    8
+   ],
+   "to": [
+    13.0,
+    13.0,
+    8
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    }
+   }
+  },
+  {
+   "name": "fire_b",
+   "from": [
+    8,
+    6.4,
+    3.0
+   ],
+   "to": [
+    8,
+    13.0,
+    13.0
+   ],
+   "shade": false,
+   "faces": {
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    }
+   }
+  },
+  {
+   "name": "fire_c",
+   "from": [
+    3.75,
+    6.4,
+    8
+   ],
+   "to": [
+    12.25,
+    13.0,
+    8
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     6.4,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "name": "fire_d",
+   "from": [
+    3.75,
+    6.4,
+    8
+   ],
+   "to": [
+    12.25,
+    13.0,
+    8
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     6.4,
+     8
+    ],
+    "axis": "y",
+    "angle": -45
    }
   }
  ]

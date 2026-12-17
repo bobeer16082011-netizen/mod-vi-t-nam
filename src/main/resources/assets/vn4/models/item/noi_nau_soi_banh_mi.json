@@ -2,7 +2,8 @@
  "parent": "minecraft:block/block",
  "textures": {
   "0": "vn4:block/m/noi_nau_soi_banh_mi",
-  "particle": "vn4:block/m/noi_nau_soi_banh_mi"
+  "particle": "vn4:block/m/noi_nau_soi_banh_mi",
+  "fire": "minecraft:block/fire_0"
  },
  "elements": [
   {
@@ -2427,69 +2428,157 @@
    }
   },
   {
-   "name": "lua36",
+   "name": "fire_a",
    "from": [
-    3.5,
-    0.8,
-    8.0
+    3.0,
+    1.7,
+    8
    ],
    "to": [
-    12.5,
-    5.2,
-    8.0
+    13.0,
+    8.0,
+    8
    ],
+   "shade": false,
    "faces": {
     "north": {
      "uv": [
-      5.5,
-      7.5,
-      7.75,
-      8.5
+      0,
+      0,
+      16,
+      16
      ],
-     "texture": "#0"
+     "texture": "#fire"
     },
     "south": {
      "uv": [
-      7.75,
-      7.5,
-      10.0,
-      8.5
+      0,
+      0,
+      16,
+      16
      ],
-     "texture": "#0"
+     "texture": "#fire"
     }
    }
   },
   {
-   "name": "lua37",
+   "name": "fire_b",
    "from": [
-    8.0,
-    0.8,
-    3.5
+    8,
+    1.7,
+    3.0
    ],
    "to": [
+    8,
     8.0,
-    5.2,
-    12.5
+    13.0
    ],
+   "shade": false,
    "faces": {
     "east": {
      "uv": [
-      10.0,
-      7.5,
-      12.25,
-      8.5
+      0,
+      0,
+      16,
+      16
      ],
-     "texture": "#0"
+     "texture": "#fire"
     },
     "west": {
      "uv": [
-      12.25,
-      7.5,
-      14.5,
-      8.5
+      0,
+      0,
+      16,
+      16
      ],
-     "texture": "#0"
+     "texture": "#fire"
     }
+   }
+  },
+  {
+   "name": "fire_c",
+   "from": [
+    3.75,
+    1.7,
+    8
+   ],
+   "to": [
+    12.25,
+    8.0,
+    8
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     1.7,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "name": "fire_d",
+   "from": [
+    3.75,
+    1.7,
+    8
+   ],
+   "to": [
+    12.25,
+    8.0,
+    8
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     1.7,
+     8
+    ],
+    "axis": "y",
+    "angle": -45
    }
   }
  ],

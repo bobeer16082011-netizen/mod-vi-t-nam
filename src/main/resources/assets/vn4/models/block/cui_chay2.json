@@ -2,7 +2,8 @@
  "parent": "minecraft:block/block",
  "textures": {
   "0": "vn4:block/m/cui_chay2",
-  "particle": "vn4:block/m/cui_chay2"
+  "particle": "vn4:block/m/cui_chay2",
+  "fire": "minecraft:block/fire_0"
  },
  "elements": [
   {
@@ -1395,6 +1396,160 @@
      ],
      "texture": "#0"
     }
+   }
+  },
+  {
+   "name": "fire_a",
+   "from": [
+    1.8,
+    6.4,
+    8
+   ],
+   "to": [
+    14.2,
+    15.4,
+    8
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    }
+   }
+  },
+  {
+   "name": "fire_b",
+   "from": [
+    8,
+    6.4,
+    1.8
+   ],
+   "to": [
+    8,
+    15.4,
+    14.2
+   ],
+   "shade": false,
+   "faces": {
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    }
+   }
+  },
+  {
+   "name": "fire_c",
+   "from": [
+    2.7300000000000004,
+    6.4,
+    8
+   ],
+   "to": [
+    13.27,
+    15.4,
+    8
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     6.4,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "name": "fire_d",
+   "from": [
+    2.7300000000000004,
+    6.4,
+    8
+   ],
+   "to": [
+    13.27,
+    15.4,
+    8
+   ],
+   "shade": false,
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#fire"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     6.4,
+     8
+    ],
+    "axis": "y",
+    "angle": -45
    }
   }
  ]

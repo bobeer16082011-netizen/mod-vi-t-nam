@@ -436,7 +436,10 @@ final class VnCommands {
         return 1 + up.getValue(FoodDatBlock.DROP);
     }
 
-    /** Nằm ngủ trưa trên chõng/phản có gối bằng người chơi giả. Trả số người đang ngủ trưa (1 là đúng), -1 nếu không phải chõng/phản. */
+    /**
+     * Nằm ngủ trưa trên chõng/phản bằng người chơi giả. Trả cờ: +1 đang có đúng 1 người ngủ trưa, +10 có gối cạnh,
+     * +100 người chơi đã lên ghế, +1000 khối nhận thao tác. Có gối thì đúng là 1111, không gối là 1100; -1 nếu không phải chõng/phản.
+     */
     private static int testNap(CommandSourceStack src, BlockPos pos) {
         ServerLevel level = src.getLevel();
         FakePlayer fp = FakePlayer.get(level);
@@ -447,12 +450,13 @@ final class VnCommands {
             return -1;
         }
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
-        b.interact(state, level, pos, fp, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
-        int n = Naps.count();
+        InteractionResult r = b.interact(state, level, pos, fp, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
+        int flags = (Naps.count() == 1 ? 1 : 0) + (NapBlock.hasPillow(level, pos) ? 10 : 0)
+                + (fp.isPassenger() ? 100 : 0) + (r.consumesAction() ? 1000 : 0);
         fp.stopRiding();
         Seats.discardAt(level, new Vec3(pos.getX() + 0.5, pos.getY() + 0.62, pos.getZ() + 0.5));
         Seats.discardAt(level, new Vec3(pos.getX() + 0.5, pos.getY() + 0.53, pos.getZ() + 0.5));
-        return n;
+        return flags;
     }
 
     /** Xé lịch hai lần liền: lần đầu xé được (10), lần hai thì không (0), cộng 100 nếu bảng điểm Phúc Lộc đã có. */
