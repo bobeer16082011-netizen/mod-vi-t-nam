@@ -45,6 +45,7 @@ final class Sleepers {
         if (ticks % 20 == 0) {
             Seats.sweep(server);
         }
+        Naps.tick(server, ticks % 20 == 0);
         if (SECONDS.isEmpty()) {
             return;
         }

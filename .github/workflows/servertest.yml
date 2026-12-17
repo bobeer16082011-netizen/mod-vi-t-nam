@@ -113,6 +113,41 @@ jobs:
               "execute if score #r t matches 1 if block 18 100 0 vn4:den_dau[lit=true] run say TEST_LAMP_ALREADY_OK" \
               "execute store result score #r t run vn4test use 18 100 0 none" \
               "execute if block 18 100 0 vn4:den_dau[lit=false] run say TEST_LAMP_OFF_OK" \
+              "execute store result score #r t run vn4test use 18 100 0 torch" \
+              "execute if block 18 100 0 vn4:den_dau[lit=true] run say TEST_LAMP_TORCH_OK" \
+              "execute store result score #r t run vn4test randtick 18 100 0" \
+              "execute if score #r t matches 1 run say TEST_LAMP_RANDTICK_OK" \
+              "execute store result score #r t run vn4test use 18 100 0 none" \
+              "execute if block 18 100 0 vn4:den_dau[lit=false] run say TEST_LAMP_OFF2_OK" \
+              "execute store result score #r t run vn4test randtick 18 100 0" \
+              "execute if score #r t matches 0 run say TEST_LAMP_NORANDTICK_OK" \
+              "setblock 0 100 20 vn4:ban_go[facing=north]" \
+              "setblock 4 100 20 vn4:ban_tra[facing=north]" \
+              "setblock 8 100 20 vn4:mam_com[facing=north]" \
+              "execute store result score #r t run vn4test dish 0 100 20 pho" \
+              "execute if score #r t matches 1 if block 0 101 20 vn4:pho_dat[bites=0,drop=0] run say TEST_DISH_PLACE_OK" \
+              "execute store result score #r t run vn4test use 0 101 20 none" \
+              "execute if block 0 101 20 vn4:pho_dat[bites=1] run say TEST_DISH_BITE1_OK" \
+              "execute store result score #r t run vn4test use 0 101 20 none" \
+              "execute store result score #r t run vn4test use 0 101 20 none" \
+              "execute if block 0 101 20 vn4:pho_dat[bites=3] run say TEST_DISH_BITE3_OK" \
+              "execute store result score #r t run vn4test use 0 101 20 none" \
+              "execute if block 0 101 20 minecraft:air run say TEST_DISH_CLEAR_OK" \
+              "execute store result score #r t run vn4test dish 4 100 20 banh_chung" \
+              "execute if score #r t matches 2 if block 4 101 20 vn4:banh_chung_dat[drop=1,bites=0] run say TEST_DISH_TEA_OK" \
+              "execute store result score #r t run vn4test dish 8 100 20 gio_cha" \
+              "execute if score #r t matches 3 if block 8 101 20 vn4:gio_cha_dat[drop=2] run say TEST_DISH_MAMCOM_OK" \
+              "execute store result score #r t run vn4test dish 2 100 20 ca_kho" \
+              "execute if score #r t matches 0 run say TEST_DISH_NOTFOOD_OK" \
+              "setblock 0 100 24 vn4:choung_tre[facing=north]" \
+              "setblock 4 100 24 vn4:phan_go[facing=north]" \
+              "execute store result score #r t run vn4test nap 4 100 24" \
+              "execute if score #r t matches 0 run say TEST_NAP_NOPILLOW_OK" \
+              "setblock 1 100 24 vn4:goi_dem[facing=north]" \
+              "execute store result score #r t run vn4test nap 0 100 24" \
+              "execute if score #r t matches 1 run say TEST_NAP_OK" \
+              "execute store result score #r t run vn4test lichtear" \
+              "execute if score #r t matches 110 run say TEST_LICH_TEAR_OK" \
               "execute store result score #r t run vn4test use 24 100 0 none" \
               "execute if block 24 100 0 vn4:ban_tho[lit=false] run say TEST_ALTAR_HINT_OK" \
               "execute store result score #r t run vn4test use 24 100 0 flint" \

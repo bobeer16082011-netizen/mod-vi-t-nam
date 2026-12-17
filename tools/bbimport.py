@@ -195,6 +195,24 @@ def paint_face(it, c, e, w, h, frame=0):
                     tn = b - 1
                 elif r % 17 == 0:
                     tn = b + 1
+            elif pat == "bark":
+                g = hs(k, 0, sd) % 5
+                if g == 0:
+                    tn = b - 1
+                elif g == 1:
+                    tn = b + 1
+                if hs(k, l >> 1, sd + 5) % 7 == 0:
+                    tn = b - 2
+                elif hs(k, l, sd + 9) % 19 == 0:
+                    tn = b + 1
+            elif pat == "ring":
+                X = 2 * i - (w - 1)
+                Y = 2 * j - (h - 1)
+                s_ = math.isqrt(X * X + Y * Y)
+                if s_ <= 1:
+                    tn = b - 2
+                elif (s_ >> 1) & 1:
+                    tn = b - 1
             elif pat == "sui":
                 r = hs(i, j, sd + frame * 131)
                 if r % 7 == 0:

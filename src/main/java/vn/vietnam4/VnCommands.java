@@ -29,6 +29,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
@@ -284,6 +285,18 @@ final class VnCommands {
                 .then(Commands.literal("count")
                         .then(Commands.argument("id", StringArgumentType.word())
                                 .executes(c -> testCount(c.getSource(), StringArgumentType.getString(c, "id")))))
+                .then(Commands.literal("dish")
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .then(Commands.argument("id", StringArgumentType.word())
+                                        .executes(c -> testDish(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "pos"),
+                                                StringArgumentType.getString(c, "id"))))))
+                .then(Commands.literal("nap")
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .executes(c -> testNap(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "pos")))))
+                .then(Commands.literal("randtick")
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos()).executes(c -> c.getSource().getLevel()
+                                .getBlockState(BlockPosArgument.getLoadedBlockPos(c, "pos")).isRandomlyTicking() ? 1 : 0)))
+                .then(Commands.literal("lichtear").executes(c -> testLichTear(c.getSource())))
                 .then(Commands.literal("sitpig").executes(c -> testSitPig(c.getSource()))));
     }
 
@@ -294,6 +307,7 @@ final class VnCommands {
         fp.snapTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 3.5);
         ItemStack stack = switch (mode) {
             case "flint" -> new ItemStack(Items.FLINT_AND_STEEL);
+            case "torch" -> new ItemStack(Items.TORCH);
             case "fish1" -> new ItemStack(Items.COD, 1);
             case "fish2" -> new ItemStack(Items.COD, 2);
             case "rawpho" -> ViItems.stack("pho_song", 3);
@@ -400,6 +414,55 @@ final class VnCommands {
             }
         }
         return n;
+    }
+
+    /** Đặt món ăn (id) lên khối ở pos bằng người chơi giả. 0: không đặt được; 1 + độ hạ thấp nếu đặt được. */
+    private static int testDish(CommandSourceStack src, BlockPos pos, String id) {
+        ServerLevel level = src.getLevel();
+        FakePlayer fp = FakePlayer.get(level);
+        fp.snapTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 3.5);
+        fp.stopRiding();
+        ItemStack stack = ViItems.stack(id, 1);
+        if (stack.isEmpty() || !(stack.getItem() instanceof DishItem)) {
+            return 0;
+        }
+        fp.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos).add(0.0, 0.5, 0.0), Direction.UP, pos, false);
+        InteractionResult r = stack.useOn(new UseOnContext(fp, InteractionHand.MAIN_HAND, hit));
+        BlockState up = level.getBlockState(pos.above());
+        if (!r.consumesAction() || !(up.getBlock() instanceof FoodDatBlock)) {
+            return 0;
+        }
+        return 1 + up.getValue(FoodDatBlock.DROP);
+    }
+
+    /** Nằm ngủ trưa trên chõng/phản có gối bằng người chơi giả. Trả số người đang ngủ trưa (1 là đúng), -1 nếu không phải chõng/phản. */
+    private static int testNap(CommandSourceStack src, BlockPos pos) {
+        ServerLevel level = src.getLevel();
+        FakePlayer fp = FakePlayer.get(level);
+        fp.snapTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 3.5);
+        fp.stopRiding();
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof NapBlock b)) {
+            return -1;
+        }
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+        b.interact(state, level, pos, fp, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
+        int n = Naps.count();
+        fp.stopRiding();
+        Seats.discardAt(level, new Vec3(pos.getX() + 0.5, pos.getY() + 0.62, pos.getZ() + 0.5));
+        Seats.discardAt(level, new Vec3(pos.getX() + 0.5, pos.getY() + 0.53, pos.getZ() + 0.5));
+        return n;
+    }
+
+    /** Xé lịch hai lần liền: lần đầu xé được (10), lần hai thì không (0), cộng 100 nếu bảng điểm Phúc Lộc đã có. */
+    private static int testLichTear(CommandSourceStack src) {
+        ServerLevel level = src.getLevel();
+        FakePlayer fp = FakePlayer.get(level);
+        int a = LichBlock.tear(level, fp) ? 10 : 0;
+        int b = LichBlock.tear(level, fp) ? 1 : 0;
+        int c = src.getServer().getScoreboard().getObjective(PhucLoc.OBJ) != null ? 100 : 0;
+        return a + b + c;
     }
 
     /** Cho con heo có thẻ t_pig ngồi vào chỗ ngay tại vị trí của nó. Trả số ghế hiện có. */

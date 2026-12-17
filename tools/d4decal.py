@@ -97,29 +97,45 @@ def paint_mask(im, m, ox, oy, shadow=True):
                 px[X, Y] = SHADOW
 
 
-def glyph_mask(ch, w, h, size, idx=3, ss=8):
-    f = ImageFont.truetype(FONT, size * ss, index=idx)
+def glyph_mask(ch, w, h, size, idx=3, ss=8, font=None, thr=120):
+    f = ImageFont.truetype(font or FONT, size * ss, index=idx)
     big = Image.new("L", (w * ss, h * ss), 0)
     d = ImageDraw.Draw(big)
     bb = d.textbbox((0, 0), ch, font=f)
     d.text(((w * ss - (bb[2] - bb[0])) // 2 - bb[0], (h * ss - (bb[3] - bb[1])) // 2 - bb[1]), ch, font=f, fill=255)
     sm = big.resize((w, h), Image.BOX)
     p = sm.load()
-    return [[p[x, y] >= 120 for x in range(w)] for y in range(h)]
+    return [[p[x, y] >= thr for x in range(w)] for y in range(h)]
+
+
+SANS = "/usr/share/fonts/opentype/noto/NotoSansCJK-Black.ttc"
 
 
 def chu(ch):
+    """Chu can doi: net dam (Sans Black), can giua theo bbox that tren truc ngang va doc, an do o giua phia duoi."""
     im = field(64, 96, 3)
     border(im)
     px = im.load()
-    m = glyph_mask(ch, 46, 62, 60)
-    paint_mask(im, m, 9, 12)
-    for y in range(76, 87):  # an do (con dau) o goc duoi-phai
-        for x in range(47, 58):
-            px[x, y] = RED_DK if (x in (47, 57) or y in (76, 86)) else RED_LO
-    for y in range(78, 85):
-        for x in range(49, 56):
-            px[x, y] = GOLD_LO if (x in (49, 55) or y in (78, 84)) else RED_LO
+    W, H = 56, 58
+    m = glyph_mask(ch, W, H, 52, font=SANS, thr=100)
+    xs = [x for x in range(W) if any(m[y][x] for y in range(H))]
+    ys = [y for y in range(H) if any(m[y])]
+    ox = 32 - (xs[0] + xs[-1] + 1) // 2 + (xs[0] + xs[-1] + 1) % 2 * 0
+    oy = 38 - (ys[0] + ys[-1] + 1) // 2
+    paint_mask(im, m, ox, oy)
+    for x in range(14, 51):  # duong ke vang ngan cach, doi xung qua x=32
+        px[x, 68] = GOLD_MID
+        px[x, 69] = GOLD_LO
+    for dx in range(-3, 4):  # hinh thoi giua duong ke
+        for dy in range(-3, 4):
+            if abs(dx) + abs(dy) <= 3:
+                px[32 + dx, 68 + dy] = GOLD_HI if dy <= 0 else GOLD
+    for y in range(75, 86):  # an do (con dau) o giua phia duoi
+        for x in range(27, 38):
+            px[x, y] = RED_DK if (x in (27, 37) or y in (75, 85)) else RED_LO
+    for y in range(77, 84):
+        for x in range(29, 36):
+            px[x, y] = GOLD_LO if (x in (29, 35) or y in (77, 83)) else RED_LO
     return im
 
 
@@ -284,7 +300,7 @@ def js(name):
         b = io.BytesIO()
         im.save(b, "PNG", optimize=True)
         url = "data:image/png;base64," + base64.b64encode(b.getvalue()).decode()
-        out.append("BB4.decal(%s,%s,%s,%s)" % (json.dumps(dc["cube"]), json.dumps(dc["faces"]), json.dumps(url), json.dumps(dc["tex"])))
+        out.append("BB4.decal(%s,%s,%s.split(\"~\").join(\"/\"),%s)" % (json.dumps(dc["cube"]), json.dumps(dc["faces"]), json.dumps(url.replace("/", "~")).replace("data:image~png", "data:image~png"), json.dumps(dc["tex"])))
     return "(function(){return [" + ",".join(out) + "].join(',');})()"
 
 

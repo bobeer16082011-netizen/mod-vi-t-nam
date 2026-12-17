@@ -29,7 +29,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * (mặt trước, y=0, hướng về phía người đặt). Các khối có chức năng kế thừa lớp này.
  */
 public class DecorBlock extends HorizontalDirectionalBlock {
-    private final Map<Direction, VoxelShape> shapes;
+    final Map<Direction, VoxelShape> shapes;
 
     public DecorBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes) {
         super(props);
@@ -50,6 +50,16 @@ public class DecorBlock extends HorizontalDirectionalBlock {
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
         return shapes.get(state.getValue(FACING));
+    }
+
+    /** Cầm món ăn nấu chín: bỏ qua thao tác tay không của khối để món ăn tự đặt lên bàn (Shift) hoặc ăn. */
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          InteractionHand hand, BlockHitResult hit) {
+        if (stack.getItem() instanceof DishItem) {
+            return InteractionResult.PASS;
+        }
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
     }
 
     /** Các chỗ ngồi của khối (rỗng nếu không phải chỗ ngồi). */

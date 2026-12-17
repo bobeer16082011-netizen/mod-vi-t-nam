@@ -44,8 +44,9 @@ public final class DecorBlocks {
             case "ghe_dau", "ghe_dau_tre" -> new SeatBlock(props, sh, 0.72);
             case "ghe_tua", "ghe_tre" -> new SeatBlock(props, sh, 0.65);
             case "bo_ban_ghe" -> new StoolBlock(props, sh);
-            case "ghe_dai", "choung_tre" -> new BenchBlock(props, sh, 0.62);
-            case "phan_go" -> new BenchBlock(props, sh, 0.53);
+            case "ghe_dai" -> new BenchBlock(props, sh, 0.62);
+            case "choung_tre" -> new NapBlock(props, sh, 0.62);
+            case "phan_go" -> new NapBlock(props, sh, 0.53);
             case "vong", "vong_xanh", "vong_hoa", "vong_la", "vong_luoi" -> new HammockBlock(props, sh);
             case "den_dau" -> new LampBlock(props.lightLevel(s -> s.getValue(LampBlock.LIT) ? 14 : 0), sh);
             case "ban_tho" -> new AltarBlock(props, sh);
@@ -60,7 +61,7 @@ public final class DecorBlocks {
             case "lich" -> new LichBlock(props, sh);
             case "cui" -> new CuiBlock(props.lightLevel(s -> CuiBlock.burning(s) ? 13 : 0), sh);
             case "long_den" -> new DecorBlock(props.lightLevel(s -> 13), sh);
-            default -> new DecorBlock(props, sh);
+            default -> FoodDatBlock.isDish(e.id()) ? new FoodDatBlock(props, sh, e.id()) : new DecorBlock(props, sh);
         };
     }
 

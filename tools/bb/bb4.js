@@ -37,6 +37,8 @@ else if(pat=='gloss'){if(i+j<=1&&w>=3)tn=b+1;else if(hs(i,j,sd)%11==0)tn=b-1;}
 else if(pat=='gan'){var m=w>>1;if(i==m)tn=b+1;else if(((j+Math.abs(i-m))&3)==0)tn=b-1;}
 else if(pat=='min'){}
 else if(pat=='dom'){var r=hs(i,j,sd);if(r%47==0)tn=b-2;else if(r%13==0)tn=b-1;else if(r%17==0)tn=b+1;}
+else if(pat=='bark'){var g=hs(k,0,sd)%5;if(g==0)tn=b-1;else if(g==1)tn=b+1;if(hs(k,l>>1,sd+5)%7==0)tn=b-2;else if(hs(k,l,sd+9)%19==0)tn=b+1;}
+else if(pat=='ring'){var X=2*i-(w-1),Y=2*j-(h-1),s=Math.floor(Math.sqrt(X*X+Y*Y));if(s<=1)tn=b-2;else if(((s>>1)&1)==1)tn=b-1;}
 else if(pat=='sui'){var r=hs(i,j,sd+(B.F||0)*131);if(r%7==0)tn=b-1;else if(r%5==0)tn=b+1;}
 else if(pat=='lua'){var F=B.F||0,tp=(h>>2)+hs(i,F,sd)%((h>>1)+1),eg=Math.min(i,w-1-i);if(eg<2)tp+=(2-eg)*(h>>3);if(j<tp)tn=-9;else tn=Math.min(3,Math.floor((j-tp)*4/Math.max(1,h-tp)));}
 else if(pat=='hoa'){var R=(w<h?w:h)-1,X=2*i-(w-1),Y=2*j-(h-1),q=X*X+Y*Y,R2=R*R,ax=X<0?-X:X,ay=Y<0?-Y:Y,df=ax>ay?ax-ay:ay-ax;if(q*100>=R2*100)tn=-9;else if(q*100>=R2*81)tn=b-1;else if(q*100>=R2*56&&q*100<R2*72)tn=b+1;else if(q*100<R2*50&&(ax*100<=R*14||ay*100<=R*14))tn=b+1;else if(q*100<R2*50&&df*100<=R*12)tn=b-1;}

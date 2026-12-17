@@ -7,6 +7,13 @@
    "conditions": [
     {
      "condition": "minecraft:survives_explosion"
+    },
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "vn4:banh_trung_thu_dat",
+     "properties": {
+      "bites": "0"
+     }
     }
    ],
    "entries": [

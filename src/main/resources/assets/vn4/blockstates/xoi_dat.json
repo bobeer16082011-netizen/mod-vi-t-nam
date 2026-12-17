@@ -1,18 +1,183 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,bites=0,drop=0": {
    "model": "vn4:block/xoi_dat"
   },
-  "facing=east": {
+  "facing=east,bites=0,drop=0": {
    "model": "vn4:block/xoi_dat",
    "y": 90
   },
-  "facing=south": {
+  "facing=south,bites=0,drop=0": {
    "model": "vn4:block/xoi_dat",
    "y": 180
   },
-  "facing=west": {
+  "facing=west,bites=0,drop=0": {
    "model": "vn4:block/xoi_dat",
+   "y": 270
+  },
+  "facing=north,bites=1,drop=0": {
+   "model": "vn4:block/xoi_dat_b1"
+  },
+  "facing=east,bites=1,drop=0": {
+   "model": "vn4:block/xoi_dat_b1",
+   "y": 90
+  },
+  "facing=south,bites=1,drop=0": {
+   "model": "vn4:block/xoi_dat_b1",
+   "y": 180
+  },
+  "facing=west,bites=1,drop=0": {
+   "model": "vn4:block/xoi_dat_b1",
+   "y": 270
+  },
+  "facing=north,bites=2,drop=0": {
+   "model": "vn4:block/xoi_dat_b2"
+  },
+  "facing=east,bites=2,drop=0": {
+   "model": "vn4:block/xoi_dat_b2",
+   "y": 90
+  },
+  "facing=south,bites=2,drop=0": {
+   "model": "vn4:block/xoi_dat_b2",
+   "y": 180
+  },
+  "facing=west,bites=2,drop=0": {
+   "model": "vn4:block/xoi_dat_b2",
+   "y": 270
+  },
+  "facing=north,bites=3,drop=0": {
+   "model": "vn4:block/xoi_dat_b3"
+  },
+  "facing=east,bites=3,drop=0": {
+   "model": "vn4:block/xoi_dat_b3",
+   "y": 90
+  },
+  "facing=south,bites=3,drop=0": {
+   "model": "vn4:block/xoi_dat_b3",
+   "y": 180
+  },
+  "facing=west,bites=3,drop=0": {
+   "model": "vn4:block/xoi_dat_b3",
+   "y": 270
+  },
+  "facing=north,bites=0,drop=1": {
+   "model": "vn4:block/xoi_dat_d1"
+  },
+  "facing=east,bites=0,drop=1": {
+   "model": "vn4:block/xoi_dat_d1",
+   "y": 90
+  },
+  "facing=south,bites=0,drop=1": {
+   "model": "vn4:block/xoi_dat_d1",
+   "y": 180
+  },
+  "facing=west,bites=0,drop=1": {
+   "model": "vn4:block/xoi_dat_d1",
+   "y": 270
+  },
+  "facing=north,bites=1,drop=1": {
+   "model": "vn4:block/xoi_dat_d1_b1"
+  },
+  "facing=east,bites=1,drop=1": {
+   "model": "vn4:block/xoi_dat_d1_b1",
+   "y": 90
+  },
+  "facing=south,bites=1,drop=1": {
+   "model": "vn4:block/xoi_dat_d1_b1",
+   "y": 180
+  },
+  "facing=west,bites=1,drop=1": {
+   "model": "vn4:block/xoi_dat_d1_b1",
+   "y": 270
+  },
+  "facing=north,bites=2,drop=1": {
+   "model": "vn4:block/xoi_dat_d1_b2"
+  },
+  "facing=east,bites=2,drop=1": {
+   "model": "vn4:block/xoi_dat_d1_b2",
+   "y": 90
+  },
+  "facing=south,bites=2,drop=1": {
+   "model": "vn4:block/xoi_dat_d1_b2",
+   "y": 180
+  },
+  "facing=west,bites=2,drop=1": {
+   "model": "vn4:block/xoi_dat_d1_b2",
+   "y": 270
+  },
+  "facing=north,bites=3,drop=1": {
+   "model": "vn4:block/xoi_dat_d1_b3"
+  },
+  "facing=east,bites=3,drop=1": {
+   "model": "vn4:block/xoi_dat_d1_b3",
+   "y": 90
+  },
+  "facing=south,bites=3,drop=1": {
+   "model": "vn4:block/xoi_dat_d1_b3",
+   "y": 180
+  },
+  "facing=west,bites=3,drop=1": {
+   "model": "vn4:block/xoi_dat_d1_b3",
+   "y": 270
+  },
+  "facing=north,bites=0,drop=2": {
+   "model": "vn4:block/xoi_dat_d2"
+  },
+  "facing=east,bites=0,drop=2": {
+   "model": "vn4:block/xoi_dat_d2",
+   "y": 90
+  },
+  "facing=south,bites=0,drop=2": {
+   "model": "vn4:block/xoi_dat_d2",
+   "y": 180
+  },
+  "facing=west,bites=0,drop=2": {
+   "model": "vn4:block/xoi_dat_d2",
+   "y": 270
+  },
+  "facing=north,bites=1,drop=2": {
+   "model": "vn4:block/xoi_dat_d2_b1"
+  },
+  "facing=east,bites=1,drop=2": {
+   "model": "vn4:block/xoi_dat_d2_b1",
+   "y": 90
+  },
+  "facing=south,bites=1,drop=2": {
+   "model": "vn4:block/xoi_dat_d2_b1",
+   "y": 180
+  },
+  "facing=west,bites=1,drop=2": {
+   "model": "vn4:block/xoi_dat_d2_b1",
+   "y": 270
+  },
+  "facing=north,bites=2,drop=2": {
+   "model": "vn4:block/xoi_dat_d2_b2"
+  },
+  "facing=east,bites=2,drop=2": {
+   "model": "vn4:block/xoi_dat_d2_b2",
+   "y": 90
+  },
+  "facing=south,bites=2,drop=2": {
+   "model": "vn4:block/xoi_dat_d2_b2",
+   "y": 180
+  },
+  "facing=west,bites=2,drop=2": {
+   "model": "vn4:block/xoi_dat_d2_b2",
+   "y": 270
+  },
+  "facing=north,bites=3,drop=2": {
+   "model": "vn4:block/xoi_dat_d2_b3"
+  },
+  "facing=east,bites=3,drop=2": {
+   "model": "vn4:block/xoi_dat_d2_b3",
+   "y": 90
+  },
+  "facing=south,bites=3,drop=2": {
+   "model": "vn4:block/xoi_dat_d2_b3",
+   "y": 180
+  },
+  "facing=west,bites=3,drop=2": {
+   "model": "vn4:block/xoi_dat_d2_b3",
    "y": 270
   }
  }

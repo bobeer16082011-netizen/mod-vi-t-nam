@@ -28,6 +28,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.FireworkRocketItem;
 import net.minecraft.world.item.Item;
@@ -91,7 +92,7 @@ public final class ViItems {
                         List.of(new FireworkExplosion(FireworkExplosion.Shape.LARGE_BALL,
                                 IntList.of(16711680, 16766720), IntList.of(16766720), true, true)))));
                 case "lixi" -> new LiXiItem(p);
-                default -> new Item(p);
+                default -> d.nutrition() >= 0 && FoodDatBlock.isDish(d.id() + "_dat") ? new DishItem(p, d.id()) : new Item(p);
             };
             Registry.register(BuiltInRegistries.ITEM, id, item);
             ITEMS.add(item);
@@ -116,14 +117,26 @@ public final class ViItems {
             b.sound(SoundEvents.GENERIC_DRINK);
         }
         if (!d.effects().isEmpty()) {
-            List<MobEffectInstance> list = new ArrayList<>();
-            for (String e : d.effects().split(";")) {
-                String[] f = e.split(":");
-                list.add(new MobEffectInstance(effect(f[0]), Integer.parseInt(f[1]), Integer.parseInt(f[2])));
-            }
-            b.onConsume(new ApplyStatusEffectsConsumeEffect(list));
+            b.onConsume(new ApplyStatusEffectsConsumeEffect(effectList(d.effects())));
         }
         return b.build();
+    }
+
+    /** "speed:2400:0;haste:2400:0" -> danh sách hiệu ứng. */
+    static List<MobEffectInstance> effectList(String spec) {
+        List<MobEffectInstance> list = new ArrayList<>();
+        for (String e : spec.split(";")) {
+            String[] f = e.split(":");
+            list.add(new MobEffectInstance(effect(f[0]), Integer.parseInt(f[1]), Integer.parseInt(f[2])));
+        }
+        return list;
+    }
+
+    /** Cho người chơi các hiệu ứng của một món (dùng khi ăn từng phần món đặt bàn). */
+    static void applyEffects(Player p, String spec) {
+        for (MobEffectInstance i : effectList(spec)) {
+            p.addEffect(i);
+        }
     }
 
     private static Holder<MobEffect> effect(String name) {

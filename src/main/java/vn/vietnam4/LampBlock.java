@@ -12,6 +12,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
@@ -23,7 +24,7 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Đèn dầu: bật lửa (flint and steel) chuột phải để thắp, tay không chuột phải để thổi tắt. Sáng mức 14. */
+/** Đèn dầu: bật lửa, đuốc hay quả cầu lửa chuột phải để thắp, tay không chuột phải để thổi tắt, mưa ngoài trời tự tắt. Sáng mức 14. */
 public class LampBlock extends DecorBlock {
     public static final BooleanProperty LIT = BooleanProperty.create("lit");
 
@@ -38,10 +39,18 @@ public class LampBlock extends DecorBlock {
         builder.add(LIT);
     }
 
+    private static boolean isFire(ItemStack stack) {
+        Item i = stack.getItem();
+        return i == Items.FLINT_AND_STEEL || i == Items.TORCH || i == Items.SOUL_TORCH || i == Items.FIRE_CHARGE;
+    }
+
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (stack.getItem() != Items.FLINT_AND_STEEL) {
+        if (stack.getItem() instanceof DishItem) {
+            return InteractionResult.PASS;
+        }
+        if (!isFire(stack)) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
         if (!(level instanceof ServerLevel sl)) {
@@ -51,11 +60,35 @@ public class LampBlock extends DecorBlock {
             Fx.bar(player, "Đèn đã sáng rồi. Tay không chuột phải để thổi tắt", ChatFormatting.GRAY);
             return InteractionResult.SUCCESS_SERVER;
         }
+        if (sl.isRainingAt(pos.above())) {
+            Fx.bar(player, "Ngoài trời đang mưa, đèn dầu không giữ được lửa", ChatFormatting.GRAY);
+            return InteractionResult.SUCCESS_SERVER;
+        }
         sl.setBlock(pos, state.setValue(LIT, true), 3);
-        Fx.sound(sl, pos, SoundEvents.FLINTANDSTEEL_USE, 1.0f, 1.0f);
+        if (stack.getItem() == Items.FIRE_CHARGE) {
+            stack.consume(1, player);
+            Fx.sound(sl, pos, SoundEvents.FIRECHARGE_USE, 1.0f, 1.0f);
+        } else {
+            Fx.sound(sl, pos, SoundEvents.FLINTANDSTEEL_USE, 1.0f, 1.0f);
+        }
         Fx.particles(sl, ParticleTypes.FLAME, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 8, 0.1, 0.01);
         Fx.bar(player, "Đèn dầu đã thắp sáng", ChatFormatting.GOLD);
         return InteractionResult.SUCCESS_SERVER;
+    }
+
+    /** Đèn đang cháy mà ngoài trời mưa bão (có thấy trời) thì tự tắt. */
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return state.getValue(LIT);
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (state.getValue(LIT) && level.isRainingAt(pos.above())) {
+            level.setBlock(pos, state.setValue(LIT, false), 3);
+            Fx.sound(level, pos, SoundEvents.FIRE_EXTINGUISH, 0.6f, 1.0f);
+            Fx.particles(level, ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 6, 0.1, 0.01);
+        }
     }
 
     @Override
