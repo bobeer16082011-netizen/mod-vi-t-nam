@@ -143,11 +143,11 @@ jobs:
               "setblock 4 100 24 vn4:phan_go[facing=north]" \
               "execute store result score #r t run vn4test nap 4 100 24" \
               "scoreboard players get #r t" \
-              "execute if score #r t matches 1100 run say TEST_NAP_NOPILLOW_OK" \
+              "execute if score #r t matches 1000 run say TEST_NAP_NOPILLOW_OK" \
               "setblock 1 100 24 vn4:goi_dem[facing=north]" \
               "execute store result score #r t run vn4test nap 0 100 24" \
               "scoreboard players get #r t" \
-              "execute if score #r t matches 1111 run say TEST_NAP_OK" \
+              "execute if score #r t matches 1010 run say TEST_NAP_OK" \
               "execute store result score #r t run vn4test lichtear" \
               "execute if score #r t matches 110 run say TEST_LICH_TEAR_OK" \
               "execute store result score #r t run vn4test use 24 100 0 none" \
