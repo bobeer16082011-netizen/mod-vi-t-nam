@@ -41,7 +41,8 @@ public final class DecorBlocks {
         Map<Direction, VoxelShape> sh = shapes(e);
         BlockBehaviour.Properties props = base(key);
         return switch (e.id()) {
-            case "ghe_dau", "ghe_dau_tre" -> new SeatBlock(props, sh, 0.72);
+            case "ghe_dau" -> new SeatBlock(props, sh, 0.62);
+            case "ghe_dau_tre" -> new SeatBlock(props, sh, 0.72);
             case "ghe_tua", "ghe_tre" -> new SeatBlock(props, sh, 0.65);
             case "bo_ban_ghe" -> new StoolBlock(props, sh);
             case "ghe_dai" -> new BenchBlock(props, sh, 0.62);

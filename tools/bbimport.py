@@ -228,6 +228,23 @@ def paint_face(it, c, e, w, h, frame=0):
                     tn = -9
                 else:
                     tn = min(3, ((j - tp) * 4) // max(1, h - tp))
+            elif pat == "tua":
+                am = (0, 1, 0, -1)[frame & 3]
+                X = 2 * i - (w - 1)
+                sw = math.floor(am * 2 * j / max(1, h - 1) + 0.5)
+                dx = abs(X - 2 * sw)
+                ce = math.floor(h * 0.4)
+                if j < ce:
+                    tn = b if dx <= 1 else -9
+                    if tn >= 0 and j == 0:
+                        tn = b - 1
+                else:
+                    if dx <= 3:
+                        tn = b + ((i + j) & 1)
+                        if dx == 1 and (j & 3) == 0:
+                            tn = b - 1
+                    else:
+                        tn = -9
             elif pat == "hoa":
                 R = (w if w < h else h) - 1
                 X = 2 * i - (w - 1)
@@ -256,7 +273,7 @@ def paint_face(it, c, e, w, h, frame=0):
             if tn < -5:
                 out.append(None)
                 continue
-            if pat not in ("pole", "plank", "lua") and w >= 4 and h >= 4:
+            if pat not in ("pole", "plank", "lua", "tua") and w >= 4 and h >= 4:
                 if i == 0 or j == 0:
                     tn += 1
                 elif i == w - 1 or j == h - 1:
