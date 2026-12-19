@@ -44,7 +44,7 @@ def main():
         for p in sorted(glob.glob(os.path.join(ROOT, kind, 'noi_nau_soi_*.json'))):
             apply(p, (3.0, 13.0, 1.7, 8.0))
             n += 1
-        for name, box in (('cui_chay', (3.0, 13.0, 6.4, 13.0)), ('cui_chay2', (1.8, 14.2, 6.4, 15.4)), ('den_dau', (5.4, 10.6, 2.8, 7.6))):
+        for name, box in (('cui_chay', (3.0, 13.0, 6.4, 13.0)), ('cui_chay2', (1.8, 14.2, 6.4, 15.4)), ('den_dau', (6.9, 9.1, 4.2, 7.6))):
             p = os.path.join(ROOT, kind, name + '.json')
             if os.path.exists(p):
                 apply(p, box)

@@ -9,7 +9,7 @@ LOOT = os.path.join(ROOT, 'data', 'vn4', 'loot_table', 'blocks')
 DROP_PX = [0.0, 5.3, 10.5]
 SKIP = {'noi_dat', 'co_dat'}
 BASE = {'gom', 'xanh', 'xanh_vien', 'kinh', 'sanh', 'sanh_toi', 'sanh_dai', 'noidat', 'noidat_d', 'noidat_vien',
-        'khay_do', 'khaygo', 'lachuoi', 'nhom', 'nhom_toi', 'de_a', 'de_b'}
+        'khay_do', 'la_than', 'khaygo', 'lachuoi', 'nhom', 'nhom_toi', 'de_a', 'de_b'}
 
 
 def pre(n):
