@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#vn4:duong",
+  "#vn4:duong",
+  "#vn4:sua",
+  "minecraft:sweet_berries"
+ ],
+ "result": {
+  "id": "vn4:mut_dua",
+  "count": 3
+ }
+}

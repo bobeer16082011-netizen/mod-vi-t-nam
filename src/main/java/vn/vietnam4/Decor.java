@@ -79,7 +79,12 @@ final class Decor {
         new Entry("binh_gom", 3.0, 0.0, 3.0, 13.0, 16.0, 13.0),
         new Entry("lu_gom", 0.8, 0.0, 0.8, 15.2, 15.4, 15.2),
         new Entry("chau_cay", 2.25, 0.0, 2.25, 13.75, 16.0, 13.75),
-        new Entry("bat_dua", 1.0, 0.0, 1.0, 15.0, 3.7, 15.0)
+        new Entry("bat_dua", 1.0, 0.0, 1.0, 15.0, 3.7, 15.0),
+        new Entry("mut_dua_dat", 1.2, 0.0, 1.2, 14.8, 4.51, 14.8),
+        new Entry("mut_gung_dat", 1.2, 0.0, 1.2, 14.8, 3.21, 14.8),
+        new Entry("mut_bi_dat", 1.2, 0.0, 1.2, 14.8, 5.96, 14.8),
+        new Entry("mut_sen_dat", 1.2, 0.0, 1.2, 14.8, 7.22, 14.8),
+        new Entry("banh_com_dat", 1.2, 0.0, 1.2, 14.8, 3.58, 14.8)
     };
 
     private Decor() {}

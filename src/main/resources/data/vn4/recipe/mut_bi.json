@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#vn4:bi_dao",
+  "#vn4:bi_dao",
+  "#vn4:duong",
+  "minecraft:bone_meal"
+ ],
+ "result": {
+  "id": "vn4:mut_bi",
+  "count": 3
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#vn4:hat_sen",
+  "#vn4:hat_sen",
+  "#vn4:duong"
+ ],
+ "result": {
+  "id": "vn4:mut_sen",
+  "count": 3
+ }
+}

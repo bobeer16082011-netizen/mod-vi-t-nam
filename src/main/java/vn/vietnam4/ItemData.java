@@ -74,7 +74,12 @@ final class ItemData {
         new Def("thit_dong", "Thịt đông", "GOLD", new String[]{"Thịt đông trong veo, món cỗ Tết miền Bắc"}, 0, 9, 11.0f, false, 3.0f, "eat", "", false, 0, false, ""),
         new Def("thit_dong_song", "Thịt đông (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Cầm trên tay, chuột phải vào Nồi nấu để nấu chín"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
         new Def("xoi", "Xôi", "YELLOW", new String[]{"Xôi gấc đỏ dẻo thơm, rắc hành phi"}, 0, 9, 11.0f, false, 3.0f, "eat", "", false, 0, false, ""),
-        new Def("xoi_song", "Xôi (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Cầm trên tay, chuột phải vào Nồi nấu để nấu chín"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, "")
+        new Def("xoi_song", "Xôi (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Cầm trên tay, chuột phải vào Nồi nấu để nấu chín"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
+        new Def("mut_dua", "Mứt dừa", "WHITE", new String[]{"Mứt dừa ba màu, ngọt thanh ngày Tết", "Ăn: Tốc độ I (15 giây)"}, 1, 4, 3.0f, false, 1.6f, "eat", "speed:300:0", false, 0, false, ""),
+        new Def("mut_gung", "Mứt gừng", "GOLD", new String[]{"Gừng thái mỏng sên đường, ấm bụng ngày rét", "Ăn: gỡ Chậm chạp, Chống lửa nhẹ (10 giây)"}, 1, 3, 3.0f, false, 1.6f, "eat", "fire_resistance:200:0", false, 0, false, ""),
+        new Def("mut_bi", "Mứt bí", "GREEN", new String[]{"Thanh mứt bí phủ đường trắng, lõi xanh ngọc", "Ăn: Hồi máu nhẹ (3 giây)"}, 1, 3, 2.0f, false, 1.6f, "eat", "regeneration:60:0", false, 0, false, ""),
+        new Def("mut_sen", "Mứt sen", "YELLOW", new String[]{"Hạt sen sên đường, bùi và ngọt dịu", "Ăn: Hồi máu I (10 giây)"}, 1, 3, 3.0f, false, 1.6f, "eat", "regeneration:200:0", false, 0, false, ""),
+        new Def("banh_com", "Bánh cốm", "GREEN", new String[]{"Cốm xanh gói nhân đậu xanh, buộc lạt đỏ", "Ăn: May mắn (45 giây)"}, 1, 5, 4.0f, false, 1.6f, "eat", "luck:900:0", false, 0, false, "")
     };
 
     static final String[] RAW = {"banh_chung_song", "banh_cuon_song", "banh_day_song", "banh_flan_song", "banh_mi_song", "banh_tro_song", "banh_trung_thu_song", "banh_xeo_song", "bun_bo_hue_song", "bun_cha_song", "ca_phe_song", "cao_lau_song", "che_ba_mau_song", "com_tam_song", "com_xanh_song", "gio_cha_song", "goi_cuon_song", "khoai_nuong_song", "mut_tet_song", "nem_ran_song", "nuoc_mia_song", "pho_song", "ruou_nep_song", "suong_sao_song", "thit_dong_song", "xoi_song"};

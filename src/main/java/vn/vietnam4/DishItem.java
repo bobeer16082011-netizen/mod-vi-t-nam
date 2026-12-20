@@ -87,6 +87,8 @@ public class DishItem extends Item {
         if (entity instanceof ServerPlayer sp) {
             Banquet.record(sp, dishId);
         }
-        return super.finishUsingItem(stack, level, entity);
+        ItemStack rest = super.finishUsingItem(stack, level, entity);
+        Candy.extra(entity, dishId);
+        return rest;
     }
 }

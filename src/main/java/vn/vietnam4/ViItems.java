@@ -145,6 +145,8 @@ public final class ViItems {
             case "haste" -> MobEffects.HASTE;
             case "regeneration" -> MobEffects.REGENERATION;
             case "resistance" -> MobEffects.RESISTANCE;
+            case "fire_resistance" -> MobEffects.FIRE_RESISTANCE;
+            case "luck" -> MobEffects.LUCK;
             default -> throw new IllegalArgumentException("Hieu ung la: " + name);
         };
     }

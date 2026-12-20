@@ -142,5 +142,15 @@
  "block.vn4.binh_gom": "Bình hoa đào",
  "block.vn4.lu_gom": "Chum sành",
  "block.vn4.chau_cay": "Chậu cây cảnh",
- "block.vn4.bat_dua": "Bộ bát đũa"
+ "block.vn4.bat_dua": "Bộ bát đũa",
+ "item.vn4.mut_dua": "Mứt dừa",
+ "block.vn4.mut_dua_dat": "Mứt dừa (bày)",
+ "item.vn4.mut_gung": "Mứt gừng",
+ "block.vn4.mut_gung_dat": "Mứt gừng (bày)",
+ "item.vn4.mut_bi": "Mứt bí",
+ "block.vn4.mut_bi_dat": "Mứt bí (bày)",
+ "item.vn4.mut_sen": "Mứt sen",
+ "block.vn4.mut_sen_dat": "Mứt sen (bày)",
+ "item.vn4.banh_com": "Bánh cốm",
+ "block.vn4.banh_com_dat": "Bánh cốm (bày)"
 }

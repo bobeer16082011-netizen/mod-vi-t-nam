@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#vn4:gung",
+  "#vn4:gung",
+  "#vn4:duong",
+  "#vn4:duong"
+ ],
+ "result": {
+  "id": "vn4:mut_gung",
+  "count": 3
+ }
+}

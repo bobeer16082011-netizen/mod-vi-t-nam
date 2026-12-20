@@ -74,6 +74,11 @@
   "vn4:binh_gom",
   "vn4:lu_gom",
   "vn4:chau_cay",
-  "vn4:bat_dua"
+  "vn4:bat_dua",
+  "vn4:mut_dua_dat",
+  "vn4:mut_gung_dat",
+  "vn4:mut_bi_dat",
+  "vn4:mut_sen_dat",
+  "vn4:banh_com_dat"
  ]
 }

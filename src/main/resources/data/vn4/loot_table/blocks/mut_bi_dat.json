@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "bonus_rolls": 0,
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    },
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "vn4:mut_bi_dat",
+     "properties": {
+      "bites": "0"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "vn4:mut_bi_dat"
+    }
+   ]
+  }
+ ],
+ "random_sequence": "vn4:blocks/mut_bi_dat"
+}

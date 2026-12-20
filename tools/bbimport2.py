@@ -103,7 +103,7 @@ def run(name, geo, rle, uvf, cs, icon=True, tex_name=None, anim=None):
         els.append(el)
     mp = os.path.join(furn.RES, "assets/%s/models/block/%s.json" % (furn.NS, name))
     old = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {}
-    model = {"parent": old.get("parent", "block/block"), "textures": {"0": "%s:block/m/%s" % (furn.NS, name), "particle": "%s:block/m/%s" % (furn.NS, name)}, "elements": els}
+    model = {"parent": old.get("parent", "minecraft:block/block"), "textures": {"0": "%s:block/m/%s" % (furn.NS, name), "particle": "%s:block/m/%s" % (furn.NS, name)}, "elements": els}
     for k, v in old.items():
         if k not in model:
             model[k] = v

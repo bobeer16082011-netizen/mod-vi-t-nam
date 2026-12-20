@@ -90,6 +90,7 @@ public class FoodDatBlock extends DecorBlock {
         if (d != null && !d.effects().isEmpty()) {
             ViItems.applyEffects(sp, d.effects());
         }
+        Candy.extra(sp, dishId);
         boolean drink = d != null && d.anim().equals("drink");
         Fx.sound(sl, pos, drink ? SoundEvents.GENERIC_DRINK : SoundEvents.GENERIC_EAT, 0.9f, 1.0f);
         Fx.particles(sl, ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 3, 0.2, 0.0);
