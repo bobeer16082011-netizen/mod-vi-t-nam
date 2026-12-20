@@ -34,7 +34,7 @@ final class Decor {
         new Entry("vong_hoa", 0.0, 0.0, 0.96, 16.0, 16.0, 15.04),
         new Entry("vong_la", 0.0, 0.0, 0.96, 16.0, 16.0, 15.04),
         new Entry("vong_luoi", 0.0, 0.0, 0.96, 16.0, 16.0, 15.04),
-        new Entry("tho_ngoc", 2.2, 0.0, 2.2, 13.8, 14.6, 13.8),
+        new Entry("tho_ngoc", 2.2, 0.0, 2.2, 13.8, 15.5, 13.8),
         new Entry("banh_mi_dat", 0.0, 0.0, 4.875, 16.0, 12.75, 11.125),
         new Entry("banh_tro_dat", 0.65, 0.0, 0.65, 15.35, 16.0, 15.35),
         new Entry("nem_ran_dat", 0.0, 0.0, 0.0, 16.0, 6.667, 16.0),
