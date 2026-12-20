@@ -55,6 +55,8 @@ public final class DecorBlocks {
             case "mam_com" -> new PerkBlock(props, sh, PerkBlock.Kind.MEAL);
             case "tho_ngoc" -> new PerkBlock(props, sh, PerkBlock.Kind.RABBIT);
             case "trong_ech" -> new PerkBlock(props, sh, PerkBlock.Kind.DRUM);
+            case "cay_dao", "canh_dao" -> new BlossomBlock(props, sh, true);
+            case "cay_mai", "canh_mai" -> new BlossomBlock(props, sh, false);
             case "noi_nau" -> new PotBlock(props, sh, PotBlock.Kind.NAU);
             case "noi_dat" -> new PotBlock(props, sh, PotBlock.Kind.DAT);
             case "noi_lau" -> new PotBlock(props, sh, PotBlock.Kind.LAU);

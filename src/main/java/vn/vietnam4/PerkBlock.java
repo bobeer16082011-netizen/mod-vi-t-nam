@@ -41,9 +41,14 @@ public class PerkBlock extends DecorBlock {
             case TEA -> {
                 if (Cooldowns.use(sl, sp, "tea", 20)) {
                     sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
+                    sp.removeEffect(MobEffects.MINING_FATIGUE);
+                    sp.removeEffect(MobEffects.NAUSEA);
+                    sp.removeEffect(MobEffects.SLOWNESS);
+                    Candy.tea(sp);
                     Fx.sound(sl, pos, SoundEvents.GENERIC_DRINK, 1.0f, 1.0f);
-                    Fx.particles(sl, ParticleTypes.HAPPY_VILLAGER, x, pos.getY() + 1.0, z, 6, 0.3, 0.0);
-                    Fx.bar(sp, "Bạn nhấp ngụm trà nóng: hồi máu một lúc", ChatFormatting.GREEN);
+                    Fx.particles(sl, ParticleTypes.WHITE_SMOKE, x, pos.getY() + 1.1, z, 5, 0.1, 0.01);
+                    Fx.particles(sl, ParticleTypes.HAPPY_VILLAGER, x, pos.getY() + 1.0, z, 4, 0.3, 0.0);
+                    Fx.bar(sp, "Bạn nhấp ngụm trà nóng: hồi máu, hết mệt mỏi. Ăn mứt Tết ngay để Thưởng Trà Đón Xuân", ChatFormatting.GREEN);
                 }
             }
             case MEAL -> {
@@ -62,8 +67,10 @@ public class PerkBlock extends DecorBlock {
                 }
             }
             case DRUM -> {
-                Fx.sound(sl, pos, SoundEvents.NOTE_BLOCK_BASEDRUM, 1.2f, 0.8f);
-                Fx.sound(sl, pos, SoundEvents.NOTE_BLOCK_BASS, 1.0f, 0.6f);
+                Fx.sound(sl, pos, SoundEvents.NOTE_BLOCK_BASEDRUM, 3.0f, 0.7f);
+                Fx.sound(sl, pos, SoundEvents.NOTE_BLOCK_BASS, 2.5f, 0.5f);
+                Fx.particles(sl, ParticleTypes.NOTE, x, pos.getY() + 1.2, z, 3, 0.4, 0.0);
+                Zones.shake(sl, pos);
             }
         }
         return InteractionResult.SUCCESS_SERVER;

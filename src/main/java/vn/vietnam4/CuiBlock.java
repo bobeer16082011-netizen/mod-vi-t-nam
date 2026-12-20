@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -90,7 +91,15 @@ public class CuiBlock extends DecorBlock {
         }
         switch (state.getValue(STATE)) {
             case 0 -> Fx.bar(player, "Cầm bật lửa (flint and steel) hoặc cục lửa chuột phải để nhóm lửa", ChatFormatting.GOLD);
-            case 2 -> Fx.bar(player, "Củi đã thành tro. Nhóm lại bằng bật lửa nếu muốn", ChatFormatting.GRAY);
+            case 2 -> {
+                if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) {
+                    LiXiItem.give(sp, new ItemStack(Items.BONE_MEAL, 1 + sl.getRandom().nextInt(2)));
+                    sl.removeBlock(pos, false);
+                    Fx.sound(sl, pos, SoundEvents.FIRE_EXTINGUISH, 0.5f, 1.4f);
+                    Fx.particles(sl, ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6, 0.2, 0.02);
+                    Fx.bar(player, "Bạn hốt tro bếp làm phân bón (bột xương) · rắc lên cây trồng", ChatFormatting.GRAY);
+                }
+            }
             default -> Fx.bar(player, "Củi đang cháy, sưởi ấm nhé", ChatFormatting.GOLD);
         }
         return InteractionResult.SUCCESS_SERVER;
@@ -122,6 +131,9 @@ public class CuiBlock extends DecorBlock {
         if (random.nextInt(3) == 0) {
             level.addParticle(ParticleTypes.SMALL_FLAME, pos.getX() + 0.3 + random.nextDouble() * 0.4,
                     pos.getY() + 0.45, pos.getZ() + 0.3 + random.nextDouble() * 0.4, 0.0, 0.01, 0.0);
+        }
+        if (random.nextInt(8) == 0) {
+            level.addParticle(ParticleTypes.LAVA, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0.0, 0.0, 0.0);
         }
         if (random.nextInt(5) == 0) {
             level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 0.0, 0.03, 0.0);

@@ -84,6 +84,12 @@ public class AltarBlock extends DecorBlock {
         Fx.sound(sl, pos, SoundEvents.NOTE_BLOCK_CHIME, 1.0f, 0.8f);
         Fx.particles(sl, ParticleTypes.END_ROD, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, 8, 0.3, 0.01);
         Fx.bar(sp, "Bạn thắp nén hương cầu may: được Vận may 5 phút", ChatFormatting.GOLD);
+        if (Zones.hasOffering(sl, pos)) {
+            Fx.say(sp, "Mâm ngũ quả đã bày: Gia Tiên Phù Hộ cả nhà trong 16 ô quanh bàn thờ (Vận may, quái vật bớt lảng vảng).",
+                    ChatFormatting.GOLD);
+        } else {
+            Fx.say(sp, "Bày thêm mâm ngũ quả cạnh bàn thờ để có Gia Tiên Phù Hộ cả nhà.", ChatFormatting.GRAY);
+        }
     }
 
     /** Hết giờ: nhang tàn. */

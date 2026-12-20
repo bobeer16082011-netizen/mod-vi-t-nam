@@ -204,7 +204,17 @@ public class PotBlock extends DecorBlock {
         sp.addEffect(new MobEffectInstance(MobEffects.SATURATION, 20, 0));
         sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0));
         Fx.sound(level, pos, SoundEvents.GENERIC_EAT, 1.0f, 1.0f);
-        Fx.bar(sp, "Bạn ăn lẩu nóng hổi · còn " + left + " suất", ChatFormatting.GOLD);
+        sp.removeEffect(MobEffects.SLOWNESS);
+        int shared = 0;
+        for (ServerPlayer o : level.players()) {
+            if (o != sp && shared < 3 && o.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 25.0) {
+                o.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 0));
+                o.removeEffect(MobEffects.SLOWNESS);
+                shared++;
+            }
+        }
+        Fx.bar(sp, shared > 0 ? "Cả bàn quây quần bên nồi lẩu: " + shared + " người cùng ấm bụng · còn " + left + " suất"
+                : "Bạn ăn lẩu nóng hổi · còn " + left + " suất", ChatFormatting.GOLD);
         if (left <= 0) {
             level.setBlock(pos, DecorBlocks.BLOCKS.get("noi_dat").defaultBlockState().setValue(FACING, state.getValue(FACING)), 3);
             Fx.say(sp, "Nồi lẩu đã hết sạch, nồi trở lại thành Nồi đất.", ChatFormatting.GRAY);
