@@ -219,3 +219,7 @@ net.minecraft.world.item.ItemStackTemplate
 net.minecraft.world.entity.EquipmentSlot
 net.minecraft.world.entity.animal.pig.Pig
 net.fabricmc.fabric.api.event.player.AttackEntityCallback
+
+net.minecraft.core.particles.ItemParticleOption
+net.minecraft.core.particles.ParticleOptions
+net.minecraft.world.item.component.Consumable
