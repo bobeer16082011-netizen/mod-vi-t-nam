@@ -12,6 +12,10 @@
     {
       "id": "#c:tools/knife",
       "required": false
+    },
+    {
+      "id": "#minecraft:swords",
+      "required": false
     }
   ]
 }

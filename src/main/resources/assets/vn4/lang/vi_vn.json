@@ -152,5 +152,13 @@
  "item.vn4.mut_sen": "Mứt sen",
  "block.vn4.mut_sen_dat": "Mứt sen (bày)",
  "item.vn4.banh_com": "Bánh cốm",
- "block.vn4.banh_com_dat": "Bánh cốm (bày)"
+ "block.vn4.banh_com_dat": "Bánh cốm (bày)",
+ "item.vn4.banh_chung_mieng": "Miếng bánh chưng",
+ "item.vn4.banh_tro_mieng": "Miếng bánh tro",
+ "item.vn4.banh_trung_thu_mieng": "Miếng bánh Trung Thu",
+ "item.vn4.gio_cha_mieng": "Miếng giò chả",
+ "item.vn4.thit_dong_mieng": "Miếng thịt đông",
+ "item.vn4.banh_flan_mieng": "Miếng bánh flan",
+ "item.vn4.banh_day_mieng": "Miếng bánh dày giò",
+ "item.vn4.banh_mi_mieng": "Miếng bánh mì"
 }

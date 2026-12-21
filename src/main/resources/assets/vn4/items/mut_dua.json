@@ -12,8 +12,37 @@
    }
   ],
   "fallback": {
-   "type": "minecraft:model",
-   "model": "vn4:item/mut_dua"
+   "type": "minecraft:condition",
+   "property": "minecraft:using_item",
+   "on_true": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:use_duration",
+    "scale": 0.03125,
+    "entries": [
+     {
+      "threshold": 0.34,
+      "model": {
+       "type": "minecraft:model",
+       "model": "vn4:item/mut_dua_b1"
+      }
+     },
+     {
+      "threshold": 0.67,
+      "model": {
+       "type": "minecraft:model",
+       "model": "vn4:item/mut_dua_b2"
+      }
+     }
+    ],
+    "fallback": {
+     "type": "minecraft:model",
+     "model": "vn4:item/mut_dua"
+    }
+   },
+   "on_false": {
+    "type": "minecraft:model",
+    "model": "vn4:item/mut_dua"
+   }
   }
  }
 }

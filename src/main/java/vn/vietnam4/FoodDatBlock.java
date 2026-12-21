@@ -1,47 +1,99 @@
 package vn.vietnam4;
 
-import java.util.HashMap;
+import java.util.EnumMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
- * Món ăn đặt trên bàn (xxx_dat). Chuột phải ăn một phần: BITES 0 (đầy) -> 1 -> 2 -> 3 (còn đĩa trống);
- * chuột phải đĩa trống để dọn. DROP hạ thấp món cho vừa mặt bàn thấp (bàn trà, mâm cơm).
+ * Món ăn bày trên bàn (xxx_dat), 3 phần ăn. BITES 0 (đầy) -> 1 -> 2 -> 3 (đĩa trống).
+ * DROP hạ thấp món cho khít mặt bàn thấp: 0 bàn cao, 1 bàn trà/phản/chõng, 2 mâm cơm, 3 nửa khối bậc thang (slab).
+ * <ul>
+ *   <li>Khung chạm và khung chọn thu nhỏ theo phần còn lại (đã tính sẵn lúc khởi tạo, không tính lại mỗi tick).</li>
+ *   <li>Mất mặt bàn bên dưới thì rơi: còn nguyên rơi thành vật phẩm, đã ăn dở vỡ vụn và rơi lại cái bát.</li>
+ *   <li>Chuột phải: dao cắt miếng mang đi, tay không hoặc cầm bát đũa thì ăn (bát đũa x1.25), Shift + chuột phải
+ *       vào đĩa trống thì thu bát về túi.</li>
+ *   <li>Mỗi lần ăn quét hộp 7x3x7 quanh bàn: đủ 4 món khác nhau còn phần và đang ngồi ghế thì được buff "Mâm Cỗ Sum Vầy".</li>
+ * </ul>
  */
 public class FoodDatBlock extends DecorBlock {
     public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 3);
-    public static final IntegerProperty DROP = IntegerProperty.create("drop", 0, 2);
-    static final double[] DROP_PX = {0.0, 5.3, 10.5};
-
-    private static final Map<String, ItemData.Def> DEFS = new HashMap<>();
+    public static final IntegerProperty DROP = IntegerProperty.create("drop", 0, 3);
+    static final double[] DROP_PX = {0.0, 5.3, 10.5, 8.0};
+    /** Dao: tag vn4:dao gồm dao của Farmer's Delight, Kaleidoscope Cookery và kiếm (chạy cả khi không có hai mod đó). */
+    static final TagKey<Item> KNIVES = TagKey.create(Registries.ITEM, VietNam.id("dao"));
+    private static final double PLATE_H = 2.0 / 16.0;
 
     private final String dishId;
+    /** Khung theo hướng; chỉ số = drop * 4 + bites. */
+    private final Map<Direction, VoxelShape[]> shapeCache = new EnumMap<>(Direction.class);
 
     public FoodDatBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes, String blockId) {
         super(props, shapes);
         this.dishId = blockId.substring(0, blockId.length() - 4);
         this.registerDefaultState(this.defaultBlockState().setValue(BITES, 0).setValue(DROP, 0));
+        for (Map.Entry<Direction, VoxelShape> e : shapes.entrySet()) {
+            shapeCache.put(e.getKey(), buildShapes(e.getValue()));
+        }
+    }
+
+    /** Thu nhỏ khung theo số phần đã ăn (đứng giữa, thấp dần tới mặt đĩa) rồi hạ theo DROP. */
+    private static VoxelShape[] buildShapes(VoxelShape base) {
+        AABB b = base.bounds();
+        double cx = (b.minX + b.maxX) / 2.0;
+        double cz = (b.minZ + b.maxZ) / 2.0;
+        double hx = (b.maxX - b.minX) / 2.0;
+        double hz = (b.maxZ - b.minZ) / 2.0;
+        double plateTop = Math.min(b.maxY, b.minY + PLATE_H);
+        VoxelShape[] out = new VoxelShape[16];
+        for (int drop = 0; drop < 4; drop++) {
+            double dy = DROP_PX[drop] / 16.0;
+            for (int bites = 0; bites < 4; bites++) {
+                double left = (3 - bites) / 3.0;
+                double wide = bites >= 3 ? 1.0 : 1.0 - 0.12 * bites;
+                double top = plateTop + (b.maxY - plateTop) * left;
+                out[drop * 4 + bites] = Shapes.box(cx - hx * wide, b.minY - dy, cz - hz * wide,
+                        cx + hx * wide, top - dy, cz + hz * wide);
+            }
+        }
+        return out;
     }
 
     /** Khối xxx_dat là món ăn (không tính nồi đất noi_dat và cờ co_dat). */
@@ -49,13 +101,28 @@ public class FoodDatBlock extends DecorBlock {
         return decorId.endsWith("_dat") && !decorId.equals("noi_dat") && !decorId.equals("co_dat");
     }
 
-    private static ItemData.Def def(String id) {
-        if (DEFS.isEmpty()) {
-            for (ItemData.Def d : ItemData.LIST) {
-                DEFS.put(d.id(), d);
-            }
+    String dishId() {
+        return dishId;
+    }
+
+    /** Độ hạ thấp món theo mặt bên dưới (0..3); -1 nếu không phải mặt bàn. */
+    static int dropFor(BlockState s) {
+        Block b = s.getBlock();
+        if (b == DecorBlocks.BLOCKS.get("ban_go") || b == DecorBlocks.BLOCKS.get("ban_tre")) {
+            return 0;
         }
-        return DEFS.get(id);
+        if (b == DecorBlocks.BLOCKS.get("ban_tra") || b == DecorBlocks.BLOCKS.get("phan_go")
+                || b == DecorBlocks.BLOCKS.get("choung_tre")) {
+            return 1;
+        }
+        if (b == DecorBlocks.BLOCKS.get("mam_com")) {
+            return 2;
+        }
+        if (b instanceof SlabBlock && s.hasProperty(BlockStateProperties.SLAB_TYPE)
+                && s.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.BOTTOM) {
+            return 3;
+        }
+        return -1;
     }
 
     @Override
@@ -64,11 +131,91 @@ public class FoodDatBlock extends DecorBlock {
         builder.add(BITES, DROP);
     }
 
+    /** Đặt cái bày sẵn lên mặt bàn thấp thì tự hạ xuống cho khít, không để món lơ lửng. */
+    @Override
+    public BlockState getStateForPlacement(BlockPlaceContext ctx) {
+        BlockState st = super.getStateForPlacement(ctx);
+        BlockPos at = ctx.getClickedPos();
+        int drop = dropFor(ctx.getLevel().getBlockState(at.below()));
+        return st.setValue(DROP, Math.max(0, drop));
+    }
+
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        VoxelShape s = super.getShape(state, level, pos, ctx);
-        int d = state.getValue(DROP);
-        return d == 0 ? s : s.move(0.0, -DROP_PX[d] / 16.0, 0.0);
+        return shapeCache.get(state.getValue(FACING))[state.getValue(DROP) * 4 + state.getValue(BITES)];
+    }
+
+    // ---- vật lý: cần có mặt bàn bên dưới ----
+
+    @Override
+    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
+        BlockPos below = pos.below();
+        BlockState b = level.getBlockState(below);
+        return !b.isAir() && b.getFluidState().isEmpty() && !b.getCollisionShape(level, below).isEmpty();
+    }
+
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, Orientation orientation,
+                                   boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, block, orientation, movedByPiston);
+        if (level instanceof ServerLevel sl && !state.canSurvive(sl, pos)) {
+            collapse(sl, pos, state);
+        }
+    }
+
+    /** Mất mặt bàn: còn nguyên thì rơi thành vật phẩm, ăn dở thì vỡ vụn và rơi lại cái bát. */
+    private void collapse(ServerLevel sl, BlockPos pos, BlockState state) {
+        if (state.getValue(BITES) == 0) {
+            sl.destroyBlock(pos, true);
+            return;
+        }
+        double y = pos.getY() + 0.25 - DROP_PX[state.getValue(DROP)] / 16.0;
+        Fx.particles(sl, new ItemParticleOption(ParticleTypes.ITEM, this.asItem()), pos.getX() + 0.5, y, pos.getZ() + 0.5, 8, 0.15, 0.05);
+        FeastFoodProperties f = FeastFoodProperties.of(dishId);
+        Block.popResource(sl, pos, new ItemStack(f.containerItem().get()));
+        sl.destroyBlock(pos, false);
+    }
+
+    // ---- tương tác ----
+
+    static boolean isChopsticks(ItemStack s) {
+        Block b = DecorBlocks.BLOCKS.get("bat_dua");
+        return b != null && !s.isEmpty() && s.getItem() == b.asItem();
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                          InteractionHand hand, BlockHitResult hit) {
+        if (stack.getItem() instanceof DishItem) {
+            return InteractionResult.PASS;
+        }
+        if (stack.is(KNIVES) && state.getValue(BITES) < 3) {
+            return slice(stack, state, level, pos, player, hand);
+        }
+        return InteractionResult.TRY_WITH_EMPTY_HAND;
+    }
+
+    /** Nhánh 1: dao cắt một phần ra miếng mang đi. */
+    private InteractionResult slice(ItemStack knife, BlockState state, Level level, BlockPos pos, Player player,
+                                    InteractionHand hand) {
+        FeastFoodProperties f = FeastFoodProperties.of(dishId);
+        if (f.sliceItem() == null) {
+            Fx.bar(player, "Món này không cắt miếng được, chuột phải để ăn", ChatFormatting.GRAY);
+            return InteractionResult.SUCCESS_SERVER;
+        }
+        if (!(level instanceof ServerLevel sl)) {
+            return InteractionResult.SUCCESS;
+        }
+        Item slice = f.sliceItem().get();
+        if (slice == null) {
+            return InteractionResult.TRY_WITH_EMPTY_HAND;
+        }
+        sl.setBlock(pos, state.setValue(BITES, state.getValue(BITES) + 1), 3);
+        knife.hurtAndBreak(1, player, hand);
+        Fx.sound(sl, pos, SoundEvents.SHEEP_SHEAR, 0.8f, 1.2f);
+        Block.popResource(sl, pos, new ItemStack(slice));
+        Fx.bar(player, "Bạn cắt một miếng mang đi", ChatFormatting.YELLOW);
+        return InteractionResult.SUCCESS_SERVER;
     }
 
     @Override
@@ -77,27 +224,87 @@ public class FoodDatBlock extends DecorBlock {
             return InteractionResult.SUCCESS;
         }
         int bites = state.getValue(BITES);
+        FeastFoodProperties f = FeastFoodProperties.of(dishId);
         if (bites >= 3) {
+            // nhánh 3: dọn bàn, Shift + chuột phải thu bát về túi
+            if (!sp.isSecondaryUseActive()) {
+                Fx.bar(sp, "Đĩa đã trống · Shift + chuột phải để thu bát", ChatFormatting.GRAY);
+                return InteractionResult.SUCCESS_SERVER;
+            }
             sl.removeBlock(pos, false);
             Fx.sound(sl, pos, SoundEvents.WOOD_PLACE, 0.6f, 1.0f);
+            LiXiItem.give(sp, new ItemStack(f.containerItem().get()));
             Fx.bar(sp, "Bạn đã dọn đĩa trống", ChatFormatting.GRAY);
             return InteractionResult.SUCCESS_SERVER;
         }
-        ItemData.Def d = def(dishId);
-        int nutrition = d != null && d.nutrition() >= 0 ? d.nutrition() : 8;
-        int part = Math.max(2, (nutrition + 2) / 3);
-        sp.addEffect(new MobEffectInstance(MobEffects.SATURATION, part, 0, false, false));
-        if (d != null && !d.effects().isEmpty()) {
-            ViItems.applyEffects(sp, d.effects());
+        // nhánh 2: thưởng thức tại bàn
+        if (!sp.canEat(f.alwaysEdible())) {
+            Fx.bar(sp, "Bạn đang no, ăn thêm không nổi", ChatFormatting.GRAY);
+            return InteractionResult.SUCCESS_SERVER;
+        }
+        boolean chop = isChopsticks(sp.getMainHandItem()) || isChopsticks(sp.getOffhandItem());
+        float mult = chop ? 1.25f : 1.0f;
+        sp.addEffect(new MobEffectInstance(MobEffects.SATURATION, Math.max(2, Math.round(f.nutritionPerServing() * mult)), 0, false, false));
+        for (FeastFoodProperties.Eff e : f.effects()) {
+            if (sl.getRandom().nextFloat() < e.chance()) {
+                MobEffectInstance i = e.effect().get();
+                sp.addEffect(new MobEffectInstance(i.getEffect(), Math.round(i.getDuration() * mult), i.getAmplifier()));
+            }
         }
         Candy.extra(sp, dishId);
+        ItemData.Def d = null;
+        for (ItemData.Def x : ItemData.LIST) {
+            if (x.id().equals(dishId)) {
+                d = x;
+                break;
+            }
+        }
         boolean drink = d != null && d.anim().equals("drink");
         Fx.sound(sl, pos, drink ? SoundEvents.GENERIC_DRINK : SoundEvents.GENERIC_EAT, 0.9f, 1.0f);
-        Fx.particles(sl, ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 3, 0.2, 0.0);
-        sl.setBlock(pos, state.setValue(BITES, bites + 1), 3);
-        Fx.bar(sp, bites + 1 >= 3 ? "Bạn ăn hết món · chuột phải để dọn đĩa" : "Bạn ăn một phần (" + (bites + 1) + "/3)",
-                ChatFormatting.YELLOW);
+        if (chop) {
+            Fx.sound(sl, pos, SoundEvents.WOOD_PLACE, 0.5f, 1.8f);
+        }
+        double y = pos.getY() + 0.25 - DROP_PX[state.getValue(DROP)] / 16.0;
+        Fx.particles(sl, new ItemParticleOption(ParticleTypes.ITEM, this.asItem()), pos.getX() + 0.5, y, pos.getZ() + 0.5,
+                6 + sl.getRandom().nextInt(3), 0.12, 0.04);
+        Fx.particles(sl, ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, y + 0.35, pos.getZ() + 0.5, 3, 0.2, 0.0);
+        BlockState next = state.setValue(BITES, bites + 1);
+        sl.setBlock(pos, next, 3);
+        Fx.bar(sp, bites + 1 >= 3 ? "Bạn ăn hết món · Shift + chuột phải để thu bát"
+                : "Bạn ăn một phần (" + (bites + 1) + "/3)" + (chop ? " bằng bát đũa" : ""), ChatFormatting.YELLOW);
         Banquet.record(sp, dishId);
+        feastSynergy(sl, sp, pos);
         return InteractionResult.SUCCESS_SERVER;
+    }
+
+    // ---- cộng hưởng mâm cỗ: chỉ quét đúng một lần lúc người chơi cắn miếng ăn ----
+
+    private static void feastSynergy(ServerLevel level, ServerPlayer sp, BlockPos center) {
+        if (!Seats.isSeated(sp)) {
+            return;
+        }
+        Set<String> dishes = new HashSet<>();
+        BlockPos.betweenClosedStream(center.offset(-3, -1, -3), center.offset(3, 1, 3)).forEach(p -> {
+            BlockState s = level.getBlockState(p);
+            if (s.getBlock() instanceof FoodDatBlock fb && s.getValue(BITES) < 3) {
+                dishes.add(fb.dishId);
+            }
+        });
+        if (dishes.size() < 4 || !Cooldowns.use(level, sp, "mam_co", 60)) {
+            return;
+        }
+        sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 600, 0));
+        sp.addEffect(new MobEffectInstance(MobEffects.LUCK, 3600, 0));
+        sp.addEffect(new MobEffectInstance(MobEffects.SATURATION, 100, 0));
+        double cx = center.getX() + 0.5;
+        double cz = center.getZ() + 0.5;
+        for (int i = 0; i < 16; i++) {
+            double a = Math.PI * 2.0 * i / 16.0;
+            double x = cx + Math.cos(a) * 2.0;
+            double z = cz + Math.sin(a) * 2.0;
+            Fx.particles(level, ParticleTypes.HAPPY_VILLAGER, x, center.getY() + 0.8, z, 1, 0.05, 0.0);
+            Fx.particles(level, ParticleTypes.WAX_ON, x, center.getY() + 0.5, z, 1, 0.1, 0.0);
+        }
+        Fx.say(sp, "Mâm Cỗ Sum Vầy! Ngồi quanh mâm đủ " + dishes.size() + " món: hồi máu, may mắn và no bụng.", ChatFormatting.GOLD);
     }
 }

@@ -24,6 +24,12 @@ final class Seats {
 
     private Seats() {}
 
+    /** Người này đang ngồi trên một chỗ ngồi của mod (ghế, ghế đẩu, chõng, võng...). */
+    static boolean isSeated(Entity rider) {
+        Entity v = rider.getVehicle();
+        return v != null && v.entityTags().contains(TAG);
+    }
+
     static boolean occupied(ServerLevel level, Vec3 at) {
         AABB box = new AABB(at.x - 0.3, at.y - 0.3, at.z - 0.3, at.x + 0.3, at.y + 0.3, at.z + 0.3);
         return !level.getEntities((Entity) null, box, e -> e.entityTags().contains(TAG)).isEmpty();

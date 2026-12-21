@@ -312,9 +312,13 @@ final class VnCommands {
             case "fish2" -> new ItemStack(Items.COD, 2);
             case "rawpho" -> ViItems.stack("pho_song", 3);
             case "rawsuong" -> ViItems.stack("suong_sao_song", 1);
+            case "knife" -> new ItemStack(Items.IRON_SWORD);
+            case "chopsticks" -> new ItemStack(DecorBlocks.BLOCKS.get("bat_dua").asItem());
             default -> ItemStack.EMPTY;
         };
         fp.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        fp.setShiftKeyDown(mode.equals("shift"));
+        fp.getFoodData().setFoodLevel(10);
         BlockState state = level.getBlockState(pos);
         if (!(state.getBlock() instanceof DecorBlock b)) {
             return 0;

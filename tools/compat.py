@@ -112,7 +112,7 @@ def gen_tags():
     tag('la', ['minecraft:lily_pad'], [FD + 'cabbage_leaf'])
     tag('soi', ['minecraft:wheat'], [FD + 'raw_pasta', KC + 'raw_noodles'])
     tag('sua', ['minecraft:milk_bucket'], [FD + 'milk_bottle', '#c:drinks/milk'])
-    tag('dao', [], ['#' + FD + 'tools/knives', '#' + KC + 'kitchen_knife', '#c:tools/knife'])
+    tag('dao', [], ['#' + FD + 'tools/knives', '#' + KC + 'kitchen_knife', '#c:tools/knife', '#minecraft:swords'])
     tag('gung', ['minecraft:carrot'], [])
 
 

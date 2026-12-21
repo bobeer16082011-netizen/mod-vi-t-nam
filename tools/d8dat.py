@@ -6,7 +6,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'ma
 BLOCK = os.path.join(ROOT, 'assets', 'vn4', 'models', 'block')
 STATES = os.path.join(ROOT, 'assets', 'vn4', 'blockstates')
 LOOT = os.path.join(ROOT, 'data', 'vn4', 'loot_table', 'blocks')
-DROP_PX = [0.0, 5.3, 10.5]
+DROP_PX = [0.0, 5.3, 10.5, 8.0]
 SKIP = {'noi_dat', 'co_dat'}
 BASE = {'gom', 'xanh', 'xanh_vien', 'kinh', 'sanh', 'sanh_toi', 'sanh_dai', 'noidat', 'noidat_d', 'noidat_vien',
         'khay_do', 'la_than', 'khaygo', 'lachuoi', 'nhom', 'nhom_toi', 'de_a', 'de_b'}
@@ -66,7 +66,7 @@ def main():
         if base in SKIP:
             continue
         model = json.load(open(path, encoding='utf-8'))
-        for d in range(3):
+        for d in range(4):
             for b in range(4):
                 if d == 0 and b == 0:
                     continue
@@ -76,7 +76,7 @@ def main():
                 dump(os.path.join(BLOCK, name(base, d, b) + '.json'), m)
                 n += 1
         variants = {}
-        for d in range(3):
+        for d in range(4):
             for b in range(4):
                 for i, f in enumerate(['north', 'east', 'south', 'west']):
                     v = {'model': 'vn4:block/' + name(base, d, b)}

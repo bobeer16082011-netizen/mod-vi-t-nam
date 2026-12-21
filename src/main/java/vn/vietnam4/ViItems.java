@@ -92,7 +92,7 @@ public final class ViItems {
                         List.of(new FireworkExplosion(FireworkExplosion.Shape.LARGE_BALL,
                                 IntList.of(16711680, 16766720), IntList.of(16766720), true, true)))));
                 case "lixi" -> new LiXiItem(p);
-                default -> d.nutrition() >= 0 && FoodDatBlock.isDish(d.id() + "_dat") ? new DishItem(p, d.id()) : new Item(p);
+                default -> d.nutrition() >= 0 && !d.id().endsWith("_mieng") && FoodDatBlock.isDish(d.id() + "_dat") ? new DishItem(p, d.id()) : new Item(p);
             };
             Registry.register(BuiltInRegistries.ITEM, id, item);
             ITEMS.add(item);

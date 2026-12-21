@@ -132,11 +132,26 @@ jobs:
               "execute store result score #r t run vn4test use 0 101 20 none" \
               "execute if block 0 101 20 vn4:pho_dat[bites=3] run say TEST_DISH_BITE3_OK" \
               "execute store result score #r t run vn4test use 0 101 20 none" \
+              "execute if block 0 101 20 vn4:pho_dat[bites=3] run say TEST_FEAST_PLATE_KEPT_OK" \
+              "execute store result score #r t run vn4test use 0 101 20 shift" \
               "execute if block 0 101 20 minecraft:air run say TEST_DISH_CLEAR_OK" \
               "execute store result score #r t run vn4test dish 4 100 20 banh_chung" \
               "execute if score #r t matches 2 if block 4 101 20 vn4:banh_chung_dat[drop=1,bites=0] run say TEST_DISH_TEA_OK" \
               "execute store result score #r t run vn4test dish 8 100 20 gio_cha" \
               "execute if score #r t matches 3 if block 8 101 20 vn4:gio_cha_dat[drop=2] run say TEST_DISH_MAMCOM_OK" \
+              "execute store result score #r t run vn4test use 4 101 20 knife" \
+              "execute if score #r t matches 1 if block 4 101 20 vn4:banh_chung_dat[bites=1] run say TEST_FEAST_SLICE_OK" \
+              "execute store result score #r t run vn4test use 8 101 20 chopsticks" \
+              "execute if score #r t matches 1 if block 8 101 20 vn4:gio_cha_dat[bites=1] run say TEST_FEAST_CHOP_OK" \
+              "setblock 4 100 20 minecraft:air destroy" \
+              "execute if block 4 101 20 minecraft:air run say TEST_FEAST_CRUMBLE_OK" \
+              "execute store result score #r t run vn4test dish 0 100 20 banh_flan" \
+              "execute if score #r t matches 1 if block 0 101 20 vn4:banh_flan_dat[bites=0] run say TEST_FEAST_REPLACE_OK" \
+              "setblock 0 100 20 minecraft:air destroy" \
+              "execute if block 0 101 20 minecraft:air run say TEST_FEAST_DROP_OK" \
+              "setblock 12 100 20 minecraft:stone_slab[type=bottom]" \
+              "execute store result score #r t run vn4test dish 12 100 20 banh_mi" \
+              "execute if score #r t matches 4 if block 12 101 20 vn4:banh_mi_dat[drop=3] run say TEST_FEAST_SLAB_OK" \
               "execute store result score #r t run vn4test dish 2 100 20 ca_kho" \
               "execute if score #r t matches 0 run say TEST_DISH_NOTFOOD_OK" \
               "setblock 0 100 24 vn4:choung_tre[facing=north]" \

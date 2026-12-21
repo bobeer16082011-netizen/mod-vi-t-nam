@@ -29,21 +29,6 @@ public class DishItem extends Item {
         this.dishId = dishId;
     }
 
-    /** Độ hạ thấp món theo loại bàn (0, 1, 2); -1 nếu không phải bàn. */
-    private static int tableDrop(BlockState s) {
-        Block b = s.getBlock();
-        if (b == DecorBlocks.BLOCKS.get("ban_go") || b == DecorBlocks.BLOCKS.get("ban_tre")) {
-            return 0;
-        }
-        if (b == DecorBlocks.BLOCKS.get("ban_tra")) {
-            return 1;
-        }
-        if (b == DecorBlocks.BLOCKS.get("mam_com")) {
-            return 2;
-        }
-        return -1;
-    }
-
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
         if (ctx.getClickedFace() != Direction.UP) {
@@ -51,7 +36,7 @@ public class DishItem extends Item {
         }
         Level level = ctx.getLevel();
         BlockPos below = ctx.getClickedPos();
-        int drop = tableDrop(level.getBlockState(below));
+        int drop = FoodDatBlock.dropFor(level.getBlockState(below));
         if (drop < 0) {
             if (!ctx.isSecondaryUseActive()) {
                 return InteractionResult.PASS;

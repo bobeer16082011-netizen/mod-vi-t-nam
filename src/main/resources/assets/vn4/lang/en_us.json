@@ -152,5 +152,13 @@
  "item.vn4.mut_sen": "Mứt sen",
  "block.vn4.mut_sen_dat": "Mứt sen (bày)",
  "item.vn4.banh_com": "Bánh cốm",
- "block.vn4.banh_com_dat": "Bánh cốm (bày)"
+ "block.vn4.banh_com_dat": "Bánh cốm (bày)",
+ "item.vn4.banh_chung_mieng": "Slice of Bánh chưng",
+ "item.vn4.banh_tro_mieng": "Slice of Bánh tro",
+ "item.vn4.banh_trung_thu_mieng": "Slice of Bánh Trung Thu",
+ "item.vn4.gio_cha_mieng": "Slice of Giò chả",
+ "item.vn4.thit_dong_mieng": "Slice of Thịt đông",
+ "item.vn4.banh_flan_mieng": "Slice of Bánh flan",
+ "item.vn4.banh_day_mieng": "Slice of Bánh dày giò",
+ "item.vn4.banh_mi_mieng": "Slice of Bánh mì"
 }
