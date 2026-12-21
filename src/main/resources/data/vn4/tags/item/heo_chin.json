@@ -13,6 +13,10 @@
     {
       "id": "farmersdelight:smoked_ham",
       "required": false
+    },
+    {
+      "id": "#c:foods/cooked_pork",
+      "required": false
     }
   ]
 }

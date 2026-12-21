@@ -9,6 +9,14 @@
     {
       "id": "farmersdelight:bacon",
       "required": false
+    },
+    {
+      "id": "farmersdelight:ham",
+      "required": false
+    },
+    {
+      "id": "#c:foods/raw_pork",
+      "required": false
     }
   ]
 }

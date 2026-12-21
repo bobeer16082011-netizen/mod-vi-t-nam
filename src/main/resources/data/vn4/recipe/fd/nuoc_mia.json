@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "farmersdelight"
+      ]
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "cookingtime": 160,
+  "experience": 1.0,
+  "ingredients": [
+    "vn4:nuoc_mia_song"
+  ],
+  "recipe_book_tab": "drinks",
+  "result": {
+    "id": "vn4:nuoc_mia"
+  }
+}

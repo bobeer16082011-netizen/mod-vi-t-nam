@@ -115,7 +115,8 @@ public class PotBlock extends DecorBlock {
             stack.shrink(n);
         }
         begin(level, pos, state, d, n);
-        Fx.say(player, "Bạn cho " + n + " phần " + d.name() + " vào nồi, chín sau " + d.secs() + " giây.", ChatFormatting.YELLOW);
+        Fx.say(player, "Bạn cho " + n + " phần " + d.name() + " vào nồi, chín sau " + Heat.secs(level, pos, d) + " giây"
+                + (Heat.under(level, pos) ? " (có lửa bên dưới nên nhanh gấp đôi)." : "."), ChatFormatting.YELLOW);
     }
 
     @Override
@@ -173,14 +174,14 @@ public class PotBlock extends DecorBlock {
     /** Bắt đầu nấu một món ở nồi này. */
     static void begin(ServerLevel level, BlockPos pos, BlockState state, Dishes.Dish d, int n) {
         level.setBlock(pos, state.setValue(DISH, d.idx()).setValue(READY, false).setValue(PORTIONS, n), 3);
-        level.scheduleTick(pos, state.getBlock(), d.secs() * 20);
+        level.scheduleTick(pos, state.getBlock(), Heat.secs(level, pos, d) * 20);
         Fx.sound(level, pos, SoundEvents.BREWING_STAND_BREW, 1.0f, 1.0f);
         Fx.particles(level, ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 8, 0.2, 0.02);
     }
 
     private void startKho(ServerLevel level, BlockPos pos, BlockState state, Player p) {
         begin(level, pos, state, Dishes.byId("ca_kho"), 1);
-        Fx.say(p, "Bạn bỏ 1 con cá vào Nồi đất để kho Cá kho tộ, chín sau 10 giây.", ChatFormatting.YELLOW);
+        Fx.say(p, "Bạn bỏ 1 con cá vào Nồi đất để kho Cá kho tộ, chín sau " + Heat.secs(level, pos, Dishes.byId("ca_kho")) + " giây.", ChatFormatting.YELLOW);
     }
 
     private void toHotpot(ServerLevel level, BlockPos pos, BlockState state, Player p) {

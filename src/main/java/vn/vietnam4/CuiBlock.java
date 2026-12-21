@@ -20,6 +20,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -28,26 +30,34 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Bó củi: cầm bật lửa hoặc cục lửa chuột phải để nhóm lửa. Cháy 150 giây (sáng mức 13),
  * 10 giây cuối báo "Lửa sắp tàn", rồi thành tro; nhóm lại được.
  * STATE: 0 củi mới, 1 đang cháy, 3 sắp tàn (vẫn cháy), 2 tro.
+ * LIT (thuộc tính chuẩn như bếp lò, lửa trại) = đang cháy: nồi Farmer's Delight / Kaleidoscope Cookery
+ * đặt lên trên đọc thuộc tính này để biết có nhiệt hay không.
  */
 public class CuiBlock extends DecorBlock {
     public static final IntegerProperty STATE = IntegerProperty.create("state", 0, 3);
+    public static final BooleanProperty LIT = BlockStateProperties.LIT;
     private static final int BURN_TICKS = 3000;
     private static final int WARN_TICKS = 200;
 
     public CuiBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes) {
         super(props, shapes);
-        this.registerDefaultState(this.defaultBlockState().setValue(STATE, 0));
+        this.registerDefaultState(this.defaultBlockState().setValue(STATE, 0).setValue(LIT, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(STATE);
+        builder.add(STATE, LIT);
     }
 
     static boolean burning(BlockState s) {
         int v = s.getValue(STATE);
         return v == 1 || v == 3;
+    }
+
+    /** Đổi STATE và giữ LIT khớp với việc đang cháy. */
+    static BlockState withState(BlockState s, int v) {
+        return s.setValue(STATE, v).setValue(LIT, v == 1 || v == 3);
     }
 
     @Override
@@ -65,7 +75,7 @@ public class CuiBlock extends DecorBlock {
             Fx.bar(player, "Củi đang cháy rồi", ChatFormatting.GRAY);
             return InteractionResult.SUCCESS_SERVER;
         }
-        sl.setBlock(pos, state.setValue(STATE, 1), 3);
+        sl.setBlock(pos, withState(state, 1), 3);
         sl.scheduleTick(pos, this, BURN_TICKS - WARN_TICKS);
         if (flint) {
             stack.hurtAndBreak(1, player, hand);
@@ -109,7 +119,7 @@ public class CuiBlock extends DecorBlock {
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         int v = state.getValue(STATE);
         if (v == 1) {
-            level.setBlock(pos, state.setValue(STATE, 3), 3);
+            level.setBlock(pos, withState(state, 3), 3);
             level.scheduleTick(pos, this, WARN_TICKS);
             for (Player p : level.players()) {
                 if (p.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) <= 100.0) {
@@ -117,7 +127,7 @@ public class CuiBlock extends DecorBlock {
                 }
             }
         } else if (v == 3) {
-            level.setBlock(pos, state.setValue(STATE, 2), 3);
+            level.setBlock(pos, withState(state, 2), 3);
             Fx.sound(level, pos, SoundEvents.FIRE_EXTINGUISH, 0.8f, 1.0f);
             Fx.particles(level, ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 12, 0.2, 0.02);
         }

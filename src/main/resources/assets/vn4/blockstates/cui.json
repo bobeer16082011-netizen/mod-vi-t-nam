@@ -1,36 +1,36 @@
 {
  "variants": {
-  "facing=north,state=0": {
+  "facing=north,lit=false,state=0": {
    "model": "vn4:block/cui"
   },
-  "facing=east,state=0": {
+  "facing=east,lit=false,state=0": {
    "model": "vn4:block/cui",
    "y": 90
   },
-  "facing=south,state=0": {
+  "facing=south,lit=false,state=0": {
    "model": "vn4:block/cui",
    "y": 180
   },
-  "facing=west,state=0": {
+  "facing=west,lit=false,state=0": {
    "model": "vn4:block/cui",
    "y": 270
   },
-  "facing=north,state=2": {
+  "facing=north,lit=false,state=2": {
    "model": "vn4:block/cui_tan"
   },
-  "facing=east,state=2": {
+  "facing=east,lit=false,state=2": {
    "model": "vn4:block/cui_tan",
    "y": 90
   },
-  "facing=south,state=2": {
+  "facing=south,lit=false,state=2": {
    "model": "vn4:block/cui_tan",
    "y": 180
   },
-  "facing=west,state=2": {
+  "facing=west,lit=false,state=2": {
    "model": "vn4:block/cui_tan",
    "y": 270
   },
-  "facing=north,state=1": [
+  "facing=north,lit=true,state=1": [
    {
     "model": "vn4:block/cui_chay"
    },
@@ -38,7 +38,7 @@
     "model": "vn4:block/cui_chay2"
    }
   ],
-  "facing=north,state=3": [
+  "facing=north,lit=true,state=3": [
    {
     "model": "vn4:block/cui_chay"
    },
@@ -46,7 +46,7 @@
     "model": "vn4:block/cui_chay2"
    }
   ],
-  "facing=east,state=1": [
+  "facing=east,lit=true,state=1": [
    {
     "model": "vn4:block/cui_chay",
     "y": 90
@@ -56,7 +56,7 @@
     "y": 90
    }
   ],
-  "facing=east,state=3": [
+  "facing=east,lit=true,state=3": [
    {
     "model": "vn4:block/cui_chay",
     "y": 90
@@ -66,7 +66,7 @@
     "y": 90
    }
   ],
-  "facing=south,state=1": [
+  "facing=south,lit=true,state=1": [
    {
     "model": "vn4:block/cui_chay",
     "y": 180
@@ -76,7 +76,7 @@
     "y": 180
    }
   ],
-  "facing=south,state=3": [
+  "facing=south,lit=true,state=3": [
    {
     "model": "vn4:block/cui_chay",
     "y": 180
@@ -86,7 +86,7 @@
     "y": 180
    }
   ],
-  "facing=west,state=1": [
+  "facing=west,lit=true,state=1": [
    {
     "model": "vn4:block/cui_chay",
     "y": 270
@@ -96,7 +96,7 @@
     "y": 270
    }
   ],
-  "facing=west,state=3": [
+  "facing=west,lit=true,state=3": [
    {
     "model": "vn4:block/cui_chay",
     "y": 270

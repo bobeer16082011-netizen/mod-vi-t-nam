@@ -42,8 +42,8 @@ RECIPES = {
 # Tag nguyen lieu: ten -> (cac id co san, cac id mod khac required=false)
 TAGS = {
     'duong': (['minecraft:sugar'], []),
-    'sua': (['minecraft:milk_bucket'], []),
-    'gung': (['minecraft:carrot'], ['kaleidoscope_cookery:ginger']),
+    'sua': (['minecraft:milk_bucket'], ['farmersdelight:milk_bottle', '#c:drinks/milk']),
+    'gung': (['minecraft:carrot'], []),
     'bi_dao': (['minecraft:pumpkin'], ['farmersdelight:pumpkin_slice']),
     'hat_sen': (['minecraft:pumpkin_seeds'], []),
 }

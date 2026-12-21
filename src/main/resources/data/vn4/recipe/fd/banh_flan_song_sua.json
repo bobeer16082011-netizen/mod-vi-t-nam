@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "farmersdelight"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:egg",
+    "minecraft:egg",
+    "#vn4:sua",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "vn4:banh_flan_song",
+    "count": 4
+  }
+}

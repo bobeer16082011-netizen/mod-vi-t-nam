@@ -1,0 +1,20 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "farmersdelight"
+      ]
+    }
+  ],
+  "type": "farmersdelight:cooking",
+  "cookingtime": 600,
+  "experience": 1.0,
+  "ingredients": [
+    "vn4:banh_chung_song"
+  ],
+  "recipe_book_tab": "meals",
+  "result": {
+    "id": "vn4:banh_chung"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "kaleidoscope_cookery"
+      ]
+    }
+  ],
+  "type": "kaleidoscope_cookery:pot",
+  "ingredients": [
+    "vn4:com_tam_song"
+  ],
+  "result": {
+    "count": 1,
+    "id": "vn4:com_tam"
+  }
+}

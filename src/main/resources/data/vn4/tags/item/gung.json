@@ -1,10 +1,6 @@
 {
   "replace": false,
   "values": [
-    "minecraft:carrot",
-    {
-      "id": "kaleidoscope_cookery:ginger",
-      "required": false
-    }
+    "minecraft:carrot"
   ]
 }
