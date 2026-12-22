@@ -49,7 +49,12 @@ def check_model(ref, seen=None):
             tp = tex_path(v)
             if tp and not os.path.exists(tp):
                 errs.append(f"thieu texture {v} (mo hinh {ref})")
+    kinds = {v.split(":")[-1].split("/")[0] for v in texs.values() if not v.startswith("#")}
+    if ref.split(":")[-1].startswith("item/") and {"block", "item"} <= kinds:
+        errs.append(f"tron atlas block/ va item/ trong mo hinh {ref}")
     for e in m.get("elements", []):
+        if not e.get("faces"):
+            errs.append(f"khoi khong co mat nao (ca mo hinh se tim-den) {ref}")
         for fn, f in e.get("faces", {}).items():
             t = f.get("texture", "")
             if t.startswith("#") and t[1:] not in texs:
@@ -90,6 +95,13 @@ for f in sorted(os.listdir(os.path.join(A, "items"))):
     if d:
         walk_models(d)
 
+# moi tep mo hinh, ke ca tep chua duoc tham chieu
+for root, _, files in os.walk(os.path.join(A, "models")):
+    for f in files:
+        rel = os.path.relpath(os.path.join(root, f), os.path.join(A, "models"))[:-5]
+        check_model("vn4:" + rel.replace(os.sep, "/"))
+for e in sorted(set(errs))[:20]:
+    print(e)
 print("loi:", len(errs))
 for e in errs[:60]:
     print(" ", e)

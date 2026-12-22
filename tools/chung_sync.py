@@ -65,7 +65,7 @@ def pot(rel):
     else:
         cakes, ties = [els[28], els[31]], [els[29], els[30], els[32], els[33]]
     assert len(cakes) == 2 and len(ties) == 4, rel
-    m['textures']['bc'] = 'vn4:block/m/banh_chung_dat'
+    m['textures']['bc'] = 'vn4:item/mix_banh_chung_dat' if rel.startswith('item/') else 'vn4:block/m/banh_chung_dat'
     for e in cakes:
         for face, fd in e['faces'].items():
             fd['uv'] = [0.0, 0.0, 4.25, 5.0] if face in ('up', 'down') else [4.25, 5.0, 8.5, 7.25]

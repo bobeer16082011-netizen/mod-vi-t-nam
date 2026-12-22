@@ -3,7 +3,7 @@
  "textures": {
   "particle": "vn4:item/noi_nau_xong_banh_chung",
   "p": "vn4:item/noi_nau_xong_banh_chung",
-  "bc": "vn4:block/m/banh_chung_dat"
+  "bc": "vn4:item/mix_banh_chung_dat"
  },
  "elements": [
   {

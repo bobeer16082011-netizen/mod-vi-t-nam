@@ -467,6 +467,7 @@ def stage(model, k, dish, ref=None):
         m['elements'] = stage_drink(m, ref, dish, k)
     else:
         m['elements'] = stage_remove(m, ref, k, dish)
+    m['elements'] = [e for e in m['elements'] if e.get('faces')]
     return m
 
 

@@ -58,7 +58,7 @@ def chain(i, scale, suffix, full):
 def item_def(i, secs):
     scale = round(1.0 / (secs * 20.0), 6)
     return {"model": {"type": "minecraft:select", "property": "minecraft:display_context",
-                      "cases": [{"when": "gui", "model": chain(i, scale, '_2d', 'vn4:item/%s_2d' % i)}],
+                      "cases": [{"when": ["gui", "ground", "fixed"], "model": chain(i, scale, '_2d', 'vn4:item/%s_2d' % i)}],
                       "fallback": chain(i, scale, '', 'vn4:item/' + i)}}
 
 
