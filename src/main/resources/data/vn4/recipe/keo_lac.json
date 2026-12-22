@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#vn4:duong",
+  "#vn4:duong",
+  "minecraft:cocoa_beans",
+  "minecraft:wheat_seeds"
+ ],
+ "result": {
+  "id": "vn4:keo_lac",
+  "count": 3
+ }
+}

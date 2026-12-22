@@ -131,7 +131,17 @@
    "vn4:mut_sen",
    "vn4:mut_sen_dat",
    "vn4:banh_com",
-   "vn4:banh_com_dat"
+   "vn4:banh_com_dat",
+   "vn4:keo_lac",
+   "vn4:keo_lac_dat",
+   "vn4:keo_me_xung",
+   "vn4:keo_me_xung_dat",
+   "vn4:banh_dau_xanh",
+   "vn4:banh_dau_xanh_dat",
+   "vn4:hat_dua",
+   "vn4:hat_dua_dat",
+   "vn4:hat_huong_duong",
+   "vn4:hat_huong_duong_dat"
   ]
  }
 }

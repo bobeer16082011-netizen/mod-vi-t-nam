@@ -55,12 +55,7 @@ def add_defs(defs):
 
 
 def add_assets(defs):
-    for i in SLICEABLE:
-        sid = i + '_mieng'
-        jwrite(os.path.join(RES, 'assets/vn4/items/%s.json' % sid),
-               {"model": {"type": "minecraft:model", "model": "vn4:item/" + sid}})
-        jwrite(os.path.join(RES, 'assets/vn4/models/item/%s.json' % sid),
-               {"parent": "minecraft:item/generated", "textures": {"layer0": "vn4:item/icon/%s_b2" % i}})
+    # mo hinh, icon va animation cua mieng cat: tools/stage_items.py
     for f, pre in (('vi_vn.json', 'Miếng '), ('en_us.json', 'Slice of ')):
         p = os.path.join(RES, 'assets/vn4/lang', f)
         d = jread(p)

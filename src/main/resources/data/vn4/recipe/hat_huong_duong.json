@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:sunflower",
+  "minecraft:charcoal"
+ ],
+ "result": {
+  "id": "vn4:hat_huong_duong",
+  "count": 6
+ }
+}

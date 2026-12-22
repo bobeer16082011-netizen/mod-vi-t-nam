@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:keo_me_xung",
+  "minecraft:bowl"
+ ],
+ "result": {
+  "id": "vn4:keo_me_xung_dat",
+  "count": 1
+ }
+}

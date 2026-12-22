@@ -87,7 +87,12 @@ final class ItemData {
         new Def("thit_dong_mieng", "Miếng thịt đông", "GOLD", new String[]{"Cắt từ món bày trên bàn bằng dao", "Ăn ngay: chuột phải"}, 1, 3, 3.7f, false, 1.6f, "eat", "", false, 0, false, ""),
         new Def("banh_flan_mieng", "Miếng bánh flan", "YELLOW", new String[]{"Cắt từ món bày trên bàn bằng dao", "Ăn ngay: chuột phải"}, 1, 2, 2.7f, false, 1.6f, "eat", "", false, 0, false, ""),
         new Def("banh_day_mieng", "Miếng bánh dày giò", "AQUA", new String[]{"Cắt từ món bày trên bàn bằng dao", "Ăn ngay: chuột phải"}, 1, 4, 4.0f, false, 1.6f, "eat", "", false, 0, false, ""),
-        new Def("banh_mi_mieng", "Miếng bánh mì", "GOLD", new String[]{"Cắt từ món bày trên bàn bằng dao", "Ăn ngay: chuột phải"}, 1, 3, 3.3f, false, 1.6f, "eat", "", false, 0, false, "")
+        new Def("banh_mi_mieng", "Miếng bánh mì", "GOLD", new String[]{"Cắt từ món bày trên bàn bằng dao", "Ăn ngay: chuột phải"}, 1, 3, 3.3f, false, 1.6f, "eat", "", false, 0, false, ""),
+        new Def("keo_lac", "Kẹo lạc", "GOLD", new String[]{"Lạc rang đóng thanh giòn tan, thơm mùi mạch nha", "Ăn kèm trà nóng càng ngon"}, 1, 6, 5.0f, false, 1.6f, "eat", "", false, 0, false, ""),
+        new Def("keo_me_xung", "Kẹo mè xửng", "YELLOW", new String[]{"Đặc sản Huế dẻo thơm phủ mè", "Ăn khi trà nóng: combo kéo dài gấp đôi"}, 1, 4, 3.0f, false, 1.6f, "eat", "", false, 0, false, ""),
+        new Def("banh_dau_xanh", "Bánh đậu xanh", "YELLOW", new String[]{"Đậu xanh mịn tan trong miệng, đặc sản Hải Dương", "Ăn khi trà nóng: Đào nhanh (60 giây)"}, 1, 4, 3.0f, false, 1.6f, "eat", "", false, 0, false, ""),
+        new Def("hat_dua", "Hạt dưa", "RED", new String[]{"Cắn hạt dưa đỏ, câu chuyện ngày Tết thêm rôm rả", "Ăn rất nhanh"}, 1, 1, 0.5f, true, 0.5f, "eat", "", false, 0, false, ""),
+        new Def("hat_huong_duong", "Hạt hướng dương", "GRAY", new String[]{"Hạt hướng dương rang thơm", "Ăn rất nhanh"}, 1, 1, 0.5f, true, 0.5f, "eat", "", false, 0, false, "")
     };
 
     static final String[] RAW = {"banh_chung_song", "banh_cuon_song", "banh_day_song", "banh_flan_song", "banh_mi_song", "banh_tro_song", "banh_trung_thu_song", "banh_xeo_song", "bun_bo_hue_song", "bun_cha_song", "ca_phe_song", "cao_lau_song", "che_ba_mau_song", "com_tam_song", "com_xanh_song", "gio_cha_song", "goi_cuon_song", "khoai_nuong_song", "mut_tet_song", "nem_ran_song", "nuoc_mia_song", "pho_song", "ruou_nep_song", "suong_sao_song", "thit_dong_song", "xoi_song"};

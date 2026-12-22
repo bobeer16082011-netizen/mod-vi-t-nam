@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "#vn4:duong",
+  "minecraft:honey_bottle",
+  "minecraft:wheat_seeds",
+  "minecraft:wheat_seeds"
+ ],
+ "result": {
+  "id": "vn4:keo_me_xung",
+  "count": 3
+ }
+}

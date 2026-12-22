@@ -187,6 +187,18 @@ jobs:
               "execute if block 30 100 0 vn4:noi_lau[facing=south,portions=6] run say TEST_TO_LAU_OK" \
               "execute store result score #r t run vn4test use 30 100 0 none" \
               "execute if block 30 100 0 vn4:noi_lau[portions=5] run say TEST_LAU_EAT_OK" \
+              "setblock 8 100 28 vn4:ban_go[facing=north]" \
+              "execute store result score #r t run vn4test dish 8 100 28 keo_lac" \
+              "execute if score #r t matches 1 if block 8 101 28 vn4:keo_lac_dat[bites=0] run say TEST_L2_PLACE_OK" \
+              "execute store result score #r t run vn4test use 8 101 28 none" \
+              "execute if block 8 101 28 vn4:keo_lac_dat[bites=1] run say TEST_L2_BITE_OK" \
+              "setblock 10 100 28 vn4:ban_go[facing=north]" \
+              "setblock 10 101 28 vn4:hat_dua_dat[bites=3]" \
+              "execute if block 10 101 28 vn4:hat_dua_dat[bites=3] run say TEST_L2_SEED_OK" \
+              "give @a vn4:keo_me_xung" \
+              "give @a vn4:banh_dau_xanh" \
+              "give @a vn4:hat_huong_duong" \
+              "give @a vn4:banh_chung_mieng" \
               "setblock 0 100 4 vn4:ban_che_tao[facing=north]" \
               "setblock 2 100 4 vn4:cui[facing=north,state=0]" \
               "setblock 4 100 4 vn4:long_den[facing=north]" \

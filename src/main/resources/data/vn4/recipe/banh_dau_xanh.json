@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:dau_xanh",
+  "vn4:dau_xanh",
+  "#vn4:duong",
+  "minecraft:paper"
+ ],
+ "result": {
+  "id": "vn4:banh_dau_xanh",
+  "count": 4
+ }
+}

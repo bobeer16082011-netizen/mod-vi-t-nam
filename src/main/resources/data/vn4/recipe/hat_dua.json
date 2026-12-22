@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:melon_seeds",
+  "minecraft:melon_seeds",
+  "minecraft:charcoal"
+ ],
+ "result": {
+  "id": "vn4:hat_dua",
+  "count": 4
+ }
+}
