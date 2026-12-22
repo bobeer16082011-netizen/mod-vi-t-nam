@@ -100,7 +100,94 @@ def write_item(i, secs, full, stages):
     return imgs
 
 
+def turn(els):
+    """Quay 180 do quanh truc dung de mat cat huong ra truoc (thay duoc ruot banh tren icon)."""
+    swap = {'north': 'south', 'south': 'north', 'east': 'west', 'west': 'east'}
+    for e in els:
+        f, t = e['from'], e['to']
+        e['from'], e['to'] = [eat.r4(16 - t[0]), f[1], eat.r4(16 - t[2])], [eat.r4(16 - f[0]), t[1], eat.r4(16 - f[2])]
+        if 'rotation' in e:
+            o = e['rotation']['origin']
+            e['rotation']['origin'] = [eat.r4(16 - o[0]), o[1], eat.r4(16 - o[2])]
+            if e['rotation'].get('axis') != 'y':
+                e['rotation']['angle'] = -e['rotation']['angle']
+        faces = {}
+        for name, fd in e['faces'].items():
+            if name in ('up', 'down') and 'uv' in fd:
+                u0, v0, u1, v1 = fd['uv']
+                fd['uv'] = [u1, v1, u0, v0]
+            faces[swap.get(name, name)] = fd
+        e['faces'] = faces
+    return els
+
+
+def quarter(full, pattern):
+    """Banh nuong tron: mieng la 1/4 banh, hai mat cat lo nhan."""
+    els = [e for e in full['elements'] if e['faces'] and not eat.rotated(e)]
+    x0, x1 = min(e['from'][0] for e in els), max(e['to'][0] for e in els)
+    z0, z1 = min(e['from'][2] for e in els), max(e['to'][2] for e in els)
+    cx, cz = eat.r4((x0 + x1) / 2), eat.r4((z0 + z1) / 2)
+    body = [e for e in els if e['to'][1] - e['from'][1] > 0.2]
+    ytop = max(e['to'][1] for e in body)
+    ybot = min(e['from'][1] for e in body)
+    box = ([x0, ybot, z0], [x1, ytop, z1])
+    out = []
+
+    def cut_faces(c):
+        if c['to'][1] - c['from'][1] <= 0.2:
+            return
+        if abs(c['to'][0] - cx) < 1e-6:
+            c['faces']['east'] = {'uv': eat.cross_uv('east', c['from'], c['to'], box), 'texture': '#in'}
+        if abs(c['from'][2] - cz) < 1e-6:
+            c['faces']['north'] = {'uv': eat.cross_uv('north', c['from'], c['to'], box), 'texture': '#in'}
+
+    for e in els:
+        f, t = e['from'], e['to']
+        nf, nt = [f[0], f[1], eat.r4(max(f[2], cz))], [eat.r4(min(t[0], cx)), t[1], t[2]]
+        if nt[0] - nf[0] < 0.05 or nt[2] - nf[2] < 0.05:
+            continue
+        c = copy.deepcopy(e)
+        c['from'], c['to'] = nf, nt
+        for face, fd in c['faces'].items():
+            if 'uv' in fd:
+                fd['uv'] = eat.sub_uv(face, f, t, nf, nt, fd['uv'])
+        cut_faces(c)
+        out.append(c)
+    # hai khoi thap bu goc cheo cho tron
+    for low, high in sorted({(e['from'][1], e['to'][1]) for e in body}):
+        layer = [e for e in body if e['from'][1] == low]
+        if len(layer) < 1:
+            continue
+        ix = max(e['from'][0] for e in layer)
+        iz = min(e['to'][2] for e in layer)
+        ox = min(e['from'][0] for e in layer)
+        oz = max(e['to'][2] for e in layer)
+        if ix - ox < 0.5 or oz - iz < 0.5:
+            continue
+        d = 0.3
+        src = layer[0]['faces']
+        side = src.get('north') or next(iter(src.values()))
+        top = src.get('up') or side
+        out.append({'name': 'goc%d' % len(out),
+                    'from': [eat.r4(ox + (ix - ox) * d), low, iz], 'to': [ix, high, eat.r4(oz - (oz - iz) * d)],
+                    'faces': {'west': dict(side), 'south': dict(side), 'up': dict(top), 'down': dict(top),
+                              'north': dict(side), 'east': dict(side)}})
+    lo = [min(e['from'][k] for e in out) for k in range(3)]
+    up = [max(e['to'][k] for e in out) for k in range(3)]
+    d = [8 - (lo[0] + up[0]) / 2, -lo[1], 8 - (lo[2] + up[2]) / 2]
+    fac = min(2.5, max(1.0, 9.0 / max(up[0] - lo[0], up[2] - lo[2])))
+    for e in out:
+        for key in ('from', 'to'):
+            v = [a + b for a, b in zip(e[key], d)]
+            e[key] = [eat.r4(8 + (v[0] - 8) * fac), eat.r4(v[1] * fac), eat.r4(8 + (v[2] - 8) * fac)]
+    tex = dict(full['textures'], **{'in': 'vn4:block/m/ruot_' + pattern})
+    return {"parent": full.get('parent', 'minecraft:block/block'), "textures": tex, "elements": out,
+            "display": copy.deepcopy(full['display'])}
+
+
 def slice_model(i, full, ref):
+    if i == 'banh_trung_thu':
+        return quarter(full, eat.INSIDE[i][1])
     """Mot mieng cat: lat ben phai (1/3 mon, bo dia la), dat giua khung cam tay."""
     food = [k for k, e in enumerate(ref['elements']) if not eat.is_base(i, e)]
     food = [k for k in food if eat.pre(ref['elements'][k]['name']) not in ('lachuoi', 'gom')]
@@ -160,6 +247,8 @@ def slice_model(i, full, ref):
     tex = dict(full['textures'])
     if pattern and box:
         tex['in'] = 'vn4:block/m/ruot_' + pattern
+    if i not in PICK:
+        turn(out)
     disp = copy.deepcopy(full['display'])
     return {"parent": full.get('parent', 'minecraft:block/block'), "textures": tex, "elements": out, "display": disp}
 
@@ -174,7 +263,8 @@ def bitten(piece, k):
     z1 = max(e['to'][2] for e in els)
     w = x1 - x0
     strip = (z1 - z0) / 5.0
-    cuts = [x1 - w * 0.25 * k + n * w for n in eat.NOTCH]
+    # luon chua lai it nhat 1/3 de mieng banh khong dut doi
+    cuts = [max(x1 - w * 0.22 * k + n * w, x0 + 0.35 * w) for n in eat.NOTCH]
     cross = ([x0, 0, z0], [x1, max(q['to'][1] for q in els), z1]) if 'in' in mdl['textures'] else None
     out = []
     for i, e in enumerate(els):
@@ -188,8 +278,9 @@ def bitten(piece, k):
             if c is not None:
                 out.append(c)
             continue
+        flat_top = t[1] - f[1] < 0.2  # lop hoa van mong: cat lui vao de khong chia ra ngoai than banh
         for a, b, j in eat.segments(f[2], t[2], z0, strip):
-            xe = min(t[0], cuts[j] + inset)
+            xe = min(t[0], cuts[j] + inset - (0.15 * w if flat_top else 0.0))
             if xe - f[0] < 0.3:
                 continue
             nf, nt = [f[0], f[1], eat.r4(a)], [eat.r4(xe), t[1], eat.r4(b)]
@@ -202,7 +293,13 @@ def bitten(piece, k):
                 if cross:
                     c['faces']['east'] = {'uv': eat.cross_uv('east', nf, nt, cross), 'texture': '#in'}
                 eat.fill_sides(c, cross)
-            elif 'east' not in c['faces']:
+            if cross:
+                # mat lo ra giua cac dai can phai la ruot banh, khong phai vo
+                if nf[2] > f[2] + 1e-3:
+                    c['faces']['north'] = {'uv': eat.cross_uv('north', nf, nt, cross), 'texture': '#in'}
+                if nt[2] < t[2] - 1e-3:
+                    c['faces']['south'] = {'uv': eat.cross_uv('south', nf, nt, cross), 'texture': '#in'}
+            if xe >= t[0] - 1e-6 and 'east' not in c['faces']:
                 c['faces']['east'] = dict(next(iter(c['faces'].values())))
             out.append(c)
     mdl['elements'] = eat.grounded(out)
