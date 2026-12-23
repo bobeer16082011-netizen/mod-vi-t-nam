@@ -213,6 +213,13 @@ jobs:
               "execute if score #r t matches 1 if block 20 100 28 vn4:noi_dat[on_firewood=true] run say TEST_CLAYPOT_PUT_OK" \
               "setblock 20 99 28 minecraft:stone" \
               "execute if block 20 100 28 minecraft:air run say TEST_CLAYPOT_POPOFF_OK" \
+              "setblock 22 100 28 vn4:co_dat[facing=east]" \
+              "execute if data block 22 100 28 id run say TEST_FLAG_BE_OK" \
+              "setblock 24 99 28 minecraft:stone" \
+              "execute store result score #r t run vn4test put 24 99 28 long_den" \
+              "execute if score #r t matches 1 if block 24 100 28 vn4:long_den[mount=floor] run say TEST_LANTERN_PUT_OK" \
+              "setblock 24 99 28 minecraft:air" \
+              "execute if block 24 100 28 minecraft:air run say TEST_LANTERN_DROP_OK" \
               "give @a vn4:keo_me_xung" \
               "give @a vn4:banh_dau_xanh" \
               "give @a vn4:hat_huong_duong" \

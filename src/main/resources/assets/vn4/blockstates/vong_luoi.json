@@ -5,7 +5,8 @@
     "facing": "north"
    },
    "apply": {
-    "model": "vn4:block/vong_luoi"
+    "model": "vn4:block/vong_luoi",
+    "uvlock": false
    }
   },
   {
@@ -14,7 +15,8 @@
    },
    "apply": {
     "model": "vn4:block/vong_luoi",
-    "y": 90
+    "y": 90,
+    "uvlock": false
    }
   },
   {
@@ -23,7 +25,8 @@
    },
    "apply": {
     "model": "vn4:block/vong_luoi",
-    "y": 180
+    "y": 180,
+    "uvlock": false
    }
   },
   {
@@ -32,7 +35,8 @@
    },
    "apply": {
     "model": "vn4:block/vong_luoi",
-    "y": 270
+    "y": 270,
+    "uvlock": false
    }
   },
   {
@@ -41,7 +45,8 @@
     "post_l": "true"
    },
    "apply": {
-    "model": "vn4:block/vong_luoi_pl"
+    "model": "vn4:block/vong_luoi_pl",
+    "uvlock": false
    }
   },
   {
@@ -51,7 +56,8 @@
    },
    "apply": {
     "model": "vn4:block/vong_luoi_pl",
-    "y": 90
+    "y": 90,
+    "uvlock": false
    }
   },
   {
@@ -61,7 +67,8 @@
    },
    "apply": {
     "model": "vn4:block/vong_luoi_pl",
-    "y": 180
+    "y": 180,
+    "uvlock": false
    }
   },
   {
@@ -71,7 +78,8 @@
    },
    "apply": {
     "model": "vn4:block/vong_luoi_pl",
-    "y": 270
+    "y": 270,
+    "uvlock": false
    }
   },
   {
@@ -80,7 +88,8 @@
     "post_r": "true"
    },
    "apply": {
-    "model": "vn4:block/vong_luoi_pr"
+    "model": "vn4:block/vong_luoi_pr",
+    "uvlock": false
    }
   },
   {
@@ -90,7 +99,8 @@
    },
    "apply": {
     "model": "vn4:block/vong_luoi_pr",
-    "y": 90
+    "y": 90,
+    "uvlock": false
    }
   },
   {
@@ -100,7 +110,8 @@
    },
    "apply": {
     "model": "vn4:block/vong_luoi_pr",
-    "y": 180
+    "y": 180,
+    "uvlock": false
    }
   },
   {
@@ -110,7 +121,8 @@
    },
    "apply": {
     "model": "vn4:block/vong_luoi_pr",
-    "y": 270
+    "y": 270,
+    "uvlock": false
    }
   }
  ]

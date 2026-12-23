@@ -1,18 +1,48 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,mount=floor": {
    "model": "vn4:block/long_den"
   },
-  "facing=east": {
+  "facing=north,mount=wall": {
+   "model": "vn4:block/long_den_wall"
+  },
+  "facing=north,mount=ceiling": {
+   "model": "vn4:block/long_den_ceiling"
+  },
+  "facing=east,mount=floor": {
    "model": "vn4:block/long_den",
    "y": 90
   },
-  "facing=south": {
+  "facing=east,mount=wall": {
+   "model": "vn4:block/long_den_wall",
+   "y": 90
+  },
+  "facing=east,mount=ceiling": {
+   "model": "vn4:block/long_den_ceiling",
+   "y": 90
+  },
+  "facing=south,mount=floor": {
    "model": "vn4:block/long_den",
    "y": 180
   },
-  "facing=west": {
+  "facing=south,mount=wall": {
+   "model": "vn4:block/long_den_wall",
+   "y": 180
+  },
+  "facing=south,mount=ceiling": {
+   "model": "vn4:block/long_den_ceiling",
+   "y": 180
+  },
+  "facing=west,mount=floor": {
    "model": "vn4:block/long_den",
+   "y": 270
+  },
+  "facing=west,mount=wall": {
+   "model": "vn4:block/long_den_wall",
+   "y": 270
+  },
+  "facing=west,mount=ceiling": {
+   "model": "vn4:block/long_den_ceiling",
    "y": 270
   }
  }
