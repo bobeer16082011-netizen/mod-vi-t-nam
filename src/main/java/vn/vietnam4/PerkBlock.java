@@ -9,6 +9,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -16,6 +17,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -30,6 +32,24 @@ public class PerkBlock extends DecorBlock {
         this.kind = kind;
     }
 
+    /** Ấm trà đặt cạnh bếp đang cháy thì trà luôn nóng: hồi máu lâu gấp đôi. */
+    private static boolean warm(Level level, BlockPos pos) {
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            BlockState s = level.getBlockState(pos.relative(d));
+            if (s.is(Heat.NGUON_NHIET) && s.getOptionalValue(BlockStateProperties.LIT).orElse(true)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (kind == Kind.TEA && random.nextInt(6) == 0 && warm(level, pos)) {
+            level.addParticle(ParticleTypes.WHITE_SMOKE, pos.getX() + 0.5, pos.getY() + 0.6, pos.getZ() + 0.5, 0.0, 0.02, 0.0);
+        }
+    }
+
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) {
@@ -40,7 +60,7 @@ public class PerkBlock extends DecorBlock {
         switch (kind) {
             case TEA -> {
                 if (Cooldowns.use(sl, sp, "tea", 20)) {
-                    sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
+                    sp.addEffect(new MobEffectInstance(MobEffects.REGENERATION, warm(sl, pos) ? 400 : 200, 0));
                     sp.removeEffect(MobEffects.MINING_FATIGUE);
                     sp.removeEffect(MobEffects.NAUSEA);
                     sp.removeEffect(MobEffects.SLOWNESS);

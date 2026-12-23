@@ -57,6 +57,6 @@ record FeastFoodProperties(int maxServings, int nutritionPerServing, float satur
         }
         boolean always = d != null && (d.always() || !d.effects().isEmpty() || d.anim().equals("drink"));
         Supplier<Item> slice = SLICEABLE.contains(dishId) ? () -> ViItems.BY_ID.get(dishId + "_mieng") : null;
-        return new FeastFoodProperties(3, Math.max(2, (nutrition + 2) / 3), sat / 3.0f, slice, () -> Items.BOWL, fx, always);
+        return new FeastFoodProperties("ca_kho".equals(dishId) ? 4 : 3, Math.max(2, (nutrition + 2) / 3), sat / 3.0f, slice, () -> Items.BOWL, fx, always);
     }
 }

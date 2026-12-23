@@ -74,6 +74,9 @@ jobs:
               "setblock 26 100 0 vn4:tho_ngoc[facing=north]" \
               "setblock 28 100 0 vn4:noi_dat[facing=north]" \
               "setblock 30 100 0 vn4:noi_dat[facing=south]" \
+              "setblock 28 99 0 vn4:cui[facing=north]" \
+              "setblock 30 99 0 vn4:cui[facing=north]" \
+              "execute if block 28 100 0 vn4:noi_dat[on_firewood=true] if block 30 100 0 vn4:noi_dat[on_firewood=true] run say TEST_CLAYPOT_TRIVET_OK" \
               "setblock 0 100 8 vn4:ghe_dau_tre[facing=north]" \
               "setblock 1 100 8 vn4:ghe_tre[facing=north]" \
               "setblock 2 100 8 vn4:ban_go[facing=north]" \
@@ -184,7 +187,7 @@ jobs:
               "execute store result score #r t run vn4test use 28 100 0 fish1" \
               "execute if block 28 100 0 vn4:noi_dat[dish=27,ready=false,portions=1] run say TEST_KHO_OK" \
               "execute store result score #r t run vn4test use 30 100 0 fish2" \
-              "execute if block 30 100 0 vn4:noi_lau[facing=south,portions=6] run say TEST_TO_LAU_OK" \
+              "execute if block 30 100 0 vn4:noi_lau[facing=south,portions=6,on_firewood=true] run say TEST_TO_LAU_OK" \
               "execute store result score #r t run vn4test use 30 100 0 none" \
               "execute if block 30 100 0 vn4:noi_lau[portions=5] run say TEST_LAU_EAT_OK" \
               "setblock 8 100 28 vn4:ban_go[facing=north]" \
@@ -195,6 +198,21 @@ jobs:
               "setblock 10 100 28 vn4:ban_go[facing=north]" \
               "setblock 10 101 28 vn4:hat_dua_dat[bites=3]" \
               "execute if block 10 101 28 vn4:hat_dua_dat[bites=3] run say TEST_L2_SEED_OK" \
+              "setblock 16 100 28 vn4:ban_go[facing=north]" \
+              "setblock 16 101 28 vn4:ca_kho_dat" \
+              "execute store result score #r t run vn4test use 16 101 28 none" \
+              "execute store result score #r t run vn4test use 16 101 28 none" \
+              "execute store result score #r t run vn4test use 16 101 28 none" \
+              "execute store result score #r t run vn4test use 16 101 28 none" \
+              "execute if block 16 101 28 vn4:ca_kho_dat[bites=4] run say TEST_CAKHO_4_SERVINGS_OK" \
+              "setblock 18 99 28 minecraft:stone" \
+              "execute store result score #r t run vn4test put 18 99 28 noi_dat" \
+              "execute if score #r t matches 0 if block 18 100 28 minecraft:air run say TEST_CLAYPOT_REFUSED_OK" \
+              "setblock 20 99 28 vn4:cui[facing=east]" \
+              "execute store result score #r t run vn4test put 20 99 28 noi_dat" \
+              "execute if score #r t matches 1 if block 20 100 28 vn4:noi_dat[on_firewood=true] run say TEST_CLAYPOT_PUT_OK" \
+              "setblock 20 99 28 minecraft:stone" \
+              "execute if block 20 100 28 minecraft:air run say TEST_CLAYPOT_POPOFF_OK" \
               "give @a vn4:keo_me_xung" \
               "give @a vn4:banh_dau_xanh" \
               "give @a vn4:hat_huong_duong" \

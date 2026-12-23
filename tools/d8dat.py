@@ -8,6 +8,7 @@ STATES = os.path.join(ROOT, 'assets', 'vn4', 'blockstates')
 LOOT = os.path.join(ROOT, 'data', 'vn4', 'loot_table', 'blocks')
 DROP_PX = [0.0, 5.3, 10.5, 8.0]
 SKIP = {'noi_dat', 'co_dat'}
+HAND = {'ca_kho_dat': 4}  # nac an ve tay (Blockbench), chi sinh ban ha thap
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import eat  # noqa: E402
 
@@ -46,18 +47,22 @@ def main():
         if base in SKIP:
             continue
         model = json.load(open(path, encoding='utf-8'))
+        top = HAND.get(base, 3)
         for d in range(4):
-            for b in range(4):
-                if d == 0 and b == 0:
+            for b in range(top + 1):
+                if d == 0 and (b == 0 or base in HAND):
                     continue
-                m = eat.stage(model, b, base[:-4]) if b else model
+                if base in HAND and b:
+                    m = json.load(open(os.path.join(BLOCK, name(base, 0, b) + '.json'), encoding='utf-8'))
+                else:
+                    m = eat.stage(model, b, base[:-4]) if b else model
                 if d:
                     m = lower(m, DROP_PX[d])
                 dump(os.path.join(BLOCK, name(base, d, b) + '.json'), m)
                 n += 1
         variants = {}
         for d in range(4):
-            for b in range(4):
+            for b in range(top + 1):
                 for i, f in enumerate(['north', 'east', 'south', 'west']):
                     v = {'model': 'vn4:block/' + name(base, d, b)}
                     if i:

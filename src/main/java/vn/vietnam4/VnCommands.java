@@ -233,6 +233,16 @@ final class VnCommands {
                                                                         IntegerArgumentType.getInteger(c, "y"),
                                                                         IntegerArgumentType.getInteger(c, "z")),
                                                                 StringArgumentType.getString(c, "mode"))))))))
+                .then(Commands.literal("put")
+                        .then(Commands.argument("x", IntegerArgumentType.integer())
+                                .then(Commands.argument("y", IntegerArgumentType.integer())
+                                        .then(Commands.argument("z", IntegerArgumentType.integer())
+                                                .then(Commands.argument("id", StringArgumentType.word())
+                                                        .executes(c -> testPut(c.getSource(),
+                                                                new BlockPos(IntegerArgumentType.getInteger(c, "x"),
+                                                                        IntegerArgumentType.getInteger(c, "y"),
+                                                                        IntegerArgumentType.getInteger(c, "z")),
+                                                                StringArgumentType.getString(c, "id"))))))))
                 .then(Commands.literal("seats").executes(c -> Seats.count(c.getSource().getServer())))
                 .then(Commands.literal("itemcheck").executes(c -> testItems()))
                 .then(Commands.literal("npc")
@@ -326,6 +336,22 @@ final class VnCommands {
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
         InteractionResult r = b.interact(state, level, pos, fp, InteractionHand.MAIN_HAND, stack, hit);
         return r.consumesAction() ? 1 : 0;
+    }
+
+    /** Đặt khối trang trí (id) lên mặt trên khối ở pos như người chơi. Trả 1 nếu đặt được, 0 nếu bị từ chối. */
+    private static int testPut(CommandSourceStack src, BlockPos pos, String id) {
+        ServerLevel level = src.getLevel();
+        FakePlayer fp = FakePlayer.get(level);
+        fp.snapTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 3.5);
+        fp.stopRiding();
+        if (!DecorBlocks.ITEM_BY_ID.containsKey(id)) {
+            return 0;
+        }
+        ItemStack stack = new ItemStack(DecorBlocks.ITEM_BY_ID.get(id));
+        fp.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos).add(0.0, 0.5, 0.0), Direction.UP, pos, false);
+        stack.useOn(new UseOnContext(fp, InteractionHand.MAIN_HAND, hit));
+        return level.getBlockState(pos.above()).is(DecorBlocks.BLOCKS.get(id)) ? 1 : 0;
     }
 
     /** Kiểm tra mọi vật phẩm Java đã đăng ký đúng. Trả số lỗi (0 là tốt). */

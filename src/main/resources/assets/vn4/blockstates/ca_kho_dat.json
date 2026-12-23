@@ -60,6 +60,21 @@
    "model": "vn4:block/ca_kho_dat_b3",
    "y": 270
   },
+  "facing=north,bites=4,drop=0": {
+   "model": "vn4:block/ca_kho_dat_b4"
+  },
+  "facing=east,bites=4,drop=0": {
+   "model": "vn4:block/ca_kho_dat_b4",
+   "y": 90
+  },
+  "facing=south,bites=4,drop=0": {
+   "model": "vn4:block/ca_kho_dat_b4",
+   "y": 180
+  },
+  "facing=west,bites=4,drop=0": {
+   "model": "vn4:block/ca_kho_dat_b4",
+   "y": 270
+  },
   "facing=north,bites=0,drop=1": {
    "model": "vn4:block/ca_kho_dat_d1"
   },
@@ -118,6 +133,21 @@
   },
   "facing=west,bites=3,drop=1": {
    "model": "vn4:block/ca_kho_dat_d1_b3",
+   "y": 270
+  },
+  "facing=north,bites=4,drop=1": {
+   "model": "vn4:block/ca_kho_dat_d1_b4"
+  },
+  "facing=east,bites=4,drop=1": {
+   "model": "vn4:block/ca_kho_dat_d1_b4",
+   "y": 90
+  },
+  "facing=south,bites=4,drop=1": {
+   "model": "vn4:block/ca_kho_dat_d1_b4",
+   "y": 180
+  },
+  "facing=west,bites=4,drop=1": {
+   "model": "vn4:block/ca_kho_dat_d1_b4",
    "y": 270
   },
   "facing=north,bites=0,drop=2": {
@@ -180,6 +210,21 @@
    "model": "vn4:block/ca_kho_dat_d2_b3",
    "y": 270
   },
+  "facing=north,bites=4,drop=2": {
+   "model": "vn4:block/ca_kho_dat_d2_b4"
+  },
+  "facing=east,bites=4,drop=2": {
+   "model": "vn4:block/ca_kho_dat_d2_b4",
+   "y": 90
+  },
+  "facing=south,bites=4,drop=2": {
+   "model": "vn4:block/ca_kho_dat_d2_b4",
+   "y": 180
+  },
+  "facing=west,bites=4,drop=2": {
+   "model": "vn4:block/ca_kho_dat_d2_b4",
+   "y": 270
+  },
   "facing=north,bites=0,drop=3": {
    "model": "vn4:block/ca_kho_dat_d3"
   },
@@ -238,6 +283,21 @@
   },
   "facing=west,bites=3,drop=3": {
    "model": "vn4:block/ca_kho_dat_d3_b3",
+   "y": 270
+  },
+  "facing=north,bites=4,drop=3": {
+   "model": "vn4:block/ca_kho_dat_d3_b4"
+  },
+  "facing=east,bites=4,drop=3": {
+   "model": "vn4:block/ca_kho_dat_d3_b4",
+   "y": 90
+  },
+  "facing=south,bites=4,drop=3": {
+   "model": "vn4:block/ca_kho_dat_d3_b4",
+   "y": 180
+  },
+  "facing=west,bites=4,drop=3": {
+   "model": "vn4:block/ca_kho_dat_d3_b4",
    "y": 270
   }
  }

@@ -55,6 +55,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class FoodDatBlock extends DecorBlock {
     public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 3);
+    static final IntegerProperty BITES4 = IntegerProperty.create("bites", 0, 4);
     public static final IntegerProperty DROP = IntegerProperty.create("drop", 0, 3);
     static final double[] DROP_PX = {0.0, 5.3, 10.5, 8.0};
     /** Dao: tag vn4:dao gồm dao của Farmer's Delight, Kaleidoscope Cookery và kiếm (chạy cả khi không có hai mod đó). */
@@ -68,28 +69,44 @@ public class FoodDatBlock extends DecorBlock {
     public FoodDatBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes, String blockId) {
         super(props, shapes);
         this.dishId = blockId.substring(0, blockId.length() - 4);
-        this.registerDefaultState(this.defaultBlockState().setValue(BITES, 0).setValue(DROP, 0));
+        this.registerDefaultState(this.defaultBlockState().setValue(bites(), 0).setValue(DROP, 0));
         for (Map.Entry<Direction, VoxelShape> e : shapes.entrySet()) {
-            shapeCache.put(e.getKey(), buildShapes(e.getValue()));
+            shapeCache.put(e.getKey(), buildShapes(e.getValue(), max()));
         }
     }
 
+    /** Nồi cá kho: 4 suất thay vì 3, ăn vơi dần nhưng nồi giữ nguyên hình. */
+    static final class Kho extends FoodDatBlock {
+        Kho(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes, String blockId) {
+            super(props, shapes, blockId);
+        }
+    }
+
+    IntegerProperty bites() {
+        return this instanceof Kho ? BITES4 : BITES;
+    }
+
+    int max() {
+        return this instanceof Kho ? 4 : 3;
+    }
+
     /** Thu nhỏ khung theo số phần đã ăn (đứng giữa, thấp dần tới mặt đĩa) rồi hạ theo DROP. */
-    private static VoxelShape[] buildShapes(VoxelShape base) {
+    private VoxelShape[] buildShapes(VoxelShape base, int max) {
         AABB b = base.bounds();
         double cx = (b.minX + b.maxX) / 2.0;
         double cz = (b.minZ + b.maxZ) / 2.0;
         double hx = (b.maxX - b.minX) / 2.0;
         double hz = (b.maxZ - b.minZ) / 2.0;
         double plateTop = Math.min(b.maxY, b.minY + PLATE_H);
-        VoxelShape[] out = new VoxelShape[16];
+        boolean pot = this instanceof Kho;
+        VoxelShape[] out = new VoxelShape[4 * (max + 1)];
         for (int drop = 0; drop < 4; drop++) {
             double dy = DROP_PX[drop] / 16.0;
-            for (int bites = 0; bites < 4; bites++) {
-                double left = (3 - bites) / 3.0;
-                double wide = bites >= 3 ? 1.0 : 1.0 - 0.12 * bites;
+            for (int n = 0; n <= max; n++) {
+                double left = pot ? 1.0 : (max - n) / (double) max;
+                double wide = pot || n >= max ? 1.0 : 1.0 - 0.12 * n;
                 double top = plateTop + (b.maxY - plateTop) * left;
-                out[drop * 4 + bites] = Shapes.box(cx - hx * wide, b.minY - dy, cz - hz * wide,
+                out[drop * (max + 1) + n] = Shapes.box(cx - hx * wide, b.minY - dy, cz - hz * wide,
                         cx + hx * wide, top - dy, cz + hz * wide);
             }
         }
@@ -128,7 +145,7 @@ public class FoodDatBlock extends DecorBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(BITES, DROP);
+        builder.add(bites(), DROP);
     }
 
     /** Đặt cái bày sẵn lên mặt bàn thấp thì tự hạ xuống cho khít, không để món lơ lửng. */
@@ -142,7 +159,7 @@ public class FoodDatBlock extends DecorBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return shapeCache.get(state.getValue(FACING))[state.getValue(DROP) * 4 + state.getValue(BITES)];
+        return shapeCache.get(state.getValue(FACING))[state.getValue(DROP) * (max() + 1) + state.getValue(bites())];
     }
 
     // ---- vật lý: cần có mặt bàn bên dưới ----
@@ -165,7 +182,7 @@ public class FoodDatBlock extends DecorBlock {
 
     /** Mất mặt bàn: còn nguyên thì rơi thành vật phẩm, ăn dở thì vỡ vụn và rơi lại cái bát. */
     private void collapse(ServerLevel sl, BlockPos pos, BlockState state) {
-        if (state.getValue(BITES) == 0) {
+        if (state.getValue(bites()) == 0) {
             sl.destroyBlock(pos, true);
             return;
         }
@@ -189,7 +206,7 @@ public class FoodDatBlock extends DecorBlock {
         if (stack.getItem() instanceof DishItem) {
             return InteractionResult.PASS;
         }
-        if (stack.is(KNIVES) && state.getValue(BITES) < 3) {
+        if (stack.is(KNIVES) && state.getValue(bites()) < max()) {
             return slice(stack, state, level, pos, player, hand);
         }
         return InteractionResult.TRY_WITH_EMPTY_HAND;
@@ -210,7 +227,7 @@ public class FoodDatBlock extends DecorBlock {
         if (slice == null) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }
-        sl.setBlock(pos, state.setValue(BITES, state.getValue(BITES) + 1), 3);
+        sl.setBlock(pos, state.setValue(bites(), state.getValue(bites()) + 1), 3);
         knife.hurtAndBreak(1, player, hand);
         Fx.sound(sl, pos, SoundEvents.SHEEP_SHEAR, 0.8f, 1.2f);
         Block.popResource(sl, pos, new ItemStack(slice));
@@ -223,9 +240,9 @@ public class FoodDatBlock extends DecorBlock {
         if (!(level instanceof ServerLevel sl) || !(player instanceof ServerPlayer sp)) {
             return InteractionResult.SUCCESS;
         }
-        int bites = state.getValue(BITES);
+        int bites = state.getValue(bites());
         FeastFoodProperties f = FeastFoodProperties.of(dishId);
-        if (bites >= 3) {
+        if (bites >= max()) {
             // nhánh 3: dọn bàn, Shift + chuột phải thu bát về túi
             if (!sp.isSecondaryUseActive()) {
                 Fx.bar(sp, "Đĩa đã trống · Shift + chuột phải để thu bát", ChatFormatting.GRAY);
@@ -268,10 +285,10 @@ public class FoodDatBlock extends DecorBlock {
         Fx.particles(sl, new ItemParticleOption(ParticleTypes.ITEM, this.asItem()), pos.getX() + 0.5, y, pos.getZ() + 0.5,
                 6 + sl.getRandom().nextInt(3), 0.12, 0.04);
         Fx.particles(sl, ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, y + 0.35, pos.getZ() + 0.5, 3, 0.2, 0.0);
-        BlockState next = state.setValue(BITES, bites + 1);
+        BlockState next = state.setValue(bites(), bites + 1);
         sl.setBlock(pos, next, 3);
-        Fx.bar(sp, bites + 1 >= 3 ? "Bạn ăn hết món · Shift + chuột phải để thu bát"
-                : "Bạn ăn một phần (" + (bites + 1) + "/3)" + (chop ? " bằng bát đũa" : ""), ChatFormatting.YELLOW);
+        Fx.bar(sp, bites + 1 >= max() ? "Bạn ăn hết món · Shift + chuột phải để thu bát"
+                : "Bạn ăn một phần (" + (bites + 1) + "/" + max() + ")" + (chop ? " bằng bát đũa" : ""), ChatFormatting.YELLOW);
         Banquet.record(sp, dishId);
         feastSynergy(sl, sp, pos);
         return InteractionResult.SUCCESS_SERVER;
@@ -286,7 +303,7 @@ public class FoodDatBlock extends DecorBlock {
         Set<String> dishes = new HashSet<>();
         BlockPos.betweenClosedStream(center.offset(-3, -1, -3), center.offset(3, 1, 3)).forEach(p -> {
             BlockState s = level.getBlockState(p);
-            if (s.getBlock() instanceof FoodDatBlock fb && s.getValue(BITES) < 3) {
+            if (s.getBlock() instanceof FoodDatBlock fb && s.getValue(fb.bites()) < fb.max()) {
                 dishes.add(fb.dishId);
             }
         });

@@ -42,7 +42,7 @@ public class PotBlock extends DecorBlock {
 
     private static final int LAU_PORTIONS = 6;
 
-    private final Kind kind;
+    final Kind kind;
 
     public PotBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes, Kind kind) {
         super(props, shapes);
@@ -186,7 +186,7 @@ public class PotBlock extends DecorBlock {
 
     private void toHotpot(ServerLevel level, BlockPos pos, BlockState state, Player p) {
         Block lau = DecorBlocks.BLOCKS.get("noi_lau");
-        level.setBlock(pos, lau.defaultBlockState().setValue(FACING, state.getValue(FACING)), 3);
+        level.setBlock(pos, ClayPotBlock.carry(state, lau.defaultBlockState().setValue(FACING, state.getValue(FACING))), 3);
         Fx.sound(level, pos, SoundEvents.BREWING_STAND_BREW, 1.0f, 1.0f);
         Fx.particles(level, ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 10, 0.25, 0.02);
         Fx.say(p, "Bạn bỏ 2 con cá vào Nồi đất: thành Nồi lẩu (6 suất). Chuột phải để ăn.", ChatFormatting.GOLD);
@@ -195,7 +195,7 @@ public class PotBlock extends DecorBlock {
     private void eatHotpot(ServerLevel level, ServerPlayer sp, BlockPos pos, BlockState state) {
         int left = state.getValue(PORTIONS);
         if (left <= 0) {
-            level.setBlock(pos, DecorBlocks.BLOCKS.get("noi_dat").defaultBlockState().setValue(FACING, state.getValue(FACING)), 3);
+            emptyHotpot(level, pos, state);
             return;
         }
         if (!Cooldowns.use(level, sp, "lau", 3)) {
@@ -217,10 +217,22 @@ public class PotBlock extends DecorBlock {
         Fx.bar(sp, shared > 0 ? "Cả bàn quây quần bên nồi lẩu: " + shared + " người cùng ấm bụng · còn " + left + " suất"
                 : "Bạn ăn lẩu nóng hổi · còn " + left + " suất", ChatFormatting.GOLD);
         if (left <= 0) {
-            level.setBlock(pos, DecorBlocks.BLOCKS.get("noi_dat").defaultBlockState().setValue(FACING, state.getValue(FACING)), 3);
+            emptyHotpot(level, pos, state);
             Fx.say(sp, "Nồi lẩu đã hết sạch, nồi trở lại thành Nồi đất.", ChatFormatting.GRAY);
         } else {
             level.setBlock(pos, state.setValue(PORTIONS, left), 3);
+        }
+    }
+
+    /** Lẩu hết: trở lại nồi đất nếu đang ở trên bếp, không thì nồi rơi thành vật phẩm. */
+    private void emptyHotpot(ServerLevel level, BlockPos pos, BlockState state) {
+        Block pot = DecorBlocks.BLOCKS.get("noi_dat");
+        BlockState next = ClayPotBlock.carry(state, pot.defaultBlockState().setValue(FACING, state.getValue(FACING)));
+        if (next.canSurvive(level, pos)) {
+            level.setBlock(pos, next, 3);
+        } else {
+            level.removeBlock(pos, false);
+            Block.popResource(level, pos, new ItemStack(DecorBlocks.ITEM_BY_ID.get("noi_dat")));
         }
     }
 

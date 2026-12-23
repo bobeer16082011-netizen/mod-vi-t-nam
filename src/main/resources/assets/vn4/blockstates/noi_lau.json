@@ -2,7 +2,8 @@
  "multipart": [
   {
    "when": {
-    "facing": "north"
+    "facing": "north",
+    "on_firewood": "false"
    },
    "apply": {
     "model": "vn4:block/noi_lau"
@@ -10,7 +11,17 @@
   },
   {
    "when": {
-    "facing": "east"
+    "facing": "north",
+    "on_firewood": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_lau_fire"
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "on_firewood": "false"
    },
    "apply": {
     "model": "vn4:block/noi_lau",
@@ -19,7 +30,18 @@
   },
   {
    "when": {
-    "facing": "south"
+    "facing": "east",
+    "on_firewood": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_lau_fire",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "on_firewood": "false"
    },
    "apply": {
     "model": "vn4:block/noi_lau",
@@ -28,10 +50,31 @@
   },
   {
    "when": {
-    "facing": "west"
+    "facing": "south",
+    "on_firewood": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_lau_fire",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "on_firewood": "false"
    },
    "apply": {
     "model": "vn4:block/noi_lau",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "on_firewood": "true"
+   },
+   "apply": {
+    "model": "vn4:block/noi_lau_fire",
     "y": 270
    }
   }
