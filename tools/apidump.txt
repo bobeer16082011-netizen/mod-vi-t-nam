@@ -314,3 +314,12 @@ net.minecraft.world.level.storage.loot.BuiltInLootTables
 net.minecraft.world.level.storage.loot.LootTable$Builder
 net.minecraft.world.level.block.BaseEntityBlock
 net.minecraft.server.level.ServerLevel
+net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition
+net.minecraft.world.level.storage.loot.entries.UniformContainerBase$Builder
+net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer$Builder
+net.minecraft.world.level.storage.loot.entries.EmptyLootItem
+net.minecraft.world.level.storage.loot.LootPool
+net.fabricmc.fabric.api.loot.v3.LootTableEvents$ModifyDrops
+net.minecraft.world.level.block.entity.BlockEntityTicker
+net.minecraft.world.item.context.UseOnContext
+net.minecraft.world.item.context.BlockPlaceContext
