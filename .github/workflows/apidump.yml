@@ -30,8 +30,10 @@ jobs:
           echo "$CP" | tr ':' '\n' | sed "s|$G/||" > dump/info.txt
           grep -v '^#' tools/apidump.txt | while read -r c; do
             [ -z "$c" ] && continue
+            f=-protected
+            case "$c" in "!"*) c="${c#!}"; f="-v -p" ;; esac
             echo "===== $c" >> dump/api.txt
-            javap -protected -cp "$CP" "$c" >> dump/api.txt 2>&1 || true
+            javap $f -cp "$CP" "$c" >> dump/api.txt 2>&1 || true
           done
           for j in $(find $G/caches/fabric-loom/minecraftMaven -name '*.jar' ! -name '*sources*'); do
             unzip -l "$j" | awk '{print $4}' | grep '\.class$' | sed 's|/|.|g; s|\.class$||' ;

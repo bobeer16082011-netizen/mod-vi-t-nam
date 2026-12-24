@@ -263,3 +263,6 @@ net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$AllowNearbyMonsters
 net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$AllowSettingSpawn
 net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$SetBedOccupationState
 net.fabricmc.fabric.api.entity.event.v1.EntitySleepEvents$StopSleeping
+!net.minecraft.world.entity.LivingEntity
+!net.fabricmc.fabric.mixin.entity.event.LivingEntityMixin
+!net.fabricmc.fabric.mixin.entity.event.ServerPlayerMixin
