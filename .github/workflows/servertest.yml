@@ -186,13 +186,11 @@ jobs:
               "setblock 8 99 16 minecraft:stone" \
               "execute store result score #r t run vn4test put 8 99 16 choung_tre" \
               "execute if score #r t matches 1 if block 8 100 17 vn4:choung_tre[part=head] run say TEST_BED_PUT_OK" \
-              "time of minecraft:overworld set midnight" \
               "execute store result score #r t run vn4test sleep 8 100 16" \
               "execute if score #r t matches 1 run say TEST_BED_USE_OK" \
               "execute store result score #r t run vn4test sleeping" \
               "scoreboard players get #r t" \
               "execute if score #r t matches 11 run say TEST_BED_SLEEP_OK" \
-              "time of minecraft:overworld set day" \
               "setblock 12 99 16 vn4:ban_tra[facing=north]" \
               "execute store result score #r t run vn4test put 12 99 16 am_chen" \
               "execute if score #r t matches 1 if block 12 100 16 vn4:am_chen[drop=1] run say TEST_TRAY_DROP_OK" \

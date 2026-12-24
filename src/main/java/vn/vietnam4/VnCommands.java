@@ -527,6 +527,8 @@ final class VnCommands {
         pig.setNoAi(true);
         pig.addTag("t_sleep");
         level.addFreshEntity(pig);
+        // nhịp đầu tiên của sinh vật đánh thức mọi giường không phải của game, nên chạy trước rồi mới cho ngủ
+        pig.baseTick();
         pig.startSleeping(head);
         return r.consumesAction() ? 1 : 0;
     }

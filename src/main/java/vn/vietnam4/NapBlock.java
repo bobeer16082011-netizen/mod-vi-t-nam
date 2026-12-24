@@ -101,9 +101,12 @@ public class NapBlock extends TwoPartBlock {
             Fx.bar(sp, "Chỗ này có người ngủ rồi.", ChatFormatting.GRAY);
             return;
         }
-        sp.startSleeping(head);
-        level.updateSleepingPlayerList();
-        Fx.bar(sp, "Chúc ngủ ngon", ChatFormatting.AQUA);
+        if (sp.startSleeping(head)) {
+            // máy khách không tự dời người vào khối không phải giường của game: gửi vị trí nằm cho người chơi
+            sp.teleportTo(sp.getX(), sp.getY(), sp.getZ());
+            level.updateSleepingPlayerList();
+            Fx.bar(sp, "Chúc ngủ ngon", ChatFormatting.AQUA);
+        }
     }
 
     @Override
