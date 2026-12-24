@@ -17,6 +17,7 @@ public class VietNam implements ModInitializer {
 		DecorBlocks.init();
 		VnCommands.init();
 		Npcs.init();
+		NapBlock.registerSleepEvents();
 		ServerTickEvents.END_SERVER_TICK.register(Sleepers::tick);
 		ServerTickEvents.END_SERVER_TICK.register(Fest::tick);
 		ServerTickEvents.END_SERVER_TICK.register(Zones::tick);

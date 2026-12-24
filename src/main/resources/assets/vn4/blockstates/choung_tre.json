@@ -1,18 +1,48 @@
 {
  "variants": {
-  "facing=north": {
+  "facing=north,part=single": {
    "model": "vn4:block/choung_tre"
   },
-  "facing=east": {
+  "facing=north,part=foot": {
+   "model": "vn4:block/choung_tre_foot"
+  },
+  "facing=north,part=head": {
+   "model": "vn4:block/choung_tre_head"
+  },
+  "facing=east,part=single": {
    "model": "vn4:block/choung_tre",
    "y": 90
   },
-  "facing=south": {
+  "facing=east,part=foot": {
+   "model": "vn4:block/choung_tre_foot",
+   "y": 90
+  },
+  "facing=east,part=head": {
+   "model": "vn4:block/choung_tre_head",
+   "y": 90
+  },
+  "facing=south,part=single": {
    "model": "vn4:block/choung_tre",
    "y": 180
   },
-  "facing=west": {
+  "facing=south,part=foot": {
+   "model": "vn4:block/choung_tre_foot",
+   "y": 180
+  },
+  "facing=south,part=head": {
+   "model": "vn4:block/choung_tre_head",
+   "y": 180
+  },
+  "facing=west,part=single": {
    "model": "vn4:block/choung_tre",
+   "y": 270
+  },
+  "facing=west,part=foot": {
+   "model": "vn4:block/choung_tre_foot",
+   "y": 270
+  },
+  "facing=west,part=head": {
+   "model": "vn4:block/choung_tre_head",
    "y": 270
   }
  }

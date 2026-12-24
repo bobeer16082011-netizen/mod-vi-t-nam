@@ -6,11 +6,12 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'ma
 BLOCK = os.path.join(ROOT, 'assets', 'vn4', 'models', 'block')
 STATES = os.path.join(ROOT, 'assets', 'vn4', 'blockstates')
 LOOT = os.path.join(ROOT, 'data', 'vn4', 'loot_table', 'blocks')
-DROP_PX = [0.0, 5.3, 10.5, 8.0]
+DROP_PX = [0.0, 5.3, 10.5, 8.0, 1.5]
 SKIP = {'noi_dat', 'co_dat'}
 HAND = {'ca_kho_dat': 4}  # nac an ve tay (Blockbench), chi sinh ban ha thap
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import eat  # noqa: E402
+import normalize  # noqa: E402
 
 
 def dump(path, obj):
@@ -42,26 +43,29 @@ def name(base, d, b):
 def main():
     eat.write_patterns(os.path.join(ROOT, 'assets', 'vn4', 'textures', 'block', 'm'))
     n = 0
+    scales = normalize.load_scale()
     for path in sorted(glob.glob(os.path.join(BLOCK, '*_dat.json'))):
         base = os.path.basename(path)[:-5]
         if base in SKIP:
             continue
         model = json.load(open(path, encoding='utf-8'))
         top = HAND.get(base, 3)
-        for d in range(4):
+        for d in range(len(DROP_PX)):
             for b in range(top + 1):
                 if d == 0 and (b == 0 or base in HAND):
                     continue
                 if base in HAND and b:
                     m = json.load(open(os.path.join(BLOCK, name(base, 0, b) + '.json'), encoding='utf-8'))
                 else:
-                    m = eat.stage(model, b, base[:-4]) if b else model
+                    # nac an tinh tren kich co goc roi thu lai theo tools/scale.json
+                    rec = scales.get(base)
+                    m = normalize.fit(eat.stage(normalize.unfit(model, rec), b, base[:-4]), rec) if b else model
                 if d:
                     m = lower(m, DROP_PX[d])
                 dump(os.path.join(BLOCK, name(base, d, b) + '.json'), m)
                 n += 1
         variants = {}
-        for d in range(4):
+        for d in range(len(DROP_PX)):
             for b in range(top + 1):
                 for i, f in enumerate(['north', 'east', 'south', 'west']):
                     v = {'model': 'vn4:block/' + name(base, d, b)}

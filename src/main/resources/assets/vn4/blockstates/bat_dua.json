@@ -1,18 +1,78 @@
 {
  "variants": {
-  "facing=north": {
+  "drop=0,facing=north": {
    "model": "vn4:block/bat_dua"
   },
-  "facing=east": {
+  "drop=0,facing=east": {
    "model": "vn4:block/bat_dua",
    "y": 90
   },
-  "facing=south": {
+  "drop=0,facing=south": {
    "model": "vn4:block/bat_dua",
    "y": 180
   },
-  "facing=west": {
+  "drop=0,facing=west": {
    "model": "vn4:block/bat_dua",
+   "y": 270
+  },
+  "drop=1,facing=north": {
+   "model": "vn4:block/bat_dua_d1"
+  },
+  "drop=1,facing=east": {
+   "model": "vn4:block/bat_dua_d1",
+   "y": 90
+  },
+  "drop=1,facing=south": {
+   "model": "vn4:block/bat_dua_d1",
+   "y": 180
+  },
+  "drop=1,facing=west": {
+   "model": "vn4:block/bat_dua_d1",
+   "y": 270
+  },
+  "drop=2,facing=north": {
+   "model": "vn4:block/bat_dua_d2"
+  },
+  "drop=2,facing=east": {
+   "model": "vn4:block/bat_dua_d2",
+   "y": 90
+  },
+  "drop=2,facing=south": {
+   "model": "vn4:block/bat_dua_d2",
+   "y": 180
+  },
+  "drop=2,facing=west": {
+   "model": "vn4:block/bat_dua_d2",
+   "y": 270
+  },
+  "drop=3,facing=north": {
+   "model": "vn4:block/bat_dua_d3"
+  },
+  "drop=3,facing=east": {
+   "model": "vn4:block/bat_dua_d3",
+   "y": 90
+  },
+  "drop=3,facing=south": {
+   "model": "vn4:block/bat_dua_d3",
+   "y": 180
+  },
+  "drop=3,facing=west": {
+   "model": "vn4:block/bat_dua_d3",
+   "y": 270
+  },
+  "drop=4,facing=north": {
+   "model": "vn4:block/bat_dua_d4"
+  },
+  "drop=4,facing=east": {
+   "model": "vn4:block/bat_dua_d4",
+   "y": 90
+  },
+  "drop=4,facing=south": {
+   "model": "vn4:block/bat_dua_d4",
+   "y": 180
+  },
+  "drop=4,facing=west": {
+   "model": "vn4:block/bat_dua_d4",
    "y": 270
   }
  }

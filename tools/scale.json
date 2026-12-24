@@ -1,0 +1,383 @@
+{
+ "am_chen": {
+  "k": 0.555556,
+  "dy": 0.0
+ },
+ "ban_tra": {
+  "k": 1.0,
+  "ky": 1.04902,
+  "dy": 0.0
+ },
+ "ban_tre": {
+  "k": 1.0,
+  "ky": 1.074074,
+  "dy": 0.0
+ },
+ "banh_com_dat": {
+  "k": 0.882321,
+  "dy": 0.0
+ },
+ "banh_cuon_dat": {
+  "k": 0.666663,
+  "dy": 0.0
+ },
+ "banh_dau_xanh_dat": {
+  "k": 0.882321,
+  "dy": 0.0
+ },
+ "banh_day_dat": {
+  "k": 0.666667,
+  "dy": 0.0
+ },
+ "banh_flan_dat": {
+  "k": 0.666667,
+  "dy": 0.001
+ },
+ "banh_mi_dat": {
+  "k": 0.666667,
+  "dy": 5.0
+ },
+ "banh_tro_dat": {
+  "k": 0.816327,
+  "dy": 1.47
+ },
+ "banh_trung_thu_dat": {
+  "k": 0.70373,
+  "dy": 2.94
+ },
+ "banh_xeo_dat": {
+  "k": 0.666663,
+  "dy": 0.0
+ },
+ "bat_dua": {
+  "k": 0.571429,
+  "dy": 0.0
+ },
+ "bun_bo_hue_dat": {
+  "k": 0.728851,
+  "dy": 0.0
+ },
+ "bun_cha_dat": {
+  "k": 0.666651,
+  "dy": 0.0
+ },
+ "ca_phe_dat": {
+  "k": 0.777821,
+  "dy": 0.001
+ },
+ "cao_lau_dat": {
+  "k": 0.728851,
+  "dy": 0.0
+ },
+ "chau_cay": {
+  "k": 1.0,
+  "dy": -0.06
+ },
+ "che_ba_mau_dat": {
+  "k": 0.809334,
+  "dy": 0.0
+ },
+ "choung_tre": {
+  "k": 1.0,
+  "ky": 1.081081,
+  "dy": 0.0
+ },
+ "com_tam_dat": {
+  "k": 0.666663,
+  "dy": 0.0
+ },
+ "com_xanh_dat": {
+  "k": 0.666663,
+  "dy": 0.0
+ },
+ "gio_cha_dat": {
+  "k": 0.666667,
+  "dy": 0.0
+ },
+ "goi_cuon_dat": {
+  "k": 0.666663,
+  "dy": 0.0
+ },
+ "goi_dem": {
+  "k": 1.0,
+  "dy": -0.02
+ },
+ "hat_dua_dat": {
+  "k": 0.882321,
+  "dy": 0.0
+ },
+ "hat_huong_duong_dat": {
+  "k": 0.882321,
+  "dy": 0.0
+ },
+ "keo_lac_dat": {
+  "k": 0.882321,
+  "dy": 0.0
+ },
+ "keo_me_xung_dat": {
+  "k": 0.882321,
+  "dy": 0.0
+ },
+ "khoai_nuong_dat": {
+  "k": 0.680272,
+  "dy": 0.0
+ },
+ "mam_com": {
+  "k": 0.731723,
+  "dy": 0.0,
+  "ky": 1.0
+ },
+ "mam_ngu_qua": {
+  "k": 0.846694,
+  "dy": 0.0
+ },
+ "nem_ran_dat": {
+  "k": 0.66668,
+  "dy": 0.001
+ },
+ "noi_nau": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_banh_chung": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_banh_cuon": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_banh_day": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_banh_flan": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_banh_mi": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_banh_tro": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_banh_trung_thu": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_banh_xeo": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_bun_bo_hue": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_bun_cha": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_ca_phe": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_cao_lau": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_che_ba_mau": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_com_tam": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_com_xanh": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_gio_cha": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_goi_cuon": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_khoai_nuong": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_mut_tet": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_nem_ran": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_nuoc_mia": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_pho": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_ruou_nep": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_suong_sao": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_thit_dong": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_soi_xoi": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_banh_chung": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_banh_cuon": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_banh_day": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_banh_flan": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_banh_mi": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_banh_tro": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_banh_trung_thu": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_banh_xeo": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_bun_bo_hue": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_bun_cha": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_ca_phe": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_cao_lau": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_che_ba_mau": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_com_tam": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_com_xanh": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_gio_cha": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_goi_cuon": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_khoai_nuong": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_mut_tet": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_nem_ran": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_nuoc_mia": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_pho": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_ruou_nep": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_suong_sao": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_thit_dong": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "noi_nau_xong_xoi": {
+  "k": 0.661594,
+  "dy": 0.0
+ },
+ "nuoc_mia_dat": {
+  "k": 0.777735,
+  "dy": -0.001
+ },
+ "phan_go": {
+  "k": 1.0,
+  "ky": 1.142857,
+  "dy": 0.0
+ },
+ "pho_dat": {
+  "k": 0.66661,
+  "dy": 0.0
+ },
+ "ro_tre": {
+  "k": 0.933525,
+  "dy": 0.0
+ },
+ "ruou_nep_dat": {
+  "k": 0.777778,
+  "dy": 0.0
+ },
+ "suong_sao_dat": {
+  "k": 0.728851,
+  "dy": 0.0
+ },
+ "thit_dong_dat": {
+  "k": 0.666663,
+  "dy": 0.0
+ },
+ "xoi_dat": {
+  "k": 0.680272,
+  "dy": 0.0
+ }
+}

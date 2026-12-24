@@ -258,7 +258,7 @@ public class PotBlock extends DecorBlock {
         boolean steam = kind == Kind.LAU ? state.getValue(PORTIONS) > 0 : holdsDish(state) && !state.getValue(READY);
         if (steam && random.nextInt(3) == 0) {
             level.addParticle(ParticleTypes.CLOUD,
-                    pos.getX() + 0.3 + random.nextDouble() * 0.4, pos.getY() + 1.1, pos.getZ() + 0.3 + random.nextDouble() * 0.4,
+                    pos.getX() + 0.3 + random.nextDouble() * 0.4, pos.getY() + 0.95, pos.getZ() + 0.3 + random.nextDouble() * 0.4,
                     0.0, 0.02, 0.0);
         }
     }

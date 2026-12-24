@@ -1,0 +1,18 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:all_mods_loaded",
+   "values": [
+    "kaleidoscope_cookery"
+   ]
+  }
+ ],
+ "type": "kaleidoscope_cookery:chopping_board",
+ "cut_count": 4,
+ "ingredient": "vn4:thit_dong",
+ "model_id": "vn4:thit_dong",
+ "result": {
+  "count": 4,
+  "id": "vn4:thit_dong_mieng"
+ }
+}

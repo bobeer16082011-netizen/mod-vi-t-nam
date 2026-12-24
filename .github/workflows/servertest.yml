@@ -89,6 +89,7 @@ jobs:
               "setblock 9 100 8 vn4:tu_thap[facing=north]" \
               "setblock 10 100 8 vn4:goi_dem[facing=north]" \
               "setblock 11 100 8 vn4:binh_gom[facing=north]" \
+              "setblock 12 99 8 minecraft:stone" \
               "setblock 12 100 8 vn4:lu_gom[facing=north]" \
               "setblock 13 100 8 vn4:chau_cay[facing=north]" \
               "setblock 14 100 8 vn4:bat_dua[facing=north]" \
@@ -128,7 +129,7 @@ jobs:
               "setblock 4 100 20 vn4:ban_tra[facing=north]" \
               "setblock 8 100 20 vn4:mam_com[facing=north]" \
               "execute store result score #r t run vn4test dish 0 100 20 pho" \
-              "execute if score #r t matches 1 if block 0 101 20 vn4:pho_dat[bites=0,drop=0] run say TEST_DISH_PLACE_OK" \
+              "execute if score #r t matches 5 if block 0 101 20 vn4:pho_dat[bites=0,drop=4] run say TEST_DISH_PLACE_OK" \
               "execute store result score #r t run vn4test use 0 101 20 none" \
               "execute if block 0 101 20 vn4:pho_dat[bites=1] run say TEST_DISH_BITE1_OK" \
               "execute store result score #r t run vn4test use 0 101 20 none" \
@@ -149,7 +150,7 @@ jobs:
               "setblock 4 100 20 minecraft:air destroy" \
               "execute if block 4 101 20 minecraft:air run say TEST_FEAST_CRUMBLE_OK" \
               "execute store result score #r t run vn4test dish 0 100 20 banh_flan" \
-              "execute if score #r t matches 1 if block 0 101 20 vn4:banh_flan_dat[bites=0] run say TEST_FEAST_REPLACE_OK" \
+              "execute if score #r t matches 5 if block 0 101 20 vn4:banh_flan_dat[bites=0,drop=4] run say TEST_FEAST_REPLACE_OK" \
               "setblock 0 100 20 minecraft:air destroy" \
               "execute if block 0 101 20 minecraft:air run say TEST_FEAST_DROP_OK" \
               "setblock 12 100 20 minecraft:stone_slab[type=bottom]" \
@@ -166,6 +167,37 @@ jobs:
               "execute store result score #r t run vn4test nap 0 100 24" \
               "scoreboard players get #r t" \
               "execute if score #r t matches 1010 run say TEST_NAP_OK" \
+              "setblock 12 99 8 minecraft:air" \
+              "execute unless block 12 100 8 vn4:lu_gom run say TEST_LUGOM_FALL_OK" \
+              "setblock 0 99 16 minecraft:stone" \
+              "execute store result score #r t run vn4test put 0 99 16 bo_ban_ghe" \
+              "execute if score #r t matches 1 if block 0 100 16 vn4:bo_ban_ghe[part=foot,facing=north] if block 0 100 17 vn4:bo_ban_ghe[part=head] run say TEST_TWO_PUT_OK" \
+              "execute store result score #r t run vn4test dish 0 100 17 pho" \
+              "execute if score #r t matches 5 if block 0 101 17 vn4:pho_dat[drop=4] run say TEST_TWO_DISH_OK" \
+              "execute store result score #r t run vn4test use 0 100 16 none" \
+              "execute if score #r t matches 1 run say TEST_TWO_SIT_OK" \
+              "setblock 0 100 17 minecraft:air destroy" \
+              "execute if block 0 100 16 minecraft:air if block 0 101 17 minecraft:air run say TEST_TWO_BREAK_OK" \
+              "setblock 4 99 16 minecraft:stone" \
+              "execute store result score #r t run vn4test put 4 99 16 tu_go" \
+              "execute if score #r t matches 1 if block 4 100 16 vn4:tu_go[part=foot] if block 4 101 16 vn4:tu_go[part=head] run say TEST_TALL_PUT_OK" \
+              "setblock 4 100 16 minecraft:air destroy" \
+              "execute if block 4 101 16 minecraft:air run say TEST_TALL_BREAK_OK" \
+              "setblock 8 99 16 minecraft:stone" \
+              "execute store result score #r t run vn4test put 8 99 16 choung_tre" \
+              "execute if score #r t matches 1 if block 8 100 17 vn4:choung_tre[part=head] run say TEST_BED_PUT_OK" \
+              "time of minecraft:overworld set midnight" \
+              "execute store result score #r t run vn4test sleep 8 100 16" \
+              "execute if score #r t matches 1 run say TEST_BED_USE_OK" \
+              "execute store result score #r t run vn4test sleeping" \
+              "scoreboard players get #r t" \
+              "execute if score #r t matches 11 run say TEST_BED_SLEEP_OK" \
+              "time of minecraft:overworld set day" \
+              "setblock 12 99 16 vn4:ban_tra[facing=north]" \
+              "execute store result score #r t run vn4test put 12 99 16 am_chen" \
+              "execute if score #r t matches 1 if block 12 100 16 vn4:am_chen[drop=1] run say TEST_TRAY_DROP_OK" \
+              "setblock 12 99 16 minecraft:air destroy" \
+              "execute if block 12 100 16 minecraft:air run say TEST_TRAY_POPOFF_OK" \
               "execute store result score #r t run vn4test lichtear" \
               "execute if score #r t matches 110 run say TEST_LICH_TEAR_OK" \
               "execute store result score #r t run vn4test use 24 100 0 none" \
@@ -192,7 +224,7 @@ jobs:
               "execute if block 30 100 0 vn4:noi_lau[portions=5] run say TEST_LAU_EAT_OK" \
               "setblock 8 100 28 vn4:ban_go[facing=north]" \
               "execute store result score #r t run vn4test dish 8 100 28 keo_lac" \
-              "execute if score #r t matches 1 if block 8 101 28 vn4:keo_lac_dat[bites=0] run say TEST_L2_PLACE_OK" \
+              "execute if score #r t matches 5 if block 8 101 28 vn4:keo_lac_dat[bites=0,drop=4] run say TEST_L2_PLACE_OK" \
               "execute store result score #r t run vn4test use 8 101 28 none" \
               "execute if block 8 101 28 vn4:keo_lac_dat[bites=1] run say TEST_L2_BITE_OK" \
               "setblock 10 100 28 vn4:ban_go[facing=north]" \

@@ -10,6 +10,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -52,11 +53,12 @@ public class DecorBlock extends HorizontalDirectionalBlock {
         return shapes.get(state.getValue(FACING));
     }
 
-    /** Cầm món ăn nấu chín: bỏ qua thao tác tay không của khối để món ăn tự đặt lên bàn (Shift) hoặc ăn. */
+    /** Cầm món ăn, hoặc cầm khối bấm vào mặt bàn: bỏ qua thao tác của bàn để đặt đồ lên bàn. */
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (stack.getItem() instanceof DishItem) {
+        if (stack.getItem() instanceof DishItem || stack.getItem() instanceof BlockItem
+                && hit.getDirection() == Direction.UP && FoodDatBlock.dropFor(state) >= 0) {
             return InteractionResult.PASS;
         }
         return InteractionResult.TRY_WITH_EMPTY_HAND;

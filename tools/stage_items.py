@@ -17,6 +17,7 @@ import eat  # noqa: E402
 import feast  # noqa: E402
 import furn  # noqa: E402
 import jrender  # noqa: E402
+import normalize  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, 'src/main/resources/assets/vn4')
@@ -311,11 +312,12 @@ def main():
     with open(os.path.join(ROOT, 'src/main/java/vn/vietnam4/ItemData.java'), encoding='utf-8') as f:
         defs = {d.group(1): float(d.group(3)) for d in DEF_RE.finditer(f.read()) if int(d.group(2)) >= 0}
     done = []
+    scales = normalize.load_scale()
     for i, secs in defs.items():
         rp, ip = path('models/block/%s_dat.json' % i), path('models/item/%s.json' % i)
         if i.endswith('_mieng') or not os.path.exists(rp):
             continue
-        ref, full = jread(rp), jread(ip)
+        ref, full = normalize.unfit(jread(rp), scales.get(i + '_dat')), jread(ip)
         stages = []
         for k in (1, 2):
             st = eat.stage(full, k, i, ref)
@@ -325,7 +327,8 @@ def main():
         done.append(i)
     for i in feast.SLICEABLE:
         sid = i + '_mieng'
-        piece = slice_model(i, jread(path('models/item/%s.json' % i)), jread(path('models/block/%s_dat.json' % i)))
+        piece = slice_model(i, jread(path('models/item/%s.json' % i)),
+                            normalize.unfit(jread(path('models/block/%s_dat.json' % i)), scales.get(i + '_dat')))
         stages = [bitten(piece, 1), bitten(piece, 2)]
         jwrite(path('models/item/%s.json' % sid), piece)
         imgs = write_item(sid, defs[sid], piece, stages)

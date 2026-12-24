@@ -1,0 +1,23 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:all_mods_loaded",
+   "values": [
+    "farmersdelight"
+   ]
+  }
+ ],
+ "type": "farmersdelight:cutting",
+ "ingredients": [
+  "vn4:banh_chung"
+ ],
+ "result": [
+  {
+   "item": {
+    "count": 4,
+    "id": "vn4:banh_chung_mieng"
+   }
+  }
+ ],
+ "tool": "#c:tools/knife"
+}

@@ -1,0 +1,23 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:all_mods_loaded",
+   "values": [
+    "farmersdelight"
+   ]
+  }
+ ],
+ "type": "farmersdelight:cutting",
+ "ingredients": [
+  "vn4:thit_dong"
+ ],
+ "result": [
+  {
+   "item": {
+    "count": 4,
+    "id": "vn4:thit_dong_mieng"
+   }
+  }
+ ],
+ "tool": "#c:tools/knife"
+}

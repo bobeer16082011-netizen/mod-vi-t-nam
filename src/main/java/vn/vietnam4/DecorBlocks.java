@@ -44,14 +44,19 @@ public final class DecorBlocks {
             case "ghe_dau" -> new SeatBlock(props, sh, 0.62);
             case "ghe_dau_tre" -> new SeatBlock(props, sh, 0.72);
             case "ghe_tua", "ghe_tre" -> new SeatBlock(props, sh, 0.65);
-            case "bo_ban_ghe" -> new StoolBlock(props, sh);
+            case "bo_ban_ghe" -> new BanGheBlock(props, sh, shapes(1.9, 0, 1.9, 14.1, 14.6, 13.9), shapes(0.2, 0, 0.25, 15.8, 15.2, 15.75));
             case "ghe_dai" -> new BenchBlock(props, sh, 0.62);
-            case "choung_tre" -> new NapBlock(props, sh, 0.62);
-            case "phan_go" -> new NapBlock(props, sh, 0.53);
+            case "choung_tre" -> new NapBlock(props, sh, shapes(0.15, 0, 0.15, 15.85, 8.7, 16), shapes(0.15, 0, 0, 15.85, 10, 15.85), 0.62);
+            case "phan_go" -> new NapBlock(props, sh, shapes(0, 0, 0, 16, 8.2, 16), shapes(0, 0, 0, 16, 10.85, 16), 0.56);
+            case "tu_go" -> new TwoPartBlock(props, sh, shapes(0.4, 0, 1.4, 15.6, 16, 14.2), shapes(0, 0, 1.2, 16, 16, 14.8), true);
+            case "ke_sach" -> new TwoPartBlock(props, sh, sh, sh, true);
+            case "lu_gom" -> new LuGomBlock(props, sh);
+            case "bat_dua" -> new TrayBlock.Plain(props, sh);
+            case "am_chen" -> new TrayBlock.Tea(props, sh);
             case "vong", "vong_xanh", "vong_hoa", "vong_la", "vong_luoi" -> new HammockBlock(props, sh);
             case "den_dau" -> new LampBlock(props.lightLevel(s -> s.getValue(LampBlock.LIT) ? 14 : 0), sh);
             case "ban_tho" -> new AltarBlock(props, sh);
-            case "ban_tra", "am_chen" -> new PerkBlock(props, sh, PerkBlock.Kind.TEA);
+            case "ban_tra" -> new PerkBlock(props, sh, PerkBlock.Kind.TEA);
             case "mam_com" -> new PerkBlock(props, sh, PerkBlock.Kind.MEAL);
             case "tho_ngoc" -> new PerkBlock(props, sh, PerkBlock.Kind.RABBIT);
             case "trong_ech" -> new PerkBlock(props, sh, PerkBlock.Kind.DRUM);
@@ -102,11 +107,15 @@ public final class DecorBlocks {
 
     /** Hộp va chạm theo px (0..16), xoay theo hướng mặt trước. Hướng bắc = mô hình gốc. */
     private static Map<Direction, VoxelShape> shapes(Decor.Entry e) {
+        return shapes(e.x0(), e.y0(), e.z0(), e.x1(), e.y1(), e.z1());
+    }
+
+    private static Map<Direction, VoxelShape> shapes(double x0, double y0, double z0, double x1, double y1, double z1) {
         Map<Direction, VoxelShape> m = new EnumMap<>(Direction.class);
-        m.put(Direction.NORTH, box(e.x0(), e.z0(), e.x1(), e.z1(), e.y0(), e.y1(), 0));
-        m.put(Direction.EAST, box(e.x0(), e.z0(), e.x1(), e.z1(), e.y0(), e.y1(), 1));
-        m.put(Direction.SOUTH, box(e.x0(), e.z0(), e.x1(), e.z1(), e.y0(), e.y1(), 2));
-        m.put(Direction.WEST, box(e.x0(), e.z0(), e.x1(), e.z1(), e.y0(), e.y1(), 3));
+        m.put(Direction.NORTH, box(x0, z0, x1, z1, y0, y1, 0));
+        m.put(Direction.EAST, box(x0, z0, x1, z1, y0, y1, 1));
+        m.put(Direction.SOUTH, box(x0, z0, x1, z1, y0, y1, 2));
+        m.put(Direction.WEST, box(x0, z0, x1, z1, y0, y1, 3));
         return m;
     }
 

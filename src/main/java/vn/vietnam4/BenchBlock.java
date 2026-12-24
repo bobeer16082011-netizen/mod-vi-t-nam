@@ -27,32 +27,28 @@ public class BenchBlock extends DecorBlock {
         this.height = height;
     }
 
-    @Override
-    List<Vec3> seatSpots(BlockPos pos, BlockState state) {
+    /** Hai chỗ ngồi cạnh nhau theo bề ngang của khối. */
+    static List<Vec3> spots(BlockPos pos, Direction facing, double height) {
         double x = pos.getX() + 0.5;
         double y = pos.getY() + height;
         double z = pos.getZ() + 0.5;
-        Direction f = state.getValue(FACING);
-        if (f == Direction.NORTH || f == Direction.SOUTH) {
+        if (facing == Direction.NORTH || facing == Direction.SOUTH) {
             return List.of(new Vec3(x - SPREAD, y, z), new Vec3(x + SPREAD, y, z));
         }
         return List.of(new Vec3(x, y, z - SPREAD), new Vec3(x, y, z + SPREAD));
     }
 
-    @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!(level instanceof ServerLevel sl)) {
-            return InteractionResult.SUCCESS;
-        }
+    /** Ngồi vào chỗ còn trống gần người chơi nhất. */
+    static void sitNearest(ServerLevel level, Player player, List<Vec3> spots, String message) {
         List<Vec3> free = new ArrayList<>();
-        for (Vec3 s : seatSpots(pos, state)) {
-            if (!Seats.occupied(sl, s)) {
+        for (Vec3 s : spots) {
+            if (!Seats.occupied(level, s)) {
                 free.add(s);
             }
         }
         if (free.isEmpty()) {
             Fx.bar(player, "Chỗ ngồi đã có người rồi.", ChatFormatting.GRAY);
-            return InteractionResult.SUCCESS_SERVER;
+            return;
         }
         Vec3 me = player.position();
         Vec3 best = free.get(0);
@@ -61,7 +57,20 @@ public class BenchBlock extends DecorBlock {
                 best = s;
             }
         }
-        Seats.ride(sl, player, best, "Bạn đang ngồi · nhấn Shift để đứng dậy");
+        Seats.ride(level, player, best, message);
+    }
+
+    @Override
+    List<Vec3> seatSpots(BlockPos pos, BlockState state) {
+        return spots(pos, state.getValue(FACING), height);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!(level instanceof ServerLevel sl)) {
+            return InteractionResult.SUCCESS;
+        }
+        sitNearest(sl, player, seatSpots(pos, state), "Bạn đang ngồi · nhấn Shift để đứng dậy");
         return InteractionResult.SUCCESS_SERVER;
     }
 }

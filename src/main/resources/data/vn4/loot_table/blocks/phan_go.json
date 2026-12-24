@@ -7,6 +7,16 @@
    "conditions": [
     {
      "condition": "minecraft:survives_explosion"
+    },
+    {
+     "condition": "minecraft:inverted",
+     "term": {
+      "condition": "minecraft:block_state_property",
+      "block": "vn4:phan_go",
+      "properties": {
+       "part": "head"
+      }
+     }
     }
    ],
    "entries": [

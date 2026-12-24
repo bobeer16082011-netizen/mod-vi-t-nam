@@ -1,0 +1,18 @@
+{
+ "fabric:load_conditions": [
+  {
+   "condition": "fabric:all_mods_loaded",
+   "values": [
+    "kaleidoscope_cookery"
+   ]
+  }
+ ],
+ "type": "kaleidoscope_cookery:chopping_board",
+ "cut_count": 4,
+ "ingredient": "vn4:gio_cha",
+ "model_id": "vn4:gio_cha",
+ "result": {
+  "count": 4,
+  "id": "vn4:gio_cha_mieng"
+ }
+}

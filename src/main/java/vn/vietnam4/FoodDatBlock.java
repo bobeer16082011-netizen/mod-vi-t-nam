@@ -44,7 +44,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 /**
  * Món ăn bày trên bàn (xxx_dat), 3 phần ăn. BITES 0 (đầy) -> 1 -> 2 -> 3 (đĩa trống).
- * DROP hạ thấp món cho khít mặt bàn thấp: 0 bàn cao, 1 bàn trà/phản/chõng, 2 mâm cơm, 3 nửa khối bậc thang (slab).
+ * DROP hạ thấp món cho khít mặt bàn: 0 khối đầy, 1 bàn trà, 2 mâm cơm, 3 phản/chõng/bộ bàn ghế đơn/slab, 4 bàn gỗ/bàn tre.
  * <ul>
  *   <li>Khung chạm và khung chọn thu nhỏ theo phần còn lại (đã tính sẵn lúc khởi tạo, không tính lại mỗi tick).</li>
  *   <li>Mất mặt bàn bên dưới thì rơi: còn nguyên rơi thành vật phẩm, đã ăn dở vỡ vụn và rơi lại cái bát.</li>
@@ -56,8 +56,8 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class FoodDatBlock extends DecorBlock {
     public static final IntegerProperty BITES = IntegerProperty.create("bites", 0, 3);
     static final IntegerProperty BITES4 = IntegerProperty.create("bites", 0, 4);
-    public static final IntegerProperty DROP = IntegerProperty.create("drop", 0, 3);
-    static final double[] DROP_PX = {0.0, 5.3, 10.5, 8.0};
+    public static final IntegerProperty DROP = IntegerProperty.create("drop", 0, 4);
+    static final double[] DROP_PX = {0.0, 5.3, 10.5, 8.0, 1.5};
     /** Dao: tag vn4:dao gồm dao của Farmer's Delight, Kaleidoscope Cookery và kiếm (chạy cả khi không có hai mod đó). */
     static final TagKey<Item> KNIVES = TagKey.create(Registries.ITEM, VietNam.id("dao"));
     private static final double PLATE_H = 2.0 / 16.0;
@@ -99,8 +99,8 @@ public class FoodDatBlock extends DecorBlock {
         double hz = (b.maxZ - b.minZ) / 2.0;
         double plateTop = Math.min(b.maxY, b.minY + PLATE_H);
         boolean pot = this instanceof Kho;
-        VoxelShape[] out = new VoxelShape[4 * (max + 1)];
-        for (int drop = 0; drop < 4; drop++) {
+        VoxelShape[] out = new VoxelShape[DROP_PX.length * (max + 1)];
+        for (int drop = 0; drop < DROP_PX.length; drop++) {
             double dy = DROP_PX[drop] / 16.0;
             for (int n = 0; n <= max; n++) {
                 double left = pot ? 1.0 : (max - n) / (double) max;
@@ -122,18 +122,28 @@ public class FoodDatBlock extends DecorBlock {
         return dishId;
     }
 
-    /** Độ hạ thấp món theo mặt bên dưới (0..3); -1 nếu không phải mặt bàn. */
+    /** Độ hạ thấp món theo mặt bên dưới (0..4); -1 nếu không phải mặt bàn. */
     static int dropFor(BlockState s) {
         Block b = s.getBlock();
         if (b == DecorBlocks.BLOCKS.get("ban_go") || b == DecorBlocks.BLOCKS.get("ban_tre")) {
-            return 0;
+            return 4;
         }
-        if (b == DecorBlocks.BLOCKS.get("ban_tra") || b == DecorBlocks.BLOCKS.get("phan_go")
-                || b == DecorBlocks.BLOCKS.get("choung_tre")) {
+        if (b == DecorBlocks.BLOCKS.get("ban_tra")) {
             return 1;
+        }
+        if (b == DecorBlocks.BLOCKS.get("phan_go") || b == DecorBlocks.BLOCKS.get("choung_tre")) {
+            return 3;
         }
         if (b == DecorBlocks.BLOCKS.get("mam_com")) {
             return 2;
+        }
+        if (b == DecorBlocks.BLOCKS.get("bo_ban_ghe")) {
+            // bản 1 ô là bàn thấp; bản 2 ô thì chỉ nửa bàn mới đặt món được
+            return switch (s.getValue(TwoPartBlock.PART)) {
+                case SINGLE -> 3;
+                case HEAD -> 4;
+                case FOOT -> -1;
+            };
         }
         if (b instanceof SlabBlock && s.hasProperty(BlockStateProperties.SLAB_TYPE)
                 && s.getValue(BlockStateProperties.SLAB_TYPE) == SlabType.BOTTOM) {

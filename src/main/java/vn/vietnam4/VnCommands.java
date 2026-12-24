@@ -243,6 +243,15 @@ final class VnCommands {
                                                                         IntegerArgumentType.getInteger(c, "y"),
                                                                         IntegerArgumentType.getInteger(c, "z")),
                                                                 StringArgumentType.getString(c, "id"))))))))
+                .then(Commands.literal("sleep")
+                        .then(Commands.argument("x", IntegerArgumentType.integer())
+                                .then(Commands.argument("y", IntegerArgumentType.integer())
+                                        .then(Commands.argument("z", IntegerArgumentType.integer())
+                                                .executes(c -> testSleep(c.getSource(),
+                                                        new BlockPos(IntegerArgumentType.getInteger(c, "x"),
+                                                                IntegerArgumentType.getInteger(c, "y"),
+                                                                IntegerArgumentType.getInteger(c, "z"))))))))
+                .then(Commands.literal("sleeping").executes(c -> testSleeping(c.getSource())))
                 .then(Commands.literal("seats").executes(c -> Seats.count(c.getSource().getServer())))
                 .then(Commands.literal("itemcheck").executes(c -> testItems()))
                 .then(Commands.literal("npc")
@@ -490,6 +499,51 @@ final class VnCommands {
         Seats.discardAt(level, new Vec3(pos.getX() + 0.5, pos.getY() + 0.62, pos.getZ() + 0.5));
         Seats.discardAt(level, new Vec3(pos.getX() + 0.5, pos.getY() + 0.53, pos.getZ() + 0.5));
         return flags;
+    }
+
+    /**
+     * Chõng/phản 2 ô ban đêm: người chơi giả bấm vào (trả 1 nếu khối nhận), rồi thả một con heo nằm ngủ ở nửa HEAD
+     * để testSleeping kiểm tra sau vài tick (người chơi giả không tự ngủ được). -1 nếu không phải chõng/phản.
+     */
+    private static int testSleep(CommandSourceStack src, BlockPos pos) {
+        ServerLevel level = src.getLevel();
+        FakePlayer fp = FakePlayer.get(level);
+        fp.snapTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 3.5);
+        fp.removeVehicle();
+        BlockState state = level.getBlockState(pos);
+        if (!(state.getBlock() instanceof NapBlock b)) {
+            return -1;
+        }
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false);
+        InteractionResult r = b.interact(state, level, pos, fp, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
+        BlockPos head = b.headPos(pos, state);
+        net.minecraft.world.entity.EntityType<?> type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
+                .getValue(net.minecraft.resources.Identifier.withDefaultNamespace("pig"));
+        if (!(type.create(level, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED)
+                instanceof net.minecraft.world.entity.Mob pig)) {
+            return -2;
+        }
+        pig.snapTo(head.getX() + 0.5, head.getY() + 1.0, head.getZ() + 0.5, 0.0f, 0.0f);
+        pig.setNoAi(true);
+        pig.addTag("t_sleep");
+        level.addFreshEntity(pig);
+        pig.startSleeping(head);
+        return r.consumesAction() ? 1 : 0;
+    }
+
+    /** Con heo của testSleep sau vài tick: +1 còn đang ngủ (khối được coi là giường), +10 quay đầu đúng hướng. */
+    private static int testSleeping(CommandSourceStack src) {
+        for (Entity e : src.getLevel().getAllEntities()) {
+            if (e.entityTags().contains("t_sleep") && e instanceof net.minecraft.world.entity.LivingEntity pig) {
+                int flags = pig.isSleeping() ? 1 : 0;
+                if (pig.getBedOrientation() == Direction.SOUTH) {
+                    flags += 10;
+                }
+                pig.discard();
+                return flags;
+            }
+        }
+        return -1;
     }
 
     /** Xé lịch hai lần liền: lần đầu xé được (10), lần hai thì không (0), cộng 100 nếu bảng điểm Phúc Lộc đã có. */
