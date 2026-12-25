@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -32,6 +33,10 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  */
 public class ClayPotBlock extends PotBlock {
     public static final BooleanProperty ON_FIREWOOD = BooleanProperty.create("on_firewood");
+    /** Đứng trên nắp Nồi nấu lớn: 0 không, 1 nồi lớn đặt cao, 2 nồi lớn hạ thấp trên bếp củi. */
+    public static final IntegerProperty PERCH = IntegerProperty.create("perch", 0, 2);
+    private static final VoxelShape ON_POT = Block.box(2.0, -0.8, 2.0, 14.0, 7.2, 14.0);
+    private static final VoxelShape ON_LOW_POT = Block.box(2.0, -8.8, 2.0, 14.0, -0.8, 14.0);
     static final TagKey<Block> BE_NOI_DAT = TagKey.create(Registries.BLOCK, VietNam.id("be_noi_dat"));
     static final String CAN_BEP = "Nồi đất cần đặt trên bếp củi hoặc bếp nấu!";
     private static final VoxelShape ON_TABLE = Block.box(2.0, 0.0, 2.0, 14.0, 8.0, 14.0);
@@ -39,17 +44,21 @@ public class ClayPotBlock extends PotBlock {
 
     public ClayPotBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes, Kind kind) {
         super(props, shapes, kind);
-        this.registerDefaultState(this.defaultBlockState().setValue(ON_FIREWOOD, false));
+        this.registerDefaultState(this.defaultBlockState().setValue(ON_FIREWOOD, false).setValue(PERCH, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(ON_FIREWOOD);
+        builder.add(ON_FIREWOOD, PERCH);
     }
 
     private static boolean isFirewood(BlockState below) {
         return below.getBlock() instanceof CuiBlock;
+    }
+
+    private static int perchOn(BlockState below) {
+        return below.getBlock() instanceof BigPotBlock ? (below.getValue(BigPotBlock.ON_CUI) ? 2 : 1) : 0;
     }
 
     private boolean supported(LevelReader level, BlockPos pos) {
@@ -59,7 +68,7 @@ public class ClayPotBlock extends PotBlock {
     /** Đổi loại nồi (nồi đất ↔ nồi lẩu) mà vẫn giữ kiềng. */
     static BlockState carry(BlockState from, BlockState to) {
         if (from.hasProperty(ON_FIREWOOD) && to.hasProperty(ON_FIREWOOD)) {
-            return to.setValue(ON_FIREWOOD, from.getValue(ON_FIREWOOD));
+            return to.setValue(ON_FIREWOOD, from.getValue(ON_FIREWOOD)).setValue(PERCH, from.getValue(PERCH));
         }
         return to;
     }
@@ -73,8 +82,16 @@ public class ClayPotBlock extends PotBlock {
             }
             return null;
         }
+        BlockState below = ctx.getLevel().getBlockState(pos.below());
+        if (below.getBlock() instanceof BigPotBlock && below.getValue(DISH) > 0) {
+            if (ctx.getPlayer() instanceof ServerPlayer sp) {
+                Fx.bar(sp, "Nồi nấu đang có món, lấy món ra rồi mới đặt được nồi đất lên nắp", ChatFormatting.RED);
+            }
+            return null;
+        }
         return super.getStateForPlacement(ctx)
-                .setValue(ON_FIREWOOD, isFirewood(ctx.getLevel().getBlockState(pos.below())));
+                .setValue(ON_FIREWOOD, isFirewood(below))
+                .setValue(PERCH, perchOn(below));
     }
 
     @Override
@@ -93,9 +110,10 @@ public class ClayPotBlock extends PotBlock {
             popOff(sl, pos, state);
             return;
         }
-        boolean fire = isFirewood(sl.getBlockState(pos.below()));
-        if (state.getValue(ON_FIREWOOD) != fire) {
-            sl.setBlock(pos, state.setValue(ON_FIREWOOD, fire), 3);
+        BlockState below = sl.getBlockState(pos.below());
+        BlockState next = state.setValue(ON_FIREWOOD, isFirewood(below)).setValue(PERCH, perchOn(below));
+        if (next != state) {
+            sl.setBlock(pos, next, 3);
         }
     }
 
@@ -115,7 +133,14 @@ public class ClayPotBlock extends PotBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return state.getValue(ON_FIREWOOD) ? ON_FIRE : ON_TABLE;
+        if (state.getValue(ON_FIREWOOD)) {
+            return ON_FIRE;
+        }
+        return switch (state.getValue(PERCH)) {
+            case 1 -> ON_POT;
+            case 2 -> ON_LOW_POT;
+            default -> ON_TABLE;
+        };
     }
 
     @Override
@@ -124,7 +149,7 @@ public class ClayPotBlock extends PotBlock {
         boolean steam = kind == Kind.LAU ? state.getValue(PORTIONS) > 0 : state.getValue(DISH) > 0;
         if (steam && random.nextInt(3) == 0) {
             level.addParticle(ParticleTypes.WHITE_SMOKE, pos.getX() + 0.35 + random.nextDouble() * 0.3,
-                    pos.getY() + (fire ? 0.15 : 0.45), pos.getZ() + 0.35 + random.nextDouble() * 0.3, 0.0, 0.03, 0.0);
+                    pos.getY() + (fire ? 0.15 : 0.45 - (state.getValue(PERCH) == 2 ? 0.55 : 0.0)), pos.getZ() + 0.35 + random.nextDouble() * 0.3, 0.0, 0.03, 0.0);
         }
         BlockState below = level.getBlockState(pos.below());
         if (!fire || !isFirewood(below) || !CuiBlock.burning(below)) {

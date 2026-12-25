@@ -93,7 +93,9 @@ public final class ViItems {
                                 IntList.of(16711680, 16766720), IntList.of(16766720), true, true)))));
                 case "lixi" -> new LiXiItem(p);
                 default -> d.id().equals("ca_chep") ? new CarpItem(p)
-                        : d.nutrition() >= 0 && !d.id().endsWith("_mieng") && FoodDatBlock.isDish(d.id() + "_dat") ? new DishItem(p, d.id()) : new Item(p);
+                        // niêu cá kho không ăn thẳng từ tay (nutrition -1) nhưng vẫn đặt xuống được
+                        : d.id().equals("ca_kho") || d.nutrition() >= 0 && !d.id().endsWith("_mieng")
+                                && FoodDatBlock.isDish(d.id() + "_dat") ? new DishItem(p, d.id()) : new Item(p);
             };
             Registry.register(BuiltInRegistries.ITEM, id, item);
             ITEMS.add(item);

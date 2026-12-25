@@ -19,7 +19,8 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * Món ăn nấu chín. Cầm trên tay chuột phải vào không khí để ăn như thường; chuột phải vào mặt trên
  * bàn (ban_go, ban_tre, ban_tra) hay mâm cơm để đặt món xuống, hoặc Shift + chuột phải vào mặt trên
- * của bất kỳ khối nào. Món đặt xuống ăn được từng phần (FoodDatBlock).
+ * của bất kỳ khối nào. Riêng niêu cá kho chỉ cần chuột phải (đất, bàn, mâm cơm, bếp củi).
+ * Món đặt xuống ăn được từng phần (FoodDatBlock).
  */
 public class DishItem extends Item {
     private final String dishId;
@@ -37,8 +38,13 @@ public class DishItem extends Item {
         Level level = ctx.getLevel();
         BlockPos below = ctx.getClickedPos();
         int drop = FoodDatBlock.dropFor(level.getBlockState(below));
+        // niêu cá đặt bằng cú bấm thường, trừ khi bấm lên một món đang bày (khỏi chồng niêu lên đĩa)
+        boolean nieu = dishId.equals("ca_kho") && !(level.getBlockState(below).getBlock() instanceof FoodDatBlock);
+        if (nieu && level.getBlockState(below).getBlock() instanceof CuiBlock) {
+            drop = 3;
+        }
         if (drop < 0) {
-            if (!ctx.isSecondaryUseActive()) {
+            if (!nieu && !ctx.isSecondaryUseActive()) {
                 return InteractionResult.PASS;
             }
             drop = 0;
@@ -57,6 +63,9 @@ public class DishItem extends Item {
         BlockState st = block.defaultBlockState()
                 .setValue(DecorBlock.FACING, ctx.getHorizontalDirection().getOpposite())
                 .setValue(FoodDatBlock.DROP, drop);
+        if (!st.canSurvive(sl, target)) {
+            return InteractionResult.PASS;
+        }
         sl.setBlock(target, st, 3);
         Fx.sound(sl, target, SoundEvents.WOOD_PLACE, 0.8f, 1.2f);
         Player player = ctx.getPlayer();

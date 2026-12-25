@@ -16,6 +16,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -88,11 +89,20 @@ public class PotBlock extends DecorBlock {
             }
             return InteractionResult.SUCCESS_SERVER;
         }
+        // cầm nồi đất bấm lên nắp nồi nấu: để trò chơi đặt nồi đất lên
+        if (kind == Kind.NAU && hit.getDirection() == Direction.UP
+                && stack.getItem() instanceof BlockItem bi && bi.getBlock() instanceof ClayPotBlock) {
+            return InteractionResult.PASS;
+        }
         if (kind == Kind.NAU && state.getValue(DISH) == 0) {
             Dishes.Dish d = ViItems.rawDish(stack);
             if (d != null) {
                 if (!(level instanceof ServerLevel sl)) {
                     return InteractionResult.SUCCESS;
+                }
+                if (level.getBlockState(pos.above()).getBlock() instanceof ClayPotBlock) {
+                    Fx.bar(player, "Nhấc nồi đất trên nắp xuống trước đã", ChatFormatting.RED);
+                    return InteractionResult.SUCCESS_SERVER;
                 }
                 cookRaw(sl, pos, state, player, stack, d);
                 return InteractionResult.SUCCESS_SERVER;

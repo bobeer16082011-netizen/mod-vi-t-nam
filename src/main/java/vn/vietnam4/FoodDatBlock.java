@@ -163,7 +163,8 @@ public class FoodDatBlock extends DecorBlock {
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         BlockState st = super.getStateForPlacement(ctx);
         BlockPos at = ctx.getClickedPos();
-        int drop = dropFor(ctx.getLevel().getBlockState(at.below()));
+        BlockState below = ctx.getLevel().getBlockState(at.below());
+        int drop = this instanceof Kho && below.getBlock() instanceof CuiBlock ? 3 : dropFor(below);
         return st.setValue(DROP, Math.max(0, drop));
     }
 

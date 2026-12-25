@@ -410,6 +410,47 @@ jobs:
               "execute if block 16 100 0 vn4:noi_nau[dish=0,ready=false,portions=0] run say TEST_POT_COLLECT_OK" \
               "execute store result score #r t run vn4test count pho" \
               "execute if score #r t matches 3 run say TEST_POT_ITEMS_OK" \
+              "setblock 2 99 22 minecraft:stone" \
+              "setblock 2 100 22 vn4:cui[facing=north]" \
+              "execute store result score #r t run vn4test put 2 100 22 noi_nau" \
+              "execute if score #r t matches 0 if block 2 101 22 minecraft:air run say TEST_BIGPOT_NOBRICK_OK" \
+              "execute store result score #r t run vn4test use 2 100 22 brick2" \
+              "execute if block 2 100 22 vn4:cui[bricks=false] run say TEST_BRICK_SHORT_OK" \
+              "execute store result score #r t run vn4test use 2 100 22 brick" \
+              "execute if block 2 100 22 vn4:cui[bricks=true,state=0] run say TEST_BRICK_ADD_OK" \
+              "execute store result score #r t run vn4test put 2 100 22 noi_nau" \
+              "execute if score #r t matches 1 if block 2 101 22 vn4:noi_nau[on_cui=true] run say TEST_BIGPOT_ON_BRICK_OK" \
+              "execute store result score #r t run vn4test use 2 101 22 rawpho" \
+              "execute if block 2 101 22 vn4:noi_nau[dish=1,portions=3,on_cui=true] run say TEST_BIGPOT_COOK_OK" \
+              "setblock 2 100 22 minecraft:air destroy" \
+              "execute if block 2 101 22 minecraft:air run say TEST_BIGPOT_POPOFF_OK" \
+              "execute positioned 2 100 22 if entity @e[type=minecraft:item,distance=..6,nbt={Item:{id:\"minecraft:brick\"}}] run say TEST_BRICK_DROP_OK" \
+              "setblock 6 99 22 minecraft:stone" \
+              "setblock 6 100 22 vn4:cui[facing=east,bricks=true]" \
+              "setblock 6 101 22 vn4:noi_nau[facing=east]" \
+              "execute if block 6 101 22 vn4:noi_nau[on_cui=true] run say TEST_BIGPOT_AUTOLOW_OK" \
+              "execute store result score #r t run vn4test put 6 101 22 noi_dat" \
+              "execute if score #r t matches 1 if block 6 102 22 vn4:noi_dat[perch=2,on_firewood=false] run say TEST_PERCH_LOW_OK" \
+              "setblock 6 102 22 minecraft:air" \
+              "execute store result score #r t run vn4test use 6 100 22 rawpho" \
+              "execute if block 6 101 22 vn4:noi_nau[dish=1,portions=3,on_cui=true] run say TEST_BIGPOT_FORWARD_OK" \
+              "setblock 10 99 22 minecraft:stone" \
+              "setblock 10 100 22 vn4:noi_nau[facing=north]" \
+              "execute store result score #r t run vn4test put 10 100 22 noi_dat" \
+              "execute if score #r t matches 1 if block 10 101 22 vn4:noi_dat[perch=1] run say TEST_PERCH_HIGH_OK" \
+              "execute store result score #r t run vn4test use 10 100 22 rawpho" \
+              "execute if block 10 100 22 vn4:noi_nau[dish=0,on_cui=false] run say TEST_LID_BLOCKS_COOK_OK" \
+              "setblock 10 101 22 minecraft:air" \
+              "execute store result score #r t run vn4test use 10 100 22 rawpho" \
+              "execute store result score #r t run vn4test put 10 100 22 noi_dat" \
+              "execute if score #r t matches 0 if block 10 100 22 vn4:noi_nau[dish=1] if block 10 101 22 minecraft:air run say TEST_PERCH_BUSY_REFUSED_OK" \
+              "setblock 14 99 22 minecraft:stone" \
+              "setblock 14 100 22 vn4:cui[facing=north]" \
+              "execute store result score #r t run vn4test dish 14 100 22 ca_kho" \
+              "execute if score #r t matches 4 if block 14 101 22 vn4:ca_kho_dat[drop=3] run say TEST_NIEU_CUI_OK" \
+              "setblock 18 99 22 minecraft:stone" \
+              "execute store result score #r t run vn4test dish 18 99 22 ca_kho" \
+              "execute if score #r t matches 1 if block 18 100 22 vn4:ca_kho_dat[drop=0] run say TEST_NIEU_GROUND_OK" \
               "setblock 30 100 0 vn4:noi_lau[facing=south,portions=1]" \
               "execute store result score #r t run vn4test use 30 100 0 none" \
               "execute if block 30 100 0 vn4:noi_dat run say TEST_LAU_END_OK" \

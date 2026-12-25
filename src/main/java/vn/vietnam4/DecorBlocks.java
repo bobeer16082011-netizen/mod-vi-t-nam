@@ -62,12 +62,12 @@ public final class DecorBlocks {
             case "trong_ech" -> new PerkBlock(props, sh, PerkBlock.Kind.DRUM);
             case "cay_dao", "canh_dao" -> new BlossomBlock(props, sh, true);
             case "cay_mai", "canh_mai" -> new BlossomBlock(props, sh, false);
-            case "noi_nau" -> new PotBlock(props, sh, PotBlock.Kind.NAU);
+            case "noi_nau" -> new BigPotBlock(props, sh);
             case "noi_dat" -> new ClayPotBlock(props, sh, PotBlock.Kind.DAT);
             case "noi_lau" -> new ClayPotBlock(props, sh, PotBlock.Kind.LAU);
             case "ban_che_tao" -> new TableBlock(props, sh);
             case "lich" -> new LichBlock(props, sh);
-            case "cui" -> new CuiBlock(props.lightLevel(s -> CuiBlock.burning(s) ? 13 : 0), sh);
+            case "cui" -> new CuiBlock(props.lightLevel(s -> CuiBlock.burning(s) ? 13 : 0).dynamicShape(), sh);
             case "co_dat" -> new FlagBlock(props, sh);
             case "long_den" -> new LanternBlock(props.lightLevel(s -> 13), sh);
             case "ca_kho_dat" -> new FoodDatBlock.Kho(props, sh, e.id());

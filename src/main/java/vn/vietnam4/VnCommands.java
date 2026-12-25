@@ -340,6 +340,8 @@ final class VnCommands {
             case "rawsuong" -> ViItems.stack("suong_sao_song", 1);
             case "knife" -> new ItemStack(Items.IRON_SWORD);
             case "chopsticks" -> new ItemStack(DecorBlocks.BLOCKS.get("bat_dua").asItem());
+            case "brick" -> new ItemStack(Items.BRICK, 4);
+            case "brick2" -> new ItemStack(Items.BRICK, 2);
             default -> ItemStack.EMPTY;
         };
         fp.setItemInHand(InteractionHand.MAIN_HAND, stack);
