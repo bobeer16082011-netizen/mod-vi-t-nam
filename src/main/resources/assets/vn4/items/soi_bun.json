@@ -4,7 +4,7 @@
   "property": "minecraft:display_context",
   "cases": [
    {
-    "when": "gui",
+    "when": ["gui", "ground", "fixed"],
     "model": {
      "type": "minecraft:model",
      "model": "vn4:item/soi_bun_2d"
