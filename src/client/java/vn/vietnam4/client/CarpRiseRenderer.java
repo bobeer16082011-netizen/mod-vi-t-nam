@@ -50,8 +50,8 @@ public class CarpRiseRenderer extends EntityRenderer<CarpRiseEntity, CarpRiseSta
 		float grow = 0.3F + 0.7F * Math.min(1.0F, state.ageInTicks / 40.0F);
 		pose.pushPose();
 		pose.translate(0.0F, 0.9F * grow, 0.0F);
-		pose.mulPose(Axis.YP.rotationDegrees(180.0F - state.yRot));
-		pose.mulPose(Axis.XP.rotationDegrees(-state.xRot));
+		pose.rotateDegrees(Axis.YP, 180.0F - state.yRot);
+		pose.rotateDegrees(Axis.XP, -state.xRot);
 		pose.translate(0.0F, -0.9F * grow, 0.0F);
 
 		pose.pushPose();

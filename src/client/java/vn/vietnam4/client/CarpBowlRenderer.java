@@ -65,7 +65,7 @@ public class CarpBowlRenderer implements BlockEntityRenderer<CarpBowlBlockEntity
 		if (state.onAltar) {
 			// khớp với mô hình ca_chep_dat_altar: thu nhỏ 0.55, lùi ra mép trước bàn thờ, hạ 6.5 điểm ảnh
 			pose.translate(0.5F, 0.0F, 0.5F);
-			pose.mulPose(Axis.YP.rotationDegrees(-state.facing));
+			pose.rotateDegrees(Axis.YP, -state.facing);
 			pose.translate(0.0F, -6.5F / 16.0F, -4.0F / 16.0F);
 			pose.scale(0.55F, 0.55F, 0.55F);
 			pose.translate(-0.5F, 0.0F, -0.5F);
@@ -75,7 +75,7 @@ public class CarpBowlRenderer implements BlockEntityRenderer<CarpBowlBlockEntity
 		float a = state.swim.ageInTicks * 0.07F;
 		float r = 1.5F / 16.0F;
 		pose.translate(0.5F + (float) Math.sin(a) * r, 3.6F / 16.0F - 0.5625F * SCALE, 0.5F + (float) Math.cos(a) * r);
-		pose.mulPose(Axis.YP.rotationDegrees((float) Math.toDegrees(a) - 90.0F));
+		pose.rotateDegrees(Axis.YP, (float) Math.toDegrees(a) - 90.0F);
 		pose.scale(-SCALE, -SCALE, SCALE);
 		pose.translate(0.0F, -1.501F, 0.0F);
 		collector.submitModel(this.carp, state.swim, pose, CARP, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
