@@ -63,7 +63,7 @@ public class CarpRiseRenderer extends EntityRenderer<CarpRiseEntity, CarpRiseSta
 
 		pose.pushPose();
 		float ts = 0.85F * grow;
-		pose.translate(0.0F, 0.6F * grow, 0.1F * grow);
+		pose.translate(0.0F, 0.76F * grow, 0.1F * grow);
 		pose.scale(-ts, -ts, ts);
 		pose.translate(0.0F, -1.501F, 0.0F);
 		collector.submitModel(this.tao, state, pose, TAO, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, state.outlineColor);
