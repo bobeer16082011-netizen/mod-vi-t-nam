@@ -376,6 +376,23 @@ jobs:
               "setblock 20 100 9 minecraft:oak_log" \
               "execute if block 20 100 8 vn4:vong[facing=east,post_l=true,post_r=false] run say TEST_POST_ROT_OK" \
               "setblock 20 100 8 minecraft:air destroy" \
+              "setblock 26 99 12 minecraft:stone" \
+              "execute store result score #r t run vn4test carp 26 99 12" \
+              "execute if score #r t matches 1 if block 26 100 12 vn4:ca_chep_dat[fish=true,on_altar=false,drop=0] run say TEST_CARP_PLACE_OK" \
+              "setblock 28 99 12 vn4:ban_tho[facing=north]" \
+              "execute store result score #r t run vn4test use 28 99 12 carp" \
+              "execute if score #r t matches 0 if block 28 100 12 minecraft:air run say TEST_CARP_ALTAR_PASS_OK" \
+              "execute store result score #r t run vn4test carp 28 99 12" \
+              "execute if score #r t matches 1 if block 28 100 12 vn4:ca_chep_dat[on_altar=true] run say TEST_CARP_ALTAR_OK" \
+              "setblock 30 99 12 vn4:ban_go[facing=north]" \
+              "execute store result score #r t run vn4test carp 30 99 12" \
+              "execute if score #r t matches 1 if block 30 100 12 vn4:ca_chep_dat[drop=4] run say TEST_CARP_TABLE_OK" \
+              "execute store result score #r t run vn4test ritual 26 100 12" \
+              "execute if score #r t matches 1 if block 26 100 12 vn4:ca_chep_dat[fish=false] if entity @e[type=vn4:ca_chep_vang] run say TEST_RITUAL_START_OK" \
+              "execute store result score #r t run vn4test use 26 100 12 carp" \
+              "execute if score #r t matches 1 if block 26 100 12 vn4:ca_chep_dat[fish=true] run say TEST_CARP_REFILL_OK" \
+              "execute store result score #r t run vn4test use 26 100 12 shift" \
+              "execute if block 26 100 12 minecraft:air run say TEST_CARP_PICKUP_OK" \
               "time of minecraft:overworld set day" \
               "tick sprint 3300" \
               "@wait" \
@@ -413,6 +430,11 @@ jobs:
               "execute store result score #s t run vn4test seats" \
               "execute if score #s t matches 0 run say TEST_HAMMOCK_SEAT_GONE_OK" \
               "kill @e[tag=t_pig]" \
+              "execute unless entity @e[type=vn4:ca_chep_vang] run say TEST_RITUAL_END_OK" \
+              "time of minecraft:overworld set 11600" \
+              "tick sprint 200" \
+              "@wait1" \
+              "execute if block 28 100 12 vn4:ca_chep_dat[fish=false] run say TEST_DUSK_OK" \
               "execute store result score #r t run vn4 donsach" \
               "execute if score #r t matches 0.. run say TEST_DONSACH_OK" \
               "list" ; do

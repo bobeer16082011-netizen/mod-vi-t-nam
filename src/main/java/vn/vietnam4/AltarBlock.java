@@ -45,6 +45,9 @@ public class AltarBlock extends DecorBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
+        if (stack.getItem() instanceof CarpItem) {
+            return InteractionResult.PASS;
+        }
         if (stack.getItem() != Items.FLINT_AND_STEEL) {
             return InteractionResult.TRY_WITH_EMPTY_HAND;
         }

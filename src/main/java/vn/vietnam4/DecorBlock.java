@@ -57,7 +57,7 @@ public class DecorBlock extends HorizontalDirectionalBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                           InteractionHand hand, BlockHitResult hit) {
-        if (stack.getItem() instanceof DishItem || stack.getItem() instanceof BlockItem
+        if (stack.getItem() instanceof DishItem || (stack.getItem() instanceof BlockItem || stack.getItem() instanceof CarpItem)
                 && hit.getDirection() == Direction.UP && FoodDatBlock.dropFor(state) >= 0) {
             return InteractionResult.PASS;
         }

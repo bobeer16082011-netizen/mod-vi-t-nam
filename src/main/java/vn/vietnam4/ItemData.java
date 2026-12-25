@@ -29,7 +29,7 @@ final class ItemData {
         new Def("bun_bo_hue_song", "Bún bò Huế (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Cầm trên tay, chuột phải vào Nồi nấu để nấu chín"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
         new Def("bun_cha", "Bún chả", "GOLD", new String[]{"Chả nướng thơm, bún tươi và nước chấm chua ngọt"}, 0, 11, 13.0f, false, 4.0f, "eat", "", false, 0, false, ""),
         new Def("bun_cha_song", "Bún chả (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Cầm trên tay, chuột phải vào Nồi nấu để nấu chín"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
-        new Def("ca_chep", "Cá chép tiễn Ông Táo", "GOLD", new String[]{"Thả xuống nước để tiễn Táo quân về trời"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
+        new Def("ca_chep", "Cá chép tiễn Ông Táo", "GOLD", new String[]{"Đặt chậu cá xuống, chiều tối cá chở ông Táo về trời"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
         new Def("ca_kho", "Cá kho tộ", "GOLD", new String[]{"Cá kho trong nồi đất, đậm đà", "Ăn với cơm trắng là hết sảy"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
         new Def("ca_phe", "Cà phê sữa đá", "GOLD", new String[]{"Đậm đà, tỉnh táo: tốc độ và đào nhanh 2 phút"}, 0, 0, 0.0f, true, 3.0f, "drink", "speed:2400:0;haste:2400:0", false, 0, false, ""),
         new Def("ca_phe_song", "Cà phê sữa đá (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Cầm trên tay, chuột phải vào Nồi nấu để nấu chín"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),

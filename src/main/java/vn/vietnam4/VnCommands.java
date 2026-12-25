@@ -251,6 +251,12 @@ final class VnCommands {
                                                         new BlockPos(IntegerArgumentType.getInteger(c, "x"),
                                                                 IntegerArgumentType.getInteger(c, "y"),
                                                                 IntegerArgumentType.getInteger(c, "z"))))))))
+                .then(Commands.literal("carp")
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .executes(c -> testCarp(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "pos")))))
+                .then(Commands.literal("ritual")
+                        .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                .executes(c -> testRitual(c.getSource(), BlockPosArgument.getLoadedBlockPos(c, "pos")))))
                 .then(Commands.literal("sleeping").executes(c -> testSleeping(c.getSource())))
                 .then(Commands.literal("seats").executes(c -> Seats.count(c.getSource().getServer())))
                 .then(Commands.literal("itemcheck").executes(c -> testItems()))
@@ -330,6 +336,7 @@ final class VnCommands {
             case "fish1" -> new ItemStack(Items.COD, 1);
             case "fish2" -> new ItemStack(Items.COD, 2);
             case "rawpho" -> ViItems.stack("pho_song", 3);
+            case "carp" -> ViItems.stack("ca_chep", 1);
             case "rawsuong" -> ViItems.stack("suong_sao_song", 1);
             case "knife" -> new ItemStack(Items.IRON_SWORD);
             case "chopsticks" -> new ItemStack(DecorBlocks.BLOCKS.get("bat_dua").asItem());
@@ -361,6 +368,28 @@ final class VnCommands {
         BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos).add(0.0, 0.5, 0.0), Direction.UP, pos, false);
         stack.useOn(new UseOnContext(fp, InteractionHand.MAIN_HAND, hit));
         return level.getBlockState(pos.above()).is(DecorBlocks.BLOCKS.get(id)) ? 1 : 0;
+    }
+
+    /** Cầm cá chép bấm mặt trên khối ở pos. Trả 1 nếu chậu cá hiện ra. */
+    private static int testCarp(CommandSourceStack src, BlockPos pos) {
+        ServerLevel level = src.getLevel();
+        FakePlayer fp = FakePlayer.get(level);
+        fp.snapTo(pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 3.5);
+        fp.setShiftKeyDown(false);
+        ItemStack stack = ViItems.stack("ca_chep", 1);
+        fp.setItemInHand(InteractionHand.MAIN_HAND, stack);
+        BlockHitResult hit = new BlockHitResult(Vec3.atCenterOf(pos).add(0.0, 0.5, 0.0), Direction.UP, pos, false);
+        stack.useOn(new UseOnContext(fp, InteractionHand.MAIN_HAND, hit));
+        return level.getBlockState(pos.above()).is(CaChep.BOWL) ? 1 : 0;
+    }
+
+    /** Làm lễ ngay (không chờ chiều tối) ở chậu cá tại pos. */
+    private static int testRitual(CommandSourceStack src, BlockPos pos) {
+        BlockState state = src.getLevel().getBlockState(pos);
+        if (!state.is(CaChep.BOWL) || !state.getValue(CarpBowlBlock.FISH)) {
+            return 0;
+        }
+        return CaChep.startRitual(src.getLevel(), pos, state) ? 1 : 0;
     }
 
     /** Kiểm tra mọi vật phẩm Java đã đăng ký đúng. Trả số lỗi (0 là tốt). */

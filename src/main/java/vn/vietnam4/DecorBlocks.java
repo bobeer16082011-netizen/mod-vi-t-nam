@@ -110,7 +110,7 @@ public final class DecorBlocks {
         return shapes(e.x0(), e.y0(), e.z0(), e.x1(), e.y1(), e.z1());
     }
 
-    private static Map<Direction, VoxelShape> shapes(double x0, double y0, double z0, double x1, double y1, double z1) {
+    static Map<Direction, VoxelShape> shapes(double x0, double y0, double z0, double x1, double y1, double z1) {
         Map<Direction, VoxelShape> m = new EnumMap<>(Direction.class);
         m.put(Direction.NORTH, box(x0, z0, x1, z1, y0, y1, 0));
         m.put(Direction.EAST, box(x0, z0, x1, z1, y0, y1, 1));

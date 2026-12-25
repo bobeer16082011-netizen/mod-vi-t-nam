@@ -15,6 +15,7 @@ public class VietNam implements ModInitializer {
 	public void onInitialize() {
 		ViItems.init();
 		DecorBlocks.init();
+		CaChep.init();
 		VnCommands.init();
 		Npcs.init();
 		NapBlock.registerSleepEvents();

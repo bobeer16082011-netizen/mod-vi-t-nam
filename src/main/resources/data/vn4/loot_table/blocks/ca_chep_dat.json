@@ -1,0 +1,44 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "bonus_rolls": 0,
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "vn4:ca_chep_dat",
+     "properties": {
+      "fish": "true"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "vn4:ca_chep"
+    }
+   ]
+  },
+  {
+   "rolls": 1,
+   "bonus_rolls": 0,
+   "conditions": [
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "vn4:ca_chep_dat",
+     "properties": {
+      "fish": "false"
+     }
+    }
+   ],
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "minecraft:bowl"
+    }
+   ]
+  }
+ ],
+ "random_sequence": "vn4:blocks/ca_chep_dat"
+}
