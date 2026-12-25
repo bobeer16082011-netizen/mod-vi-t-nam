@@ -199,7 +199,7 @@ public class CuiBlock extends DecorBlock {
         }
         BlockState up = level.getBlockState(pos.above());
         if (sunk(up) != null && (burning(state) || hit.getLocation().y - pos.getY() >= 0.5)) {
-            return ((DecorBlock) up.getBlock()).useWithoutItem(up, level, pos.above(), player, hit);
+            return ((DecorBlock) up.getBlock()).interact(up, level, pos.above(), player, InteractionHand.MAIN_HAND, ItemStack.EMPTY, hit);
         }
         switch (state.getValue(STATE)) {
             case 0 -> Fx.bar(player, "Cầm bật lửa (flint and steel) hoặc cục lửa chuột phải để nhóm lửa", ChatFormatting.GOLD);
