@@ -1,0 +1,109 @@
+package vn.vietnam4.test;
+
+import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
+import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.CameraType;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Pose;
+
+/** Chạy thử trong máy khách thật: dựng cảnh, thao tác như người chơi, chụp hình để kiểm bằng mắt. */
+public class ClientShots implements FabricClientGameTest {
+    private static final int KEY_F1 = 290;
+
+    @Override
+    public void runTest(ClientGameTestContext context) {
+        try (TestSingleplayerContext world = context.worldBuilder().create()) {
+            TestServerContext server = world.getServer();
+            context.waitTicks(60);
+            for (String c : new String[] {
+                    "time of minecraft:overworld set day",
+                    "weather clear",
+                    "fill -10 99 -10 14 99 10 minecraft:smooth_stone",
+                    "fill -10 100 -10 14 106 10 minecraft:air",
+                    "gamemode creative @a",
+                    "tp @a 0.5 100 4.5 180 20"}) {
+                server.runCommand(c);
+            }
+            context.waitTicks(10);
+            context.getInput().pressKey(KEY_F1);
+            hammock(context, server);
+            decor(context, server);
+        }
+    }
+
+    private static void hammock(ClientGameTestContext context, TestServerContext server) {
+        server.runCommand("setblock 0 100 0 vn4:vong[facing=north,dong=true]");
+        server.runCommand("setblock -6 100 -2 minecraft:oak_log");
+        server.runCommand("setblock -2 100 -2 minecraft:oak_log");
+        server.runCommand("setblock -4 100 -2 vn4:vong_hoa[facing=north,dong=true]");
+        server.runCommand("tp @a -1.5 101 3.5 180 22");
+        context.waitTicks(60);
+        context.takeScreenshot("01_vong_trong");
+
+        // nằm võng bằng cách bấm chuột phải như người chơi
+        server.runCommand("tp @a 0.5 100 2.2 180 32");
+        context.waitTicks(20);
+        context.getInput().pressKey(options -> options.keyUse);
+        context.waitTicks(60);
+        context.takeScreenshot("02_nam_goc_nhin_thu_nhat");
+        context.runOnClient(mc -> {
+            mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
+            mc.player.setYRot(180.0f);
+            mc.player.setXRot(30.0f);
+        });
+        context.waitTicks(20);
+        context.takeScreenshot("03_nam_nhin_tu_ben");
+        context.waitTicks(12);
+        context.takeScreenshot("04_nam_nhin_tu_ben_nhip_sau");
+        context.runOnClient(mc -> {
+            mc.player.setYRot(90.0f);
+            mc.player.setXRot(15.0f);
+        });
+        context.waitTicks(10);
+        context.takeScreenshot("05_nam_nhin_doc_vong");
+        String lying = server.computeOnServer(s -> {
+            ServerPlayer p = s.getPlayerList().getPlayers().get(0);
+            return (p.getPose() == Pose.SLEEPING && p.isPassenger() ? "DAT " : "HONG ") + p.getPose() + " " + p.position();
+        });
+        System.out.println("CLIENT_TEST_HAMMOCK_POSE " + lying);
+        context.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+        context.getInput().holdKeyFor(options -> options.keyShift, 10);
+        context.waitTicks(20);
+        String up = server.computeOnServer(s -> {
+            ServerPlayer p = s.getPlayerList().getPlayers().get(0);
+            return (p.isPassenger() || p.getPose() == Pose.SLEEPING ? "HONG " : "DAT ") + p.getPose();
+        });
+        System.out.println("CLIENT_TEST_HAMMOCK_UP " + up);
+        if (!lying.startsWith("DAT") || !up.startsWith("DAT")) {
+            throw new AssertionError("Nam vong sai: " + lying + " / " + up);
+        }
+    }
+
+    private static void decor(ClientGameTestContext context, TestServerContext server) {
+        for (String c : new String[] {
+                "fill -10 100 -10 14 106 10 minecraft:air",
+                "setblock -3 103 0 minecraft:oak_planks",
+                "setblock -3 102 0 vn4:long_den[mount=ceiling,dong=true]",
+                "setblock -1 101 -1 minecraft:oak_planks",
+                "setblock -1 101 0 vn4:long_den[mount=wall,facing=south,dong=true]",
+                "setblock 1 100 0 vn4:long_den[mount=floor,facing=south,dong=true]",
+                "setblock 3 100 0 vn4:chu_phuc[facing=south,dong=true]",
+                "setblock 5 100 0 vn4:cau_doi[facing=south,dong=true]",
+                "setblock 7 100 0 vn4:co_dat[facing=south,bay=true]",
+                "weather rain",
+                "tp @a 1.5 101 5.0 180 12"}) {
+            server.runCommand(c);
+        }
+        context.waitTicks(80);
+        context.takeScreenshot("06_long_den_cau_doi_1");
+        context.waitTicks(17);
+        context.takeScreenshot("07_long_den_cau_doi_2");
+        server.runCommand("weather clear");
+        server.runCommand("time of minecraft:overworld set 14000");
+        server.runCommand("tp @a -0.8 101 3.2 180 0");
+        context.waitTicks(40);
+        context.takeScreenshot("08_long_den_ban_dem");
+    }
+}

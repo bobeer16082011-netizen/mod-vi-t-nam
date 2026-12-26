@@ -375,6 +375,17 @@ jobs:
               "setblock 20 100 8 vn4:vong[facing=east]" \
               "setblock 20 100 9 minecraft:oak_log" \
               "execute if block 20 100 8 vn4:vong[facing=east,post_l=true,post_r=false] run say TEST_POST_ROT_OK" \
+              "setblock 10 100 24 vn4:vong[facing=north]" \
+              "setblock 8 100 24 minecraft:oak_log" \
+              "setblock 12 100 24 minecraft:oak_log" \
+              "@wait1" \
+              "execute if block 10 100 24 vn4:vong[post_l=false,post_r=false] run say TEST_VONG_FAR_OK" \
+              "setblock 8 100 24 minecraft:air" \
+              "@wait1" \
+              "execute if block 10 100 24 vn4:vong[post_l=true,post_r=false] run say TEST_VONG_FAR_BACK_OK" \
+              "setblock 9 100 24 minecraft:oak_fence" \
+              "execute if block 10 100 24 vn4:vong[post_l=false,post_r=false] run say TEST_VONG_FENCE_OK" \
+              "fill 8 100 24 12 100 24 minecraft:air" \
               "setblock 20 100 8 minecraft:air destroy" \
               "setblock 26 99 12 minecraft:stone" \
               "execute store result score #r t run vn4test carp 26 99 12" \
@@ -462,7 +473,7 @@ jobs:
               "execute store result score #s t run vn4test seats" \
               "execute if score #s t matches 0 run say TEST_SEAT_BLOCK_GONE_OK" \
               "kill @e[tag=t_pig]" \
-              "summon minecraft:pig 20.5 100.8 0.5 {Tags:[\"t_pig\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b}" \
+              "summon minecraft:pig 20.98 100.58 0.5 {Tags:[\"t_pig\"],NoAI:1b,NoGravity:1b,PersistenceRequired:1b}" \
               "execute store result score #s t run vn4test sitpig" \
               "execute if score #s t matches 1 run say TEST_HAMMOCK_SIT_OK" \
               "setblock 19 100 0 minecraft:oak_log" \

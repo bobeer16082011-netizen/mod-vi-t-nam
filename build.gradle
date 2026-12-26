@@ -29,6 +29,16 @@ loom {
 	}
 }
 
+// Chay thu may khach tren CI: vao mot the gioi that, dat khoi, thao tac va chup hinh (src/gametest).
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "vietnam4-test"
+		enableGameTests = false
+		eula = true
+	}
+}
+
 dependencies {
 	// To change the versions see the gradle.properties file
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"

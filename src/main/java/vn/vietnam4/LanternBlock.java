@@ -5,14 +5,20 @@ import java.util.Map;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -25,7 +31,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
  * Lồng đèn lụa: không bao giờ lơ lửng. MOUNT = floor (đứng trên cột gỗ chữ L), wall (tay đỡ gỗ từ tường,
  * FACING là hướng quay ra khỏi tường), ceiling (xích treo trần). Mất chỗ tựa thì đèn rơi thành vật phẩm.
  */
-public class LanternBlock extends DecorBlock {
+public class LanternBlock extends DecorBlock implements EntityBlock {
     public enum Mount implements StringRepresentable {
         FLOOR("floor"), WALL("wall"), CEILING("ceiling");
 
@@ -48,8 +54,8 @@ public class LanternBlock extends DecorBlock {
     private final VoxelShape ceiling = Shapes.or(BODY, Block.box(6.5, 13.4, 6.5, 9.5, 16.0, 9.5));
 
     public LanternBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes) {
-        super(props, shapes);
-        this.registerDefaultState(this.defaultBlockState().setValue(MOUNT, Mount.FLOOR));
+        super(props.randomTicks(), shapes);
+        this.registerDefaultState(this.defaultBlockState().setValue(MOUNT, Mount.FLOOR).setValue(SwayBlockEntity.DONG, false));
         // tay đỡ chạy từ giữa đèn ra phía sau (ngược hướng mặt trước)
         wall.put(Direction.NORTH, Shapes.or(BODY, Block.box(7.0, 13.4, 6.0, 9.0, 16.0, 16.0)));
         wall.put(Direction.SOUTH, Shapes.or(BODY, Block.box(7.0, 13.4, 0.0, 9.0, 16.0, 10.0)));
@@ -64,7 +70,7 @@ public class LanternBlock extends DecorBlock {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(MOUNT);
+        builder.add(MOUNT, SwayBlockEntity.DONG);
     }
 
     private static Direction supportSide(BlockState state) {
@@ -95,7 +101,7 @@ public class LanternBlock extends DecorBlock {
         }
         for (BlockState s : new BlockState[] {first, base.setValue(MOUNT, Mount.FLOOR), base.setValue(MOUNT, Mount.CEILING)}) {
             if (s.canSurvive(ctx.getLevel(), ctx.getClickedPos())) {
-                return s;
+                return s.setValue(SwayBlockEntity.DONG, true);
             }
         }
         return null;
@@ -117,5 +123,30 @@ public class LanternBlock extends DecorBlock {
             case WALL -> wall.get(state.getValue(FACING));
             case FLOOR -> floor.get(state.getValue(FACING));
         };
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new SwayBlockEntity(pos, state);
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        if ((BlockEntityType<?>) type != SwayBlockEntity.TYPE || !level.isClientSide()) {
+            return null;
+        }
+        return (l, p, s, be) -> ((SwayBlockEntity) be).clientTick(l, p, s);
+    }
+
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return !state.getValue(SwayBlockEntity.DONG);
+    }
+
+    @Override
+    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (!state.getValue(SwayBlockEntity.DONG)) {
+            level.setBlock(pos, state.setValue(SwayBlockEntity.DONG, true), 3);
+        }
     }
 }

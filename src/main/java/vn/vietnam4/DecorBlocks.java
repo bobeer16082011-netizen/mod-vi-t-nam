@@ -69,6 +69,7 @@ public final class DecorBlocks {
             case "lich" -> new LichBlock(props, sh);
             case "cui" -> new CuiBlock(props.lightLevel(s -> CuiBlock.burning(s) ? 13 : 0).dynamicShape(), sh);
             case "co_dat" -> new FlagBlock(props, sh);
+            case "cau_doi", "chu_phuc", "chu_loc", "chu_tho" -> new ScrollBlock(props, sh);
             case "long_den" -> new LanternBlock(props.lightLevel(s -> 13), sh);
             case "ca_kho_dat" -> new FoodDatBlock.Kho(props, sh, e.id());
             default -> FoodDatBlock.isDish(e.id()) ? new FoodDatBlock(props, sh, e.id()) : new DecorBlock(props, sh);
@@ -88,6 +89,9 @@ public final class DecorBlocks {
             ITEM_BY_ID.put(e.id(), item);
         }
         FlagBlock.register(BLOCKS.get("co_dat"));
+        SwayBlockEntity.register(BLOCKS.values().stream()
+                .filter(b -> b instanceof HammockBlock || b instanceof LanternBlock || b instanceof ScrollBlock)
+                .toArray(Block[]::new));
         Identifier tabId = VietNam.id("decor");
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, tabId,
                 CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
