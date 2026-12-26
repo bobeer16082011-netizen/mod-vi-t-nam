@@ -32,6 +32,7 @@ public class ClientShots implements FabricClientGameTest {
             context.getInput().pressKey(KEY_F1);
             hammock(context, server);
             decor(context, server);
+            npcs(context, server);
         }
     }
 
@@ -80,6 +81,26 @@ public class ClientShots implements FabricClientGameTest {
         System.out.println("CLIENT_TEST_HAMMOCK_UP " + up);
         if (!lying.startsWith("DAT") || !up.startsWith("DAT")) {
             throw new AssertionError("Nam vong sai: " + lying + " / " + up);
+        }
+    }
+
+    /** Ông đồ, ông bán hàng và đoàn múa lân: gọi bằng đúng lệnh người chơi dùng. */
+    private static void npcs(ClientGameTestContext context, TestServerContext server) {
+        for (String c : new String[] {"vn4 donsach", "time of minecraft:overworld set day",
+                "fill -10 100 -10 14 106 10 minecraft:air"}) {
+            server.runCommand(c);
+        }
+        String[] kinds = {"odo", "thuong", "lan"};
+        for (int i = 0; i < kinds.length; i++) {
+            server.runCommand("tp @a 1.5 100 8.0 180 5");
+            context.waitTicks(10);
+            server.runCommand("execute as @p at @s run " + kinds[i]);
+            context.waitTicks(30);
+            context.takeScreenshot("1" + i + "_" + kinds[i] + "_a");
+            context.waitTicks(5);
+            context.takeScreenshot("1" + i + "_" + kinds[i] + "_b");
+            server.runCommand("execute as @p at @s run " + kinds[i] + " ve");
+            context.waitTicks(10);
         }
     }
 

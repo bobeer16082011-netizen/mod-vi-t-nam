@@ -1,6 +1,1 @@
-{
- "model": {
-  "type": "minecraft:model",
-  "model": "vn4:item/npc_thuong_2"
- }
-}
+{"model":{"type":"minecraft:model","model":"vn4:item/npc_thuong_2"}}

@@ -54,7 +54,8 @@ public final class ViItems {
         "npc_odo", "npc_odo_1", "npc_odo_2", "npc_odo_3",
         "npc_thuong", "npc_thuong_1", "npc_thuong_2", "npc_thuong_3",
         "lan_dance", "lan_dance_1", "lan_dance_2", "lan_dance_3",
-        "lan_nhac", "lan_nhac_1", "lan_nhac_2", "lan_nhac_3"};
+        "lan_nhac", "lan_nhac_1", "lan_nhac_2", "lan_nhac_3",
+        "lan_dia", "lan_dia_1", "lan_dia_2", "lan_dia_3"};
 
     private ViItems() {}
 

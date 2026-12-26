@@ -128,6 +128,9 @@ final class Npcs {
         if (tags.contains("vn_fig_lan2")) {
             return "lan_nhac";
         }
+        if (tags.contains("vn_fig_dia")) {
+            return "lan_dia";
+        }
         return null;
     }
 
@@ -425,10 +428,13 @@ final class Npcs {
             run(level, String.format(Locale.ROOT,
                     "summon minecraft:interaction %s %s %s {Tags:[\"vn_lan\",\"vn_life_180\"],width:2.6f,height:2.8f,response:1b}",
                     num(x), num(y), num(z)));
-            run(level, display("\"vn_lan_d\",\"vn_fig\",\"vn_fig_lan\"", "lan_dance", x, y, z, yaw, 2.2, 1.1));
+            run(level, display("\"vn_lan_d\",\"vn_fig\",\"vn_fig_lan\"", "lan_dance", x, y, z, yaw, 1.45, 1.45));
             run(level, label("lan", "Đoàn múa lân", "gold", x, y + 3.3, z));
             run(level, display("\"vn_lan_d\",\"vn_fig\",\"vn_fig_lan2\"", "lan_nhac",
-                    x + lx * 2.9 + fx * -0.2, y, z + lz * 2.9 + fz * -0.2, yaw, 1.8, 0.9));
+                    x + lx * 2.9 + fx * -0.2, y, z + lz * 2.9 + fz * -0.2, yaw, 0.9375, 0.9961));
+            // Ông Địa bụng phệ cầm quạt mo múa dẫn lân ở bên kia
+            run(level, display("\"vn_lan_d\",\"vn_fig\",\"vn_fig_dia\"", "lan_dia",
+                    x - lx * 2.4 + fx * 0.6, y, z - lz * 2.4 + fz * 0.6, yaw, 0.9375, 1.084));
             return;
         }
         boolean odo = kind == ODO;
@@ -444,7 +450,7 @@ final class Npcs {
         String dtag = "\"" + tag + "_d\"";
         run(level, display(dtag, "chieu", x, y + 0.5, z, yaw, 1.0, 0));
         run(level, display(dtag + ",\"vn_fig\",\"vn_fig_" + (odo ? "odo" : "thuong") + "\"",
-                odo ? "npc_odo" : "npc_thuong", x, y, z, yaw, 0.9375, 1.41));
+                odo ? "npc_odo" : "npc_thuong", x, y, z, yaw, 0.9375, odo ? 1.0591 : 1.142));
         run(level, label(odo ? "odo" : "thuong", name, color, x, y + 2.55, z));
         double side = odo ? 1.3 : 1.8;
         run(level, display(dtag, odo ? "chu_phuc" : "am_chen", x + lx * side + fx * 0.3, y + 0.5, z + lz * side + fz * 0.3, yaw, 1.0, 0));
