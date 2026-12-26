@@ -26,7 +26,9 @@ public class ClientShots implements FabricClientGameTest {
                     "tp @a 0.5 100 4.5 180 20"}) {
                 server.runCommand(c);
             }
-            context.waitTicks(10);
+            // cho tin nhan mo dan, don khach le hoi ra khoi ong kinh
+            context.waitTicks(240);
+            server.runCommand("vn4 donsach");
             context.getInput().pressKey(KEY_F1);
             hammock(context, server);
             decor(context, server);
