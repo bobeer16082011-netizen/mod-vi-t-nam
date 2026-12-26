@@ -124,14 +124,6 @@ public class CuiBlock extends DecorBlock {
         return super.getDestroyProgress(state, player, level, pos);
     }
 
-    @Override
-    protected void affectNeighborsAfterRemoval(BlockState state, ServerLevel level, BlockPos pos, boolean movedByPiston) {
-        super.affectNeighborsAfterRemoval(state, level, pos, movedByPiston);
-        if (state.getValue(BRICKS) && !level.getBlockState(pos).is(this)) {
-            Block.popResource(level, pos, new ItemStack(Items.BRICK, 4));
-        }
-    }
-
     private InteractionResult addBricks(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player) {
         if (!(level instanceof ServerLevel sl)) {
             return InteractionResult.SUCCESS;

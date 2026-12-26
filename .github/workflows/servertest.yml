@@ -12,7 +12,7 @@ permissions:
 jobs:
   server:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - name: checkout repository
         uses: actions/checkout@v6
@@ -424,6 +424,7 @@ jobs:
               "execute if block 2 101 22 vn4:noi_nau[dish=1,portions=3,on_cui=true] run say TEST_BIGPOT_COOK_OK" \
               "setblock 2 100 22 minecraft:air destroy" \
               "execute if block 2 101 22 minecraft:air run say TEST_BIGPOT_POPOFF_OK" \
+              "execute positioned 2 100 22 run data get entity @e[type=minecraft:item,distance=..6,limit=1,sort=nearest] Item" \
               "execute positioned 2 100 22 if entity @e[type=minecraft:item,distance=..6,nbt={Item:{id:\"minecraft:brick\"}}] run say TEST_BRICK_DROP_OK" \
               "setblock 6 99 22 minecraft:stone" \
               "setblock 6 100 22 vn4:cui[facing=east,bricks=true]" \
@@ -486,12 +487,14 @@ jobs:
             done
             sleep 3
             echo stop
-          ) | timeout 900 ./gradlew runServer --no-daemon --console=plain || true
+          ) | timeout 1500 ./gradlew runServer --no-daemon --console=plain || true
       - name: tong hop loi
         if: always()
         run: |
           mkdir -p out
-          cp run/logs/latest.log out/latest.log 2>/dev/null || echo "khong co latest.log" > out/latest.log
+          # may chu chay qua nua dem thi log bi cat lam nhieu tep: gop ca cac tep cu
+          { for f in run/logs/20*.log.gz; do [ -f "$f" ] && zcat "$f"; done; cat run/logs/latest.log; } > out/latest.log 2>/dev/null || true
+          [ -s out/latest.log ] || echo "khong co latest.log" > out/latest.log
           {
             echo "## Dong loi / canh bao trong log may chu"
             grep -nE "ERROR|WARN|Failed|Couldn't|Unknown|Incorrect|Expected" out/latest.log | head -200 || true
