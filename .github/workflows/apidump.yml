@@ -44,6 +44,9 @@ jobs:
           for f in $(find $G/caches/modules-2/files-2.1/net.fabricmc.fabric-api -name '*.jar' ! -name '*sources*'); do
             unzip -l "$f" | awk '{print $4}' | grep -E 'api/.*(Render|Layer).*\.class$' | sed "s|^|$(basename $f): |" >> ../fabric.txt
           done
+          for f in $(find $G/caches/modules-2/files-2.1/net.fabricmc.fabric-api -name '*gametest*.jar' ! -name '*sources*'); do
+            unzip -l "$f" | awk '{print $4}' | grep -E 'api/.*\.class$' | sed "s|^|$(basename $f): |" >> ../gametest.txt
+          done
           cd ../..
       - name: day len nhanh apidump
         run: |

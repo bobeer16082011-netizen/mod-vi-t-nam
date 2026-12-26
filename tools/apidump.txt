@@ -323,3 +323,14 @@ net.fabricmc.fabric.api.loot.v3.LootTableEvents$ModifyDrops
 net.minecraft.world.level.block.entity.BlockEntityTicker
 net.minecraft.world.item.context.UseOnContext
 net.minecraft.world.item.context.BlockPlaceContext
+!net.minecraft.world.entity.player.Player
+!net.minecraft.client.renderer.entity.LivingEntityRenderer
+net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey
+net.fabricmc.fabric.api.client.rendering.v1.FabricRenderState
+net.minecraft.world.level.block.entity.BlockEntityTicker
+net.minecraft.world.level.block.EntityBlock
+net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest
+net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
+net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext
+net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext
+net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder
