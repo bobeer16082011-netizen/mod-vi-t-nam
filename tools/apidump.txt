@@ -334,3 +334,10 @@ net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
 net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext
 net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext
 net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder
+!net.minecraft.client.renderer.entity.player.AvatarRenderer
+!net.minecraft.client.renderer.entity.HumanoidMobRenderer
+net.minecraft.client.renderer.entity.state.HumanoidRenderState
+net.minecraft.client.CameraType
+net.minecraft.client.Options
+net.fabricmc.fabric.api.client.gametest.v1.TestInput
+net.minecraft.world.level.block.BaseEntityBlock
