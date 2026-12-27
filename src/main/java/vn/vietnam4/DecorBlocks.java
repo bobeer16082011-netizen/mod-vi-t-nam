@@ -44,9 +44,9 @@ public final class DecorBlocks {
             case "ghe_dau" -> new SeatBlock(props, sh, 0.62);
             case "ghe_dau_tre" -> new SeatBlock(props, sh, 0.72);
             case "ghe_tua", "ghe_tre" -> new SeatBlock(props, sh, 0.65);
-            case "bo_ban_ghe" -> new BanGheBlock(props, sh, shapes(2, 0, 2, 14, 16, 14), shapes(0, 0, 0, 16, 14.7, 16));
+            case "bo_ban_ghe" -> new BanGheBlock(props, sh, shapes(1, 0, 1, 15, 16, 15), shapes(0, 0, 0, 16, 14.8, 16));
             case "ghe_dai" -> new BenchBlock(props, sh, 0.62);
-            case "choung_tre" -> new NapBlock(props, sh, shapes(0, 0, 0, 16, 8.2, 16), shapes(0, 0, 0, 16, 8.2, 16), 0.56);
+            case "choung_tre" -> new NapBlock(props, sh, shapes(0, 0, 0, 16, 8.4, 16), shapes(0, 0, 0, 16, 8.4, 16), 0.56);
             case "phan_go" -> new NapBlock(props, sh, shapes(0, 0, 0, 16, 8, 16), shapes(0, 0, 0, 16, 8, 16), 0.56);
             case "lu_gom" -> new LuGomBlock(props, sh);
             case "bat_dua" -> new TrayBlock.Plain(props, sh);

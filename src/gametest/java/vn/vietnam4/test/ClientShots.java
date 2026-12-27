@@ -14,6 +14,7 @@ public class ClientShots implements FabricClientGameTest {
 
     @Override
     public void runTest(ClientGameTestContext context) {
+        System.setProperty("vn4.test", "true");
         try (TestSingleplayerContext world = context.worldBuilder().create()) {
             TestServerContext server = world.getServer();
             context.waitTicks(60);
