@@ -29,7 +29,9 @@ def bb(name):
     """Mô hình Blockbench: ảnh cùng tên nằm ở textures/block/m3."""
     m = load(f'{S}/{name}.json')
     os.makedirs(A + '/textures/block/m3', exist_ok=True)
-    tex = name if os.path.exists(f'{S}/{name}.png') else 'noithat'  # nội thất dùng chung một ảnh 64x64
+    tex = next((t for t in ('ban_tre', 'choung_tre', 'phan_go') if name.startswith(t + '_')), name)  # các mảnh dùng chung ảnh
+    if not os.path.exists(f'{S}/{tex}.png'):
+        tex = 'noithat'
     shutil.copy(f'{S}/{tex}.png', f'{A}/textures/block/m3/{tex}.png')
     t = f'vn4:block/m3/{tex}'
     m['textures'] = {'0': t, 'particle': t}
