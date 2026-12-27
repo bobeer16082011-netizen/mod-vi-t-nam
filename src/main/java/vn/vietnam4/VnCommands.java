@@ -333,6 +333,7 @@ final class VnCommands {
         ItemStack stack = switch (mode) {
             case "flint" -> new ItemStack(Items.FLINT_AND_STEEL);
             case "torch" -> new ItemStack(Items.TORCH);
+            case "apple" -> new ItemStack(Items.APPLE, 3);
             case "fish1" -> new ItemStack(Items.COD, 1);
             case "fish2" -> new ItemStack(Items.COD, 2);
             case "rawpho" -> ViItems.stack("pho_song", 3);

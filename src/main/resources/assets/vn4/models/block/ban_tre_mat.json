@@ -1,0 +1,77 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "0": "vn4:block/m3/ban_tre_mat",
+  "particle": "vn4:block/m3/ban_tre_mat"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    13,
+    0
+   ],
+   "to": [
+    16,
+    14.5,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8,
+      0,
+      12,
+      0.375
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      12,
+      0,
+      16,
+      0.375
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0,
+      4,
+      4,
+      4.375
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0,
+      4,
+      4,
+      4.375
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      4,
+      4
+     ],
+     "texture": "#0"
+    },
+    "down": {
+     "uv": [
+      4,
+      0,
+      8,
+      4
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

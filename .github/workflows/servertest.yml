@@ -84,16 +84,13 @@ jobs:
               "setblock 4 100 8 vn4:ghe_dai[facing=north]" \
               "setblock 5 100 8 vn4:phan_go[facing=north]" \
               "setblock 6 100 8 vn4:choung_tre[facing=north]" \
-              "setblock 7 100 8 vn4:tu_go[facing=north]" \
-              "setblock 8 100 8 vn4:ke_sach[facing=north]" \
-              "setblock 9 100 8 vn4:tu_thap[facing=north]" \
               "setblock 10 100 8 vn4:goi_dem[facing=north]" \
               "setblock 11 100 8 vn4:binh_gom[facing=north]" \
               "setblock 12 99 8 minecraft:stone" \
               "setblock 12 100 8 vn4:lu_gom[facing=north]" \
               "setblock 13 100 8 vn4:chau_cay[facing=north]" \
               "setblock 14 100 8 vn4:bat_dua[facing=north]" \
-              "execute if block 0 100 8 vn4:ghe_dau_tre if block 1 100 8 vn4:ghe_tre if block 2 100 8 vn4:ban_go if block 3 100 8 vn4:ban_tre if block 4 100 8 vn4:ghe_dai if block 5 100 8 vn4:phan_go if block 6 100 8 vn4:choung_tre if block 7 100 8 vn4:tu_go if block 8 100 8 vn4:ke_sach if block 9 100 8 vn4:tu_thap if block 10 100 8 vn4:goi_dem if block 11 100 8 vn4:binh_gom if block 12 100 8 vn4:lu_gom if block 13 100 8 vn4:chau_cay if block 14 100 8 vn4:bat_dua run say TEST_FURN_OK" \
+              "execute if block 0 100 8 vn4:ghe_dau_tre if block 1 100 8 vn4:ghe_tre if block 2 100 8 vn4:ban_go if block 3 100 8 vn4:ban_tre if block 4 100 8 vn4:ghe_dai if block 5 100 8 vn4:phan_go if block 6 100 8 vn4:choung_tre if block 10 100 8 vn4:goi_dem if block 11 100 8 vn4:binh_gom if block 12 100 8 vn4:lu_gom if block 13 100 8 vn4:chau_cay if block 14 100 8 vn4:bat_dua run say TEST_FURN_OK" \
               "execute unless entity @e[type=minecraft:interaction] unless entity @e[type=minecraft:item_display] unless entity @e[type=minecraft:armor_stand] run say TEST_NO_ENTITY_OK" \
               "execute if block 18 100 0 vn4:den_dau[lit=false] run say TEST_LAMP_DEFAULT_OK" \
               "execute if block 16 100 0 vn4:noi_nau[dish=0,ready=false] run say TEST_POT_IDLE_OK" \
@@ -178,11 +175,6 @@ jobs:
               "execute if score #r t matches 1 run say TEST_TWO_SIT_OK" \
               "setblock 0 100 17 minecraft:air destroy" \
               "execute if block 0 100 16 minecraft:air if block 0 101 17 minecraft:air run say TEST_TWO_BREAK_OK" \
-              "setblock 4 99 16 minecraft:stone" \
-              "execute store result score #r t run vn4test put 4 99 16 tu_go" \
-              "execute if score #r t matches 1 if block 4 100 16 vn4:tu_go[part=foot] if block 4 101 16 vn4:tu_go[part=head] run say TEST_TALL_PUT_OK" \
-              "setblock 4 100 16 minecraft:air destroy" \
-              "execute if block 4 101 16 minecraft:air run say TEST_TALL_BREAK_OK" \
               "setblock 8 99 16 minecraft:stone" \
               "execute store result score #r t run vn4test put 8 99 16 choung_tre" \
               "execute if score #r t matches 1 if block 8 100 17 vn4:choung_tre[part=head] run say TEST_BED_PUT_OK" \
@@ -490,6 +482,77 @@ jobs:
               "execute if block 28 100 12 vn4:ca_chep_dat[fish=false] run say TEST_DUSK_OK" \
               "execute store result score #r t run vn4 donsach" \
               "execute if score #r t matches 0.. run say TEST_DONSACH_OK" \
+              "fill 0 99 27 31 99 31 minecraft:stone" \
+              "fill 0 100 27 31 101 31 minecraft:air" \
+              "setblock 2 100 28 vn4:ban_tre[facing=north]" \
+              "setblock 3 100 28 vn4:ban_tre[facing=north]" \
+              "setblock 2 100 29 vn4:ban_tre[facing=north]" \
+              "setblock 3 100 29 vn4:ban_tre[facing=north]" \
+              "execute if block 2 100 28 vn4:ban_tre[north=false,west=false,east=true,south=true] if block 3 100 29 vn4:ban_tre[north=true,west=true,east=false,south=false] run say TEST_TABLE_JOIN_OK" \
+              "setblock 3 100 28 minecraft:air" \
+              "execute if block 2 100 28 vn4:ban_tre[east=false,south=true] run say TEST_TABLE_SPLIT_OK" \
+              "kill @e[type=minecraft:item]" \
+              "execute store result score #r t run vn4test put 6 99 28 phan_go" \
+              "execute if score #r t matches 1 if block 6 100 29 vn4:phan_go[part=head] run say TEST_M3_PUT_phan_go_FOOT_OK" \
+              "setblock 6 100 28 minecraft:air destroy" \
+              'execute store result score #n t if entity @e[type=minecraft:item,nbt={Item:{id:"vn4:phan_go"}}]' \
+              "execute if score #n t matches 1 if block 6 100 28 minecraft:air if block 6 100 29 minecraft:air run say TEST_M3_DROP_phan_go_FOOT_OK" \
+              "kill @e[type=minecraft:item]" \
+              "execute store result score #r t run vn4test put 6 99 28 phan_go" \
+              "execute if score #r t matches 1 if block 6 100 29 vn4:phan_go[part=head] run say TEST_M3_PUT_phan_go_HEAD_OK" \
+              "setblock 6 100 29 minecraft:air destroy" \
+              'execute store result score #n t if entity @e[type=minecraft:item,nbt={Item:{id:"vn4:phan_go"}}]' \
+              "execute if score #n t matches 1 if block 6 100 28 minecraft:air if block 6 100 29 minecraft:air run say TEST_M3_DROP_phan_go_HEAD_OK" \
+              "kill @e[type=minecraft:item]" \
+              "execute store result score #r t run vn4test put 10 99 28 choung_tre" \
+              "execute if score #r t matches 1 if block 10 100 29 vn4:choung_tre[part=head] run say TEST_M3_PUT_choung_tre_FOOT_OK" \
+              "setblock 10 100 28 minecraft:air destroy" \
+              'execute store result score #n t if entity @e[type=minecraft:item,nbt={Item:{id:"vn4:choung_tre"}}]' \
+              "execute if score #n t matches 1 if block 10 100 28 minecraft:air if block 10 100 29 minecraft:air run say TEST_M3_DROP_choung_tre_FOOT_OK" \
+              "kill @e[type=minecraft:item]" \
+              "execute store result score #r t run vn4test put 10 99 28 choung_tre" \
+              "execute if score #r t matches 1 if block 10 100 29 vn4:choung_tre[part=head] run say TEST_M3_PUT_choung_tre_HEAD_OK" \
+              "setblock 10 100 29 minecraft:air destroy" \
+              'execute store result score #n t if entity @e[type=minecraft:item,nbt={Item:{id:"vn4:choung_tre"}}]' \
+              "execute if score #n t matches 1 if block 10 100 28 minecraft:air if block 10 100 29 minecraft:air run say TEST_M3_DROP_choung_tre_HEAD_OK" \
+              "kill @e[type=minecraft:item]" \
+              "execute store result score #r t run vn4test put 14 99 28 bo_ban_ghe" \
+              "execute if score #r t matches 1 if block 14 100 29 vn4:bo_ban_ghe[part=head] run say TEST_M3_PUT_bo_ban_ghe_FOOT_OK" \
+              "setblock 14 100 28 minecraft:air destroy" \
+              'execute store result score #n t if entity @e[type=minecraft:item,nbt={Item:{id:"vn4:bo_ban_ghe"}}]' \
+              "execute if score #n t matches 1 if block 14 100 28 minecraft:air if block 14 100 29 minecraft:air run say TEST_M3_DROP_bo_ban_ghe_FOOT_OK" \
+              "kill @e[type=minecraft:item]" \
+              "execute store result score #r t run vn4test put 14 99 28 bo_ban_ghe" \
+              "execute if score #r t matches 1 if block 14 100 29 vn4:bo_ban_ghe[part=head] run say TEST_M3_PUT_bo_ban_ghe_HEAD_OK" \
+              "setblock 14 100 29 minecraft:air destroy" \
+              'execute store result score #n t if entity @e[type=minecraft:item,nbt={Item:{id:"vn4:bo_ban_ghe"}}]' \
+              "execute if score #n t matches 1 if block 14 100 28 minecraft:air if block 14 100 29 minecraft:air run say TEST_M3_DROP_bo_ban_ghe_HEAD_OK" \
+              "kill @e[type=minecraft:item]" \
+              "execute store result score #r t run vn4test put 18 99 28 ban_tho" \
+              "execute if score #r t matches 1 if block 19 100 28 vn4:ban_tho[part=head] run say TEST_M3_PUT_ban_tho_FOOT_OK" \
+              "setblock 18 100 28 minecraft:air destroy" \
+              'execute store result score #n t if entity @e[type=minecraft:item,nbt={Item:{id:"vn4:ban_tho"}}]' \
+              "execute if score #n t matches 1 if block 18 100 28 minecraft:air if block 19 100 28 minecraft:air run say TEST_M3_DROP_ban_tho_FOOT_OK" \
+              "kill @e[type=minecraft:item]" \
+              "execute store result score #r t run vn4test put 18 99 28 ban_tho" \
+              "execute if score #r t matches 1 if block 19 100 28 vn4:ban_tho[part=head] run say TEST_M3_PUT_ban_tho_HEAD_OK" \
+              "setblock 19 100 28 minecraft:air destroy" \
+              'execute store result score #n t if entity @e[type=minecraft:item,nbt={Item:{id:"vn4:ban_tho"}}]' \
+              "execute if score #n t matches 1 if block 18 100 28 minecraft:air if block 19 100 28 minecraft:air run say TEST_M3_DROP_ban_tho_HEAD_OK" \
+              "execute store result score #r t run vn4test put 24 99 28 ban_tho" \
+              "execute store result score #r t run vn4test use 25 100 28 flint" \
+              "execute if block 24 100 28 vn4:ban_tho[part=foot,lit=true] if block 25 100 28 vn4:ban_tho[part=head,lit=true] run say TEST_ALTAR_WIDE_LIT_OK" \
+              "setblock 29 100 28 vn4:ro_tre[facing=north]" \
+              "execute store result score #r t run vn4test use 29 100 28 apple" \
+              "execute store result score #r t run vn4test use 29 100 28 apple" \
+              "execute store result score #n t if entity @e[type=minecraft:item_display,tag=vn_ro]" \
+              "execute if score #n t matches 2 run say TEST_BASKET_PUT_OK" \
+              "execute store result score #r t run vn4test use 29 100 28 none" \
+              "execute store result score #n t if entity @e[type=minecraft:item_display,tag=vn_ro]" \
+              "execute if score #n t matches 1 run say TEST_BASKET_TAKE_OK" \
+              "kill @e[type=minecraft:item]" \
+              "setblock 29 100 28 minecraft:air destroy" \
+              'execute unless entity @e[type=minecraft:item_display,tag=vn_ro] if entity @e[type=minecraft:item,nbt={Item:{id:"minecraft:apple"}}] run say TEST_BASKET_BREAK_OK' \
               "list" ; do
               if [ "$c" = "@wait" ]; then sleep 40; continue; fi
               if [ "$c" = "@wait1" ]; then sleep 3; continue; fi

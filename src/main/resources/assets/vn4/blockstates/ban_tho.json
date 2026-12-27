@@ -1,33 +1,93 @@
 {
  "variants": {
-  "facing=north,lit=true": {
+  "facing=north,part=single,lit=true": {
    "model": "vn4:block/ban_tho"
   },
-  "facing=east,lit=true": {
+  "facing=north,part=single,lit=false": {
+   "model": "vn4:block/ban_tho"
+  },
+  "facing=north,part=foot,lit=true": {
+   "model": "vn4:block/ban_tho_doi"
+  },
+  "facing=north,part=foot,lit=false": {
+   "model": "vn4:block/ban_tho_doi"
+  },
+  "facing=north,part=head,lit=true": {
+   "model": "vn4:block/ban_tho_trong"
+  },
+  "facing=north,part=head,lit=false": {
+   "model": "vn4:block/ban_tho_trong"
+  },
+  "facing=east,part=single,lit=true": {
    "model": "vn4:block/ban_tho",
    "y": 90
   },
-  "facing=south,lit=true": {
+  "facing=east,part=single,lit=false": {
+   "model": "vn4:block/ban_tho",
+   "y": 90
+  },
+  "facing=east,part=foot,lit=true": {
+   "model": "vn4:block/ban_tho_doi",
+   "y": 90
+  },
+  "facing=east,part=foot,lit=false": {
+   "model": "vn4:block/ban_tho_doi",
+   "y": 90
+  },
+  "facing=east,part=head,lit=true": {
+   "model": "vn4:block/ban_tho_trong",
+   "y": 90
+  },
+  "facing=east,part=head,lit=false": {
+   "model": "vn4:block/ban_tho_trong",
+   "y": 90
+  },
+  "facing=south,part=single,lit=true": {
    "model": "vn4:block/ban_tho",
    "y": 180
   },
-  "facing=west,lit=true": {
+  "facing=south,part=single,lit=false": {
+   "model": "vn4:block/ban_tho",
+   "y": 180
+  },
+  "facing=south,part=foot,lit=true": {
+   "model": "vn4:block/ban_tho_doi",
+   "y": 180
+  },
+  "facing=south,part=foot,lit=false": {
+   "model": "vn4:block/ban_tho_doi",
+   "y": 180
+  },
+  "facing=south,part=head,lit=true": {
+   "model": "vn4:block/ban_tho_trong",
+   "y": 180
+  },
+  "facing=south,part=head,lit=false": {
+   "model": "vn4:block/ban_tho_trong",
+   "y": 180
+  },
+  "facing=west,part=single,lit=true": {
    "model": "vn4:block/ban_tho",
    "y": 270
   },
-  "facing=north,lit=false": {
-   "model": "vn4:block/ban_tho"
-  },
-  "facing=east,lit=false": {
+  "facing=west,part=single,lit=false": {
    "model": "vn4:block/ban_tho",
-   "y": 90
+   "y": 270
   },
-  "facing=south,lit=false": {
-   "model": "vn4:block/ban_tho",
-   "y": 180
+  "facing=west,part=foot,lit=true": {
+   "model": "vn4:block/ban_tho_doi",
+   "y": 270
   },
-  "facing=west,lit=false": {
-   "model": "vn4:block/ban_tho",
+  "facing=west,part=foot,lit=false": {
+   "model": "vn4:block/ban_tho_doi",
+   "y": 270
+  },
+  "facing=west,part=head,lit=true": {
+   "model": "vn4:block/ban_tho_trong",
+   "y": 270
+  },
+  "facing=west,part=head,lit=false": {
+   "model": "vn4:block/ban_tho_trong",
    "y": 270
   }
  }

@@ -33,6 +33,7 @@ public class ClientShots implements FabricClientGameTest {
             hammock(context, server);
             decor(context, server);
             npcs(context, server);
+            noiThat(context, server);
         }
     }
 
@@ -102,6 +103,43 @@ public class ClientShots implements FabricClientGameTest {
             server.runCommand("execute as @p at @s run " + kinds[i] + " ve");
             context.waitTicks(10);
         }
+    }
+
+    private static void noiThat(ClientGameTestContext context, TestServerContext server) {
+        for (String c : new String[] {
+                "fill -10 100 -10 14 106 10 minecraft:air",
+                "time of minecraft:overworld set day",
+                "kill @e[type=!minecraft:player]",
+                "setblock -6 100 0 vn4:ban_tre", "setblock -5 100 0 vn4:ban_tre",
+                "setblock -6 100 1 vn4:ban_tre", "setblock -5 100 1 vn4:ban_tre",
+                "setblock -6 101 0 vn4:pho_dat[drop=4]",
+                "setblock -3 100 0 vn4:ghe_tre[facing=south]",
+                "setblock -8 100 -2 vn4:ban_tho[facing=south,part=foot,lit=true] strict",
+                "setblock -9 100 -2 vn4:ban_tho[facing=south,part=head,lit=true] strict",
+                "setblock -1 100 1 vn4:choung_tre[facing=south,part=foot] strict",
+                "setblock -1 100 0 vn4:choung_tre[facing=south,part=head] strict",
+                "setblock 1 100 1 vn4:phan_go[facing=south,part=foot] strict",
+                "setblock 1 100 0 vn4:phan_go[facing=south,part=head] strict",
+                "setblock 3 100 0 vn4:bo_ban_ghe[facing=south,part=head] strict",
+                "setblock 3 100 1 vn4:bo_ban_ghe[facing=south,part=foot] strict",
+                "setblock 5 100 1 vn4:ro_tre",
+                "vn4test use 5 100 1 apple", "vn4test use 5 100 1 apple", "vn4test use 5 100 1 apple",
+                "vn4test use 5 100 1 apple", "vn4test use 5 100 1 apple", "vn4test use 5 100 1 apple",
+                "vn4test use 5 100 1 apple", "vn4test use 5 100 1 apple", "vn4test use 5 100 1 apple",
+                "setblock 6 100 0 vn4:trong_ech[facing=south]",
+                "setblock 4 100 1 vn4:bat_dua[facing=south]",
+                "setblock 4 100 0 vn4:pho_dat[bites=3]",
+                "tp @a -4.5 101.2 4.6 180 30"}) {
+            server.runCommand(c);
+        }
+        context.waitTicks(60);
+        context.takeScreenshot("20_noi_that_trai");
+        server.runCommand("tp @a 0.5 101.2 4.6 180 32");
+        context.waitTicks(30);
+        context.takeScreenshot("21_noi_that_giua");
+        server.runCommand("tp @a 5.0 100.6 3.6 180 38");
+        context.waitTicks(30);
+        context.takeScreenshot("22_ro_trong_bat");
     }
 
     private static void decor(ClientGameTestContext context, TestServerContext server) {

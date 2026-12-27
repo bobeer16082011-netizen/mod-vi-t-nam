@@ -1,19 +1,83 @@
 {
- "variants": {
-  "facing=north": {
-   "model": "vn4:block/ban_tre"
+ "multipart": [
+  {
+   "apply": {
+    "model": "vn4:block/ban_tre_mat"
+   }
   },
-  "facing=east": {
-   "model": "vn4:block/ban_tre",
-   "y": 90
+  {
+   "when": {
+    "north": "false"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_thanh"
+   }
   },
-  "facing=south": {
-   "model": "vn4:block/ban_tre",
-   "y": 180
+  {
+   "when": {
+    "east": "false"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_thanh2",
+    "y": 90
+   }
   },
-  "facing=west": {
-   "model": "vn4:block/ban_tre",
-   "y": 270
+  {
+   "when": {
+    "south": "false"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_thanh",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "false"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_thanh2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "north": "false",
+    "west": "false"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_chan"
+   }
+  },
+  {
+   "when": {
+    "north": "false",
+    "east": "false"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_chan",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "false",
+    "east": "false"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_chan",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "false",
+    "west": "false"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_chan",
+    "y": 270
+   }
   }
- }
+ ]
 }

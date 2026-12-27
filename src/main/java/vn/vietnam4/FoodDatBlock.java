@@ -140,7 +140,7 @@ public class FoodDatBlock extends DecorBlock {
         if (b == DecorBlocks.BLOCKS.get("bo_ban_ghe")) {
             // bản 1 ô là bàn thấp; bản 2 ô thì chỉ nửa bàn mới đặt món được
             return switch (s.getValue(TwoPartBlock.PART)) {
-                case SINGLE -> 3;
+                case SINGLE -> 1;
                 case HEAD -> 4;
                 case FOOT -> -1;
             };

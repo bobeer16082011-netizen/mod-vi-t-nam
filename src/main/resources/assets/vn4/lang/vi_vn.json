@@ -135,9 +135,6 @@
  "block.vn4.ghe_dai": "Ghế dài",
  "block.vn4.phan_go": "Phản gỗ",
  "block.vn4.choung_tre": "Chõng tre",
- "block.vn4.tu_go": "Tủ gỗ",
- "block.vn4.ke_sach": "Kệ sách",
- "block.vn4.tu_thap": "Tủ thấp",
  "block.vn4.goi_dem": "Gối đệm",
  "block.vn4.binh_gom": "Bình hoa đào",
  "block.vn4.lu_gom": "Chum sành",
@@ -171,6 +168,6 @@
  "block.vn4.hat_dua_dat": "Hạt dưa (bày)",
  "item.vn4.hat_huong_duong": "Hạt hướng dương",
  "block.vn4.hat_huong_duong_dat": "Hạt hướng dương (bày)",
-  "block.vn4.ca_chep_dat": "Chậu cá chép",
-  "entity.vn4.ca_chep_vang": "Cá chép chở ông Táo"
+ "block.vn4.ca_chep_dat": "Chậu cá chép",
+ "entity.vn4.ca_chep_vang": "Cá chép chở ông Táo"
 }

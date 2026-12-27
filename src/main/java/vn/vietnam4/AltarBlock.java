@@ -27,13 +27,31 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 /** Bàn thờ: thắp nhang bằng bật lửa (cháy 150 giây), chuột phải khi nhang cháy để cầu may (Vận may 5 phút). */
-public class AltarBlock extends DecorBlock {
+public class AltarBlock extends TwoPartBlock {
     public static final BooleanProperty LIT = BooleanProperty.create("lit");
     private static final int BURN_TICKS = 150 * 20;
 
     public AltarBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes) {
-        super(props, shapes);
+        super(props, shapes, shapes, shapes, false);
         this.registerDefaultState(this.defaultBlockState().setValue(LIT, false));
+    }
+
+    /** Bàn thờ dài 2 ô theo chiều ngang: nửa HEAD nằm bên cạnh, theo chiều kim đồng hồ từ mặt trước. */
+    @Override
+    Direction toHead(BlockState state) {
+        return state.getValue(FACING).getClockWise();
+    }
+
+    /** Toạ độ x, z của bát hương (giữa hai nửa). */
+    private double[] middle(BlockPos pos, BlockState state) {
+        double x = pos.getX() + 0.5;
+        double z = pos.getZ() + 0.5;
+        if (state.getValue(PART) != Part.SINGLE) {
+            Direction d = state.getValue(PART) == Part.FOOT ? toHead(state) : toHead(state).getOpposite();
+            x += d.getStepX() * 0.5;
+            z += d.getStepZ() * 0.5;
+        }
+        return new double[] {x, z};
     }
 
     @Override
@@ -58,10 +76,15 @@ public class AltarBlock extends DecorBlock {
             Fx.bar(player, "Nhang đang cháy rồi", ChatFormatting.GRAY);
             return InteractionResult.SUCCESS_SERVER;
         }
-        sl.setBlock(pos, state.setValue(LIT, true), 3);
-        sl.scheduleTick(pos, this, BURN_TICKS);
+        for (BlockPos p : new BlockPos[] {pos, otherPos(pos, state)}) {
+            BlockState s = sl.getBlockState(p);
+            if (s.is(this)) {
+                sl.setBlock(p, s.setValue(LIT, true), 3);
+                sl.scheduleTick(p, this, BURN_TICKS);
+            }
+        }
         Fx.sound(sl, pos, SoundEvents.FLINTANDSTEEL_USE, 1.0f, 1.0f);
-        Fx.particles(sl, ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.9, pos.getZ() + 0.5, 8, 0.05, 0.01);
+        Fx.particles(sl, ParticleTypes.SMOKE, middle(pos, state)[0], pos.getY() + 1.2, middle(pos, state)[1], 8, 0.05, 0.01);
         bless(sl, sp, pos);
         return InteractionResult.SUCCESS_SERVER;
     }
@@ -100,14 +123,15 @@ public class AltarBlock extends DecorBlock {
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (state.getValue(LIT)) {
             level.setBlock(pos, state.setValue(LIT, false), 3);
-            Fx.particles(level, ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.9, pos.getZ() + 0.5, 10, 0.05, 0.01);
+            Fx.particles(level, ParticleTypes.SMOKE, middle(pos, state)[0], pos.getY() + 1.2, middle(pos, state)[1], 10, 0.05, 0.01);
         }
     }
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (state.getValue(LIT) && random.nextInt(4) == 0) {
-            level.addParticle(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.9, pos.getZ() + 0.5, 0.0, 0.01, 0.0);
+        if (state.getValue(LIT) && state.getValue(PART) != Part.HEAD && random.nextInt(4) == 0) {
+            level.addParticle(ParticleTypes.SMOKE, middle(pos, state)[0], pos.getY() + 1.2, middle(pos, state)[1],
+                    0.0, 0.01, 0.0);
         }
     }
 }
