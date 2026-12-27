@@ -43,6 +43,84 @@
   {
    "when": {
     "north": "false",
+    "west": "true"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_noi_a"
+   }
+  },
+  {
+   "when": {
+    "north": "false",
+    "east": "true"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_noi_b"
+   }
+  },
+  {
+   "when": {
+    "east": "false",
+    "north": "true"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_noi_a",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "false",
+    "south": "true"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_noi_b",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "false",
+    "east": "true"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_noi_a",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "false",
+    "west": "true"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_noi_b",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "false",
+    "south": "true"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_noi_a",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "false",
+    "north": "true"
+   },
+   "apply": {
+    "model": "vn4:block/ban_tre_noi_b",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "north": "false",
     "west": "false"
    },
    "apply": {

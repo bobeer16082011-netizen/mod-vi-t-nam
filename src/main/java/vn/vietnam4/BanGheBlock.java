@@ -22,7 +22,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class BanGheBlock extends TwoPartBlock {
     private static final double STOOL_OFFSET = 8.5 / 16;
     private static final double STOOL_HEIGHT = 0.45;
-    private static final double CHAIR_HEIGHT = 0.65;
+    private static final double CHAIR_HEIGHT = 0.56;
 
     public BanGheBlock(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes,
                        Map<Direction, VoxelShape> foot, Map<Direction, VoxelShape> head) {

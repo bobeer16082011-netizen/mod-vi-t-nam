@@ -29,22 +29,23 @@ def bb(name):
     """Mô hình Blockbench: ảnh cùng tên nằm ở textures/block/m3."""
     m = load(f'{S}/{name}.json')
     os.makedirs(A + '/textures/block/m3', exist_ok=True)
-    shutil.copy(f'{S}/{name}.png', f'{A}/textures/block/m3/{name}.png')
-    t = f'vn4:block/m3/{name}'
+    tex = name if os.path.exists(f'{S}/{name}.png') else 'noithat'  # nội thất dùng chung một ảnh 64x64
+    shutil.copy(f'{S}/{tex}.png', f'{A}/textures/block/m3/{tex}.png')
+    t = f'vn4:block/m3/{tex}'
     m['textures'] = {'0': t, 'particle': t}
     return m
 
 
 # --- mô hình thay thẳng ---
 for n in ['ghe_tre', 'choung_tre', 'choung_tre_foot', 'choung_tre_head', 'phan_go', 'phan_go_foot',
-          'phan_go_head', 'ro_tre', 'bat_dua', 'bo_ban_ghe']:
+          'phan_go_head', 'ghe_dau', 'ro_tre', 'bat_dua', 'bo_ban_ghe']:
     block(n, bb(n))
 bowl = bb('bat_rong')
 for n in ['pho_dat_b3', 'bun_bo_hue_dat_b3', 'cao_lau_dat_b3']:
     block(n, bowl)
 
 # --- bàn tre nối liền ---
-parts = {n: bb('ban_tre_' + n) for n in ['mat', 'chan', 'thanh', 'thanh2']}
+parts = {n: bb('ban_tre_' + n) for n in ['mat', 'chan', 'thanh', 'thanh2', 'noi_a', 'noi_b']}
 for n, m in parts.items():
     block('ban_tre_' + n, m)
 
@@ -92,6 +93,10 @@ save(A + '/blockstates/ban_tre.json', {'multipart': [
     part('ban_tre_mat'),
     part('ban_tre_thanh', north=False), part('ban_tre_thanh2', 90, east=False),
     part('ban_tre_thanh', 180, south=False), part('ban_tre_thanh2', 270, west=False),
+    part('ban_tre_noi_a', north=False, west=True), part('ban_tre_noi_b', north=False, east=True),
+    part('ban_tre_noi_a', 90, east=False, north=True), part('ban_tre_noi_b', 90, east=False, south=True),
+    part('ban_tre_noi_a', 180, south=False, east=True), part('ban_tre_noi_b', 180, south=False, west=True),
+    part('ban_tre_noi_a', 270, west=False, south=True), part('ban_tre_noi_b', 270, west=False, north=True),
     part('ban_tre_chan', north=False, west=False), part('ban_tre_chan', 90, north=False, east=False),
     part('ban_tre_chan', 180, south=False, east=False), part('ban_tre_chan', 270, south=False, west=False)]})
 
@@ -197,8 +202,11 @@ for p in [A + '/lang/vi_vn.json', A + '/lang/en_us.json', D + '/advancement/reci
 used = set()
 for p in glob.glob(A + '/models/**/*.json', recursive=True):
     used.update(v.split(':')[-1] for v in load(p).get('textures', {}).values() if not v.startswith('#'))
-for n in ['ghe_tre', 'ban_tre', 'bo_ban_ghe', 'choung_tre', 'phan_go', 'ro_tre', 'bat_dua'] + GONE:
+for n in ['ghe_tre', 'ban_tre', 'bo_ban_ghe', 'choung_tre', 'phan_go', 'ro_tre', 'bat_dua', 'ghe_dau'] + GONE:
     for rel in (f'block/m/{n}', f'item/icon/{n}'):
         if rel not in used and os.path.exists(f'{A}/textures/{rel}.png'):
             os.remove(f'{A}/textures/{rel}.png')
+for p in glob.glob(A + '/textures/block/m3/*.png'):
+    if 'block/m3/' + os.path.basename(p)[:-4] not in used:
+        os.remove(p)
 print('xong')
