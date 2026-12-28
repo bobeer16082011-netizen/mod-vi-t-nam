@@ -5,7 +5,14 @@ import java.util.Map;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -14,6 +21,7 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.redstone.Orientation;
+import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -81,6 +89,24 @@ final class TrayBlock {
 
     static final class Tea extends PerkBlock {
         private final Map<Direction, VoxelShape[]> low;
+
+        /** Cầm chén trống chuột phải vào ấm: rót được chén trà. */
+        @Override
+        protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                              InteractionHand hand, BlockHitResult hit) {
+            if (!"chen_trong".equals(ViItems.idOf(stack))) {
+                return InteractionResult.TRY_WITH_EMPTY_HAND;
+            }
+            if (level instanceof ServerLevel sl && player instanceof ServerPlayer sp
+                    && !sp.getCooldowns().isOnCooldown(stack)) {
+                sp.getCooldowns().addCooldown(stack, 30);
+                Fx.sound(sl, pos, SoundEvents.BOTTLE_FILL, 0.6f, 1.6f);
+                Fx.particles(sl, ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 3, 0.1, 0.01);
+                stack.consume(1, sp);
+                LiXiItem.give(sp, ViItems.stack("chen_tra", 1));
+            }
+            return InteractionResult.SUCCESS;
+        }
 
         Tea(BlockBehaviour.Properties props, Map<Direction, VoxelShape> shapes) {
             super(props, shapes, Kind.TEA);

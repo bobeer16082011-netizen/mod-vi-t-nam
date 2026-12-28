@@ -99,6 +99,7 @@ public final class ViItems {
                 case "lixi" -> new LiXiItem(p);
                 case "doidua" -> new DoiDuaItem(p);
                 case "batcom" -> new BatComItem(p.usingConvertsTo(Items.BOWL));
+                case "chen" -> new Item(p.usingConvertsTo(BY_ID.get("chen_trong")));
                 default -> d.id().equals("ca_chep") ? new CarpItem(p)
                         // niêu cá kho không ăn thẳng từ tay (nutrition -1) nhưng vẫn đặt xuống được
                         : d.id().equals("ca_kho") || d.nutrition() >= 0 && !d.id().endsWith("_mieng")

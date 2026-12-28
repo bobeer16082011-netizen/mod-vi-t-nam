@@ -73,6 +73,8 @@ public final class DecorBlocks {
             case "cau_doi", "chu_phuc", "chu_loc", "chu_tho" -> new ScrollBlock(props, sh);
             case "long_den" -> new LanternBlock(props.lightLevel(s -> 13), sh);
             case "ca_kho_dat" -> new FoodDatBlock.Kho(props, sh, e.id());
+            case "ca_phe_dat" -> new FoodDatBlock.Coffee(props, sh, e.id());
+            case "nuoc_mia_dat", "che_ba_mau_dat", "suong_sao_dat", "ruou_nep_dat" -> new FoodDatBlock.Drink(props, sh, e.id());
             default -> FoodDatBlock.isDish(e.id()) ? new FoodDatBlock(props, sh, e.id()) : new DecorBlock(props, sh);
         };
     }

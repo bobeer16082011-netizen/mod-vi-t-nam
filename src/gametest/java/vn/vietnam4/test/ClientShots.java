@@ -39,6 +39,7 @@ public class ClientShots implements FabricClientGameTest {
             npcs(context, server);
             noiThat(context, server);
             comBat(context, server);
+            doUong(context, server);
         }
     }
 
@@ -209,6 +210,25 @@ public class ClientShots implements FabricClientGameTest {
         if (!pieces.equals("[gio_cha, gio_cha, gio_cha]") || !after.equals("minecraft:bowl")) {
             throw new AssertionError("Bat com sai: " + pieces + " / " + after);
         }
+    }
+
+    /** Ly thủy tinh trong suốt trên bàn: đầy, vơi, cạn và phin đang nhỏ giọt. */
+    private static void doUong(ClientGameTestContext context, TestServerContext server) {
+        server.runCommand("fill -10 100 -10 14 106 10 minecraft:air");
+        String[] drinks = {"nuoc_mia", "ca_phe", "che_ba_mau", "suong_sao", "ruou_nep"};
+        for (int i = 0; i < drinks.length; i++) {
+            server.runCommand("setblock " + (i - 2) + " 100 1 vn4:ban_tre");
+            server.runCommand("setblock " + (i - 2) + " 100 2 vn4:ban_tre");
+            server.runCommand("setblock " + (i - 2) + " 101 1 vn4:" + drinks[i] + "_dat[drop=4,bites=2]");
+            server.runCommand("setblock " + (i - 2) + " 101 2 vn4:" + drinks[i] + "_dat[drop=4]");
+        }
+        server.runCommand("setblock 3 100 2 vn4:ban_tre");
+        server.runCommand("setblock 3 101 2 vn4:ca_phe_dat[drop=4,bites=4]");
+        server.runCommand("tp @a 0.5 101 4.9 180 24");
+        context.waitTicks(40);
+        context.takeScreenshot("40_do_uong_phin_nho_giot");
+        context.waitTicks(200);
+        context.takeScreenshot("41_do_uong_nho_xong");
     }
 
     private static void decor(ClientGameTestContext context, TestServerContext server) {
