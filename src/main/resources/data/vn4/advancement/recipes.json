@@ -151,7 +151,10 @@
    "vn4:banh_xeo_chien_lo",
    "vn4:banh_chung_ran_chien_lua",
    "vn4:banh_chung_ran_chien_hun",
-   "vn4:banh_chung_ran_chien_lo"
+   "vn4:banh_chung_ran_chien_lo",
+   "vn4:doi_dua",
+   "vn4:dia_su",
+   "vn4:bat_com"
   ]
  }
 }

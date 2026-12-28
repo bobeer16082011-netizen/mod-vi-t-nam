@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:bamboo",
+  "minecraft:stick"
+ ],
+ "result": {
+  "id": "vn4:doi_dua",
+  "count": 1
+ }
+}

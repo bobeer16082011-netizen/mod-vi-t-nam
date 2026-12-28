@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "minecraft:bowl",
+  "#c:foods/rice",
+  "#c:foods/rice"
+ ],
+ "result": {
+  "id": "vn4:bat_com",
+  "count": 1
+ }
+}

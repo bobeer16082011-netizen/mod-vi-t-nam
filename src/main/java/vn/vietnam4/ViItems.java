@@ -34,12 +34,16 @@ import net.minecraft.world.item.FireworkRocketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.Consumable;
 import net.minecraft.world.item.component.FireworkExplosion;
 import net.minecraft.world.item.component.Fireworks;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.WrittenBookContent;
 import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+
+import vn.vietnam4.item.BatComItem;
+import vn.vietnam4.item.DoiDuaItem;
 
 /**
  * Các vật phẩm Java (nguyên liệu, món ăn, sách, lì xì...). Dữ liệu từng món nằm trong ItemData.java
@@ -93,6 +97,8 @@ public final class ViItems {
                         List.of(new FireworkExplosion(FireworkExplosion.Shape.LARGE_BALL,
                                 IntList.of(16711680, 16766720), IntList.of(16766720), true, true)))));
                 case "lixi" -> new LiXiItem(p);
+                case "doidua" -> new DoiDuaItem(p);
+                case "batcom" -> new BatComItem(p.usingConvertsTo(Items.BOWL));
                 default -> d.id().equals("ca_chep") ? new CarpItem(p)
                         // niêu cá kho không ăn thẳng từ tay (nutrition -1) nhưng vẫn đặt xuống được
                         : d.id().equals("ca_kho") || d.nutrition() >= 0 && !d.id().endsWith("_mieng")

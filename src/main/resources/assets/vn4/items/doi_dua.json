@@ -1,0 +1,131 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui"
+    ],
+    "model": {
+     "type": "minecraft:model",
+     "model": "vn4:item/doi_dua_2d"
+    }
+   },
+   {
+    "when": [
+     "ground",
+     "fixed"
+    ],
+    "model": {
+     "type": "minecraft:model",
+     "model": "vn4:item/doi_dua_2d"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:range_dispatch",
+   "property": "minecraft:cooldown",
+   "entries": [
+    {
+     "threshold": 0.001,
+     "model": {
+      "type": "minecraft:select",
+      "property": "minecraft:custom_model_data",
+      "index": 0,
+      "cases": [
+       {
+        "when": [
+         "gio_cha",
+         "banh_day"
+        ],
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/doi_dua_gap_gio"
+        }
+       },
+       {
+        "when": [
+         "nem_ran"
+        ],
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/doi_dua_gap_nem"
+        }
+       },
+       {
+        "when": [
+         "goi_cuon",
+         "banh_cuon"
+        ],
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/doi_dua_gap_cuon"
+        }
+       },
+       {
+        "when": [
+         "thit_dong",
+         "bun_cha"
+        ],
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/doi_dua_gap_thit"
+        }
+       },
+       {
+        "when": [
+         "ca_kho"
+        ],
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/doi_dua_gap_ca"
+        }
+       },
+       {
+        "when": [
+         "banh_chung"
+        ],
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/doi_dua_gap_chung"
+        }
+       },
+       {
+        "when": [
+         "banh_xeo",
+         "khoai_nuong"
+        ],
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/doi_dua_gap_xeo"
+        }
+       },
+       {
+        "when": [
+         "mut_tet",
+         "mut_bi",
+         "mut_dua",
+         "mut_gung",
+         "mut_sen"
+        ],
+        "model": {
+         "type": "minecraft:model",
+         "model": "vn4:item/doi_dua_gap_mut"
+        }
+       }
+      ],
+      "fallback": {
+       "type": "minecraft:model",
+       "model": "vn4:item/doi_dua_gap"
+      }
+     }
+    }
+   ],
+   "fallback": {
+    "type": "minecraft:model",
+    "model": "vn4:item/doi_dua"
+   }
+  }
+ }
+}

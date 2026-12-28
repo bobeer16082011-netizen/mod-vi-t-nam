@@ -1,0 +1,1481 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:display_context",
+  "cases": [
+   {
+    "when": [
+     "gui"
+    ],
+    "model": {
+     "type": "minecraft:composite",
+     "models": [
+      {
+       "type": "minecraft:model",
+       "model": "vn4:item/bat_com_2d"
+      },
+      {
+       "type": "minecraft:select",
+       "property": "minecraft:custom_model_data",
+       "index": 0,
+       "cases": [
+        {
+         "when": [
+          "gio_cha",
+          "banh_day"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_gio_0"
+         }
+        },
+        {
+         "when": [
+          "nem_ran"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_nem_0"
+         }
+        },
+        {
+         "when": [
+          "goi_cuon",
+          "banh_cuon"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_cuon_0"
+         }
+        },
+        {
+         "when": [
+          "thit_dong",
+          "bun_cha"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_thit_0"
+         }
+        },
+        {
+         "when": [
+          "ca_kho"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_ca_0"
+         }
+        },
+        {
+         "when": [
+          "banh_chung"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_chung_0"
+         }
+        },
+        {
+         "when": [
+          "banh_xeo",
+          "khoai_nuong"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_xeo_0"
+         }
+        },
+        {
+         "when": [
+          "mut_tet",
+          "mut_bi",
+          "mut_dua",
+          "mut_gung",
+          "mut_sen"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_mut_0"
+         }
+        }
+       ],
+       "fallback": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:select",
+       "property": "minecraft:custom_model_data",
+       "index": 1,
+       "cases": [
+        {
+         "when": [
+          "gio_cha",
+          "banh_day"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_gio_1"
+         }
+        },
+        {
+         "when": [
+          "nem_ran"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_nem_1"
+         }
+        },
+        {
+         "when": [
+          "goi_cuon",
+          "banh_cuon"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_cuon_1"
+         }
+        },
+        {
+         "when": [
+          "thit_dong",
+          "bun_cha"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_thit_1"
+         }
+        },
+        {
+         "when": [
+          "ca_kho"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_ca_1"
+         }
+        },
+        {
+         "when": [
+          "banh_chung"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_chung_1"
+         }
+        },
+        {
+         "when": [
+          "banh_xeo",
+          "khoai_nuong"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_xeo_1"
+         }
+        },
+        {
+         "when": [
+          "mut_tet",
+          "mut_bi",
+          "mut_dua",
+          "mut_gung",
+          "mut_sen"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_mut_1"
+         }
+        }
+       ],
+       "fallback": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:select",
+       "property": "minecraft:custom_model_data",
+       "index": 2,
+       "cases": [
+        {
+         "when": [
+          "gio_cha",
+          "banh_day"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_gio_2"
+         }
+        },
+        {
+         "when": [
+          "nem_ran"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_nem_2"
+         }
+        },
+        {
+         "when": [
+          "goi_cuon",
+          "banh_cuon"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_cuon_2"
+         }
+        },
+        {
+         "when": [
+          "thit_dong",
+          "bun_cha"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_thit_2"
+         }
+        },
+        {
+         "when": [
+          "ca_kho"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_ca_2"
+         }
+        },
+        {
+         "when": [
+          "banh_chung"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_chung_2"
+         }
+        },
+        {
+         "when": [
+          "banh_xeo",
+          "khoai_nuong"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_xeo_2"
+         }
+        },
+        {
+         "when": [
+          "mut_tet",
+          "mut_bi",
+          "mut_dua",
+          "mut_gung",
+          "mut_sen"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_ic_mut_2"
+         }
+        }
+       ],
+       "fallback": {
+        "type": "minecraft:empty"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "when": [
+     "ground",
+     "fixed"
+    ],
+    "model": {
+     "type": "minecraft:model",
+     "model": "vn4:item/bat_com_2d"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:condition",
+   "property": "minecraft:using_item",
+   "on_true": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:use_duration",
+    "scale": 0.0125,
+    "entries": [
+     {
+      "threshold": 0.1,
+      "model": {
+       "type": "minecraft:composite",
+       "models": [
+        {
+         "type": "minecraft:model",
+         "model": "vn4:item/bat_com_an4"
+        },
+        {
+         "type": "minecraft:select",
+         "property": "minecraft:custom_model_data",
+         "index": 0,
+         "cases": [
+          {
+           "when": [
+            "gio_cha",
+            "banh_day"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_gio_0_an"
+           }
+          },
+          {
+           "when": [
+            "nem_ran"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_nem_0_an"
+           }
+          },
+          {
+           "when": [
+            "goi_cuon",
+            "banh_cuon"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_cuon_0_an"
+           }
+          },
+          {
+           "when": [
+            "thit_dong",
+            "bun_cha"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_thit_0_an"
+           }
+          },
+          {
+           "when": [
+            "ca_kho"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_ca_0_an"
+           }
+          },
+          {
+           "when": [
+            "banh_chung"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_chung_0_an"
+           }
+          },
+          {
+           "when": [
+            "banh_xeo",
+            "khoai_nuong"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_xeo_0_an"
+           }
+          },
+          {
+           "when": [
+            "mut_tet",
+            "mut_bi",
+            "mut_dua",
+            "mut_gung",
+            "mut_sen"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_mut_0_an"
+           }
+          }
+         ],
+         "fallback": {
+          "type": "minecraft:empty"
+         }
+        },
+        {
+         "type": "minecraft:select",
+         "property": "minecraft:custom_model_data",
+         "index": 1,
+         "cases": [
+          {
+           "when": [
+            "gio_cha",
+            "banh_day"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_gio_1_an"
+           }
+          },
+          {
+           "when": [
+            "nem_ran"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_nem_1_an"
+           }
+          },
+          {
+           "when": [
+            "goi_cuon",
+            "banh_cuon"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_cuon_1_an"
+           }
+          },
+          {
+           "when": [
+            "thit_dong",
+            "bun_cha"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_thit_1_an"
+           }
+          },
+          {
+           "when": [
+            "ca_kho"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_ca_1_an"
+           }
+          },
+          {
+           "when": [
+            "banh_chung"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_chung_1_an"
+           }
+          },
+          {
+           "when": [
+            "banh_xeo",
+            "khoai_nuong"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_xeo_1_an"
+           }
+          },
+          {
+           "when": [
+            "mut_tet",
+            "mut_bi",
+            "mut_dua",
+            "mut_gung",
+            "mut_sen"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_mut_1_an"
+           }
+          }
+         ],
+         "fallback": {
+          "type": "minecraft:empty"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "threshold": 0.2,
+      "model": {
+       "type": "minecraft:composite",
+       "models": [
+        {
+         "type": "minecraft:model",
+         "model": "vn4:item/bat_com_an4"
+        },
+        {
+         "type": "minecraft:select",
+         "property": "minecraft:custom_model_data",
+         "index": 0,
+         "cases": [
+          {
+           "when": [
+            "gio_cha",
+            "banh_day"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_gio_0_an"
+           }
+          },
+          {
+           "when": [
+            "nem_ran"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_nem_0_an"
+           }
+          },
+          {
+           "when": [
+            "goi_cuon",
+            "banh_cuon"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_cuon_0_an"
+           }
+          },
+          {
+           "when": [
+            "thit_dong",
+            "bun_cha"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_thit_0_an"
+           }
+          },
+          {
+           "when": [
+            "ca_kho"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_ca_0_an"
+           }
+          },
+          {
+           "when": [
+            "banh_chung"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_chung_0_an"
+           }
+          },
+          {
+           "when": [
+            "banh_xeo",
+            "khoai_nuong"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_xeo_0_an"
+           }
+          },
+          {
+           "when": [
+            "mut_tet",
+            "mut_bi",
+            "mut_dua",
+            "mut_gung",
+            "mut_sen"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_mut_0_an"
+           }
+          }
+         ],
+         "fallback": {
+          "type": "minecraft:empty"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "threshold": 0.32,
+      "model": {
+       "type": "minecraft:model",
+       "model": "vn4:item/bat_com_an3"
+      }
+     },
+     {
+      "threshold": 0.5,
+      "model": {
+       "type": "minecraft:model",
+       "model": "vn4:item/bat_com_an2"
+      }
+     },
+     {
+      "threshold": 0.68,
+      "model": {
+       "type": "minecraft:model",
+       "model": "vn4:item/bat_com_an1"
+      }
+     },
+     {
+      "threshold": 0.86,
+      "model": {
+       "type": "minecraft:model",
+       "model": "vn4:item/bat_com_an0"
+      }
+     }
+    ],
+    "fallback": {
+     "type": "minecraft:composite",
+     "models": [
+      {
+       "type": "minecraft:model",
+       "model": "vn4:item/bat_com_an4"
+      },
+      {
+       "type": "minecraft:select",
+       "property": "minecraft:custom_model_data",
+       "index": 0,
+       "cases": [
+        {
+         "when": [
+          "gio_cha",
+          "banh_day"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_gio_0_an"
+         }
+        },
+        {
+         "when": [
+          "nem_ran"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_nem_0_an"
+         }
+        },
+        {
+         "when": [
+          "goi_cuon",
+          "banh_cuon"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_cuon_0_an"
+         }
+        },
+        {
+         "when": [
+          "thit_dong",
+          "bun_cha"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_thit_0_an"
+         }
+        },
+        {
+         "when": [
+          "ca_kho"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_ca_0_an"
+         }
+        },
+        {
+         "when": [
+          "banh_chung"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_chung_0_an"
+         }
+        },
+        {
+         "when": [
+          "banh_xeo",
+          "khoai_nuong"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_xeo_0_an"
+         }
+        },
+        {
+         "when": [
+          "mut_tet",
+          "mut_bi",
+          "mut_dua",
+          "mut_gung",
+          "mut_sen"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_mut_0_an"
+         }
+        }
+       ],
+       "fallback": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:select",
+       "property": "minecraft:custom_model_data",
+       "index": 1,
+       "cases": [
+        {
+         "when": [
+          "gio_cha",
+          "banh_day"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_gio_1_an"
+         }
+        },
+        {
+         "when": [
+          "nem_ran"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_nem_1_an"
+         }
+        },
+        {
+         "when": [
+          "goi_cuon",
+          "banh_cuon"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_cuon_1_an"
+         }
+        },
+        {
+         "when": [
+          "thit_dong",
+          "bun_cha"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_thit_1_an"
+         }
+        },
+        {
+         "when": [
+          "ca_kho"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_ca_1_an"
+         }
+        },
+        {
+         "when": [
+          "banh_chung"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_chung_1_an"
+         }
+        },
+        {
+         "when": [
+          "banh_xeo",
+          "khoai_nuong"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_xeo_1_an"
+         }
+        },
+        {
+         "when": [
+          "mut_tet",
+          "mut_bi",
+          "mut_dua",
+          "mut_gung",
+          "mut_sen"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_mut_1_an"
+         }
+        }
+       ],
+       "fallback": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:select",
+       "property": "minecraft:custom_model_data",
+       "index": 2,
+       "cases": [
+        {
+         "when": [
+          "gio_cha",
+          "banh_day"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_gio_2_an"
+         }
+        },
+        {
+         "when": [
+          "nem_ran"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_nem_2_an"
+         }
+        },
+        {
+         "when": [
+          "goi_cuon",
+          "banh_cuon"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_cuon_2_an"
+         }
+        },
+        {
+         "when": [
+          "thit_dong",
+          "bun_cha"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_thit_2_an"
+         }
+        },
+        {
+         "when": [
+          "ca_kho"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_ca_2_an"
+         }
+        },
+        {
+         "when": [
+          "banh_chung"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_chung_2_an"
+         }
+        },
+        {
+         "when": [
+          "banh_xeo",
+          "khoai_nuong"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_xeo_2_an"
+         }
+        },
+        {
+         "when": [
+          "mut_tet",
+          "mut_bi",
+          "mut_dua",
+          "mut_gung",
+          "mut_sen"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_mut_2_an"
+         }
+        }
+       ],
+       "fallback": {
+        "type": "minecraft:empty"
+       }
+      }
+     ]
+    }
+   },
+   "on_false": {
+    "type": "minecraft:range_dispatch",
+    "property": "minecraft:cooldown",
+    "entries": [
+     {
+      "threshold": 0.001,
+      "model": {
+       "type": "minecraft:composite",
+       "models": [
+        {
+         "type": "minecraft:model",
+         "model": "vn4:item/bat_com_nhan"
+        },
+        {
+         "type": "minecraft:select",
+         "property": "minecraft:custom_model_data",
+         "index": 0,
+         "cases": [
+          {
+           "when": [
+            "gio_cha",
+            "banh_day"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_gio_0_nhan"
+           }
+          },
+          {
+           "when": [
+            "nem_ran"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_nem_0_nhan"
+           }
+          },
+          {
+           "when": [
+            "goi_cuon",
+            "banh_cuon"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_cuon_0_nhan"
+           }
+          },
+          {
+           "when": [
+            "thit_dong",
+            "bun_cha"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_thit_0_nhan"
+           }
+          },
+          {
+           "when": [
+            "ca_kho"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_ca_0_nhan"
+           }
+          },
+          {
+           "when": [
+            "banh_chung"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_chung_0_nhan"
+           }
+          },
+          {
+           "when": [
+            "banh_xeo",
+            "khoai_nuong"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_xeo_0_nhan"
+           }
+          },
+          {
+           "when": [
+            "mut_tet",
+            "mut_bi",
+            "mut_dua",
+            "mut_gung",
+            "mut_sen"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_mut_0_nhan"
+           }
+          }
+         ],
+         "fallback": {
+          "type": "minecraft:empty"
+         }
+        },
+        {
+         "type": "minecraft:select",
+         "property": "minecraft:custom_model_data",
+         "index": 1,
+         "cases": [
+          {
+           "when": [
+            "gio_cha",
+            "banh_day"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_gio_1_nhan"
+           }
+          },
+          {
+           "when": [
+            "nem_ran"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_nem_1_nhan"
+           }
+          },
+          {
+           "when": [
+            "goi_cuon",
+            "banh_cuon"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_cuon_1_nhan"
+           }
+          },
+          {
+           "when": [
+            "thit_dong",
+            "bun_cha"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_thit_1_nhan"
+           }
+          },
+          {
+           "when": [
+            "ca_kho"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_ca_1_nhan"
+           }
+          },
+          {
+           "when": [
+            "banh_chung"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_chung_1_nhan"
+           }
+          },
+          {
+           "when": [
+            "banh_xeo",
+            "khoai_nuong"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_xeo_1_nhan"
+           }
+          },
+          {
+           "when": [
+            "mut_tet",
+            "mut_bi",
+            "mut_dua",
+            "mut_gung",
+            "mut_sen"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_mut_1_nhan"
+           }
+          }
+         ],
+         "fallback": {
+          "type": "minecraft:empty"
+         }
+        },
+        {
+         "type": "minecraft:select",
+         "property": "minecraft:custom_model_data",
+         "index": 2,
+         "cases": [
+          {
+           "when": [
+            "gio_cha",
+            "banh_day"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_gio_2_nhan"
+           }
+          },
+          {
+           "when": [
+            "nem_ran"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_nem_2_nhan"
+           }
+          },
+          {
+           "when": [
+            "goi_cuon",
+            "banh_cuon"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_cuon_2_nhan"
+           }
+          },
+          {
+           "when": [
+            "thit_dong",
+            "bun_cha"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_thit_2_nhan"
+           }
+          },
+          {
+           "when": [
+            "ca_kho"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_ca_2_nhan"
+           }
+          },
+          {
+           "when": [
+            "banh_chung"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_chung_2_nhan"
+           }
+          },
+          {
+           "when": [
+            "banh_xeo",
+            "khoai_nuong"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_xeo_2_nhan"
+           }
+          },
+          {
+           "when": [
+            "mut_tet",
+            "mut_bi",
+            "mut_dua",
+            "mut_gung",
+            "mut_sen"
+           ],
+           "model": {
+            "type": "minecraft:model",
+            "model": "vn4:item/bat_com_p_mut_2_nhan"
+           }
+          }
+         ],
+         "fallback": {
+          "type": "minecraft:empty"
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "fallback": {
+     "type": "minecraft:composite",
+     "models": [
+      {
+       "type": "minecraft:model",
+       "model": "vn4:item/bat_com"
+      },
+      {
+       "type": "minecraft:select",
+       "property": "minecraft:custom_model_data",
+       "index": 0,
+       "cases": [
+        {
+         "when": [
+          "gio_cha",
+          "banh_day"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_gio_0"
+         }
+        },
+        {
+         "when": [
+          "nem_ran"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_nem_0"
+         }
+        },
+        {
+         "when": [
+          "goi_cuon",
+          "banh_cuon"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_cuon_0"
+         }
+        },
+        {
+         "when": [
+          "thit_dong",
+          "bun_cha"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_thit_0"
+         }
+        },
+        {
+         "when": [
+          "ca_kho"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_ca_0"
+         }
+        },
+        {
+         "when": [
+          "banh_chung"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_chung_0"
+         }
+        },
+        {
+         "when": [
+          "banh_xeo",
+          "khoai_nuong"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_xeo_0"
+         }
+        },
+        {
+         "when": [
+          "mut_tet",
+          "mut_bi",
+          "mut_dua",
+          "mut_gung",
+          "mut_sen"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_mut_0"
+         }
+        }
+       ],
+       "fallback": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:select",
+       "property": "minecraft:custom_model_data",
+       "index": 1,
+       "cases": [
+        {
+         "when": [
+          "gio_cha",
+          "banh_day"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_gio_1"
+         }
+        },
+        {
+         "when": [
+          "nem_ran"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_nem_1"
+         }
+        },
+        {
+         "when": [
+          "goi_cuon",
+          "banh_cuon"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_cuon_1"
+         }
+        },
+        {
+         "when": [
+          "thit_dong",
+          "bun_cha"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_thit_1"
+         }
+        },
+        {
+         "when": [
+          "ca_kho"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_ca_1"
+         }
+        },
+        {
+         "when": [
+          "banh_chung"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_chung_1"
+         }
+        },
+        {
+         "when": [
+          "banh_xeo",
+          "khoai_nuong"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_xeo_1"
+         }
+        },
+        {
+         "when": [
+          "mut_tet",
+          "mut_bi",
+          "mut_dua",
+          "mut_gung",
+          "mut_sen"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_mut_1"
+         }
+        }
+       ],
+       "fallback": {
+        "type": "minecraft:empty"
+       }
+      },
+      {
+       "type": "minecraft:select",
+       "property": "minecraft:custom_model_data",
+       "index": 2,
+       "cases": [
+        {
+         "when": [
+          "gio_cha",
+          "banh_day"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_gio_2"
+         }
+        },
+        {
+         "when": [
+          "nem_ran"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_nem_2"
+         }
+        },
+        {
+         "when": [
+          "goi_cuon",
+          "banh_cuon"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_cuon_2"
+         }
+        },
+        {
+         "when": [
+          "thit_dong",
+          "bun_cha"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_thit_2"
+         }
+        },
+        {
+         "when": [
+          "ca_kho"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_ca_2"
+         }
+        },
+        {
+         "when": [
+          "banh_chung"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_chung_2"
+         }
+        },
+        {
+         "when": [
+          "banh_xeo",
+          "khoai_nuong"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_xeo_2"
+         }
+        },
+        {
+         "when": [
+          "mut_tet",
+          "mut_bi",
+          "mut_dua",
+          "mut_gung",
+          "mut_sen"
+         ],
+         "model": {
+          "type": "minecraft:model",
+          "model": "vn4:item/bat_com_p_mut_2"
+         }
+        }
+       ],
+       "fallback": {
+        "type": "minecraft:empty"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}
