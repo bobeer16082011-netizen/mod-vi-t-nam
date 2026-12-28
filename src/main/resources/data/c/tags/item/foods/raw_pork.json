@@ -1,0 +1,18 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:porkchop",
+  {
+   "id": "farmersdelight:bacon",
+   "required": false
+  },
+  {
+   "id": "farmersdelight:ham",
+   "required": false
+  },
+  {
+   "id": "kaleidoscope_cookery:raw_pork_belly",
+   "required": false
+  }
+ ]
+}

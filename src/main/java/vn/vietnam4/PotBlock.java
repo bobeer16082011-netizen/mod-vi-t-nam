@@ -37,7 +37,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class PotBlock extends DecorBlock {
     public enum Kind { NAU, DAT, LAU }
 
-    public static final IntegerProperty DISH = IntegerProperty.create("dish", 0, 27);
+    public static final IntegerProperty DISH = IntegerProperty.create("dish", 0, 28);
     public static final BooleanProperty READY = BooleanProperty.create("ready");
     public static final IntegerProperty PORTIONS = IntegerProperty.create("portions", 0, 8);
 
@@ -95,6 +95,10 @@ public class PotBlock extends DecorBlock {
             return InteractionResult.PASS;
         }
         if (kind == Kind.NAU && state.getValue(DISH) == 0) {
+            if (ViItems.isFried(stack)) {
+                Fx.bar(player, "Món chiên: dùng chảo (Farmer's Delight, Kaleidoscope), lửa trại hoặc lò, không nấu ở nồi", ChatFormatting.GOLD);
+                return InteractionResult.SUCCESS;
+            }
             Dishes.Dish d = ViItems.rawDish(stack);
             if (d != null) {
                 if (!(level instanceof ServerLevel sl)) {

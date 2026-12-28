@@ -169,5 +169,9 @@
  "item.vn4.hat_huong_duong": "Hạt hướng dương",
  "block.vn4.hat_huong_duong_dat": "Hạt hướng dương (bày)",
  "block.vn4.ca_chep_dat": "Carp Bowl",
- "entity.vn4.ca_chep_vang": "Kitchen God on the Golden Carp"
+ "entity.vn4.ca_chep_vang": "Kitchen God on the Golden Carp",
+ "item.vn4.banh_tet": "Bánh tét",
+ "item.vn4.banh_tet_song": "Bánh tét (chưa nấu)",
+ "item.vn4.banh_tet_mieng": "Slice of Bánh tét",
+ "item.vn4.banh_chung_ran": "Fried Bánh chưng"
 }

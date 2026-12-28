@@ -160,5 +160,11 @@
   "id": "ca_kho",
   "name": "Cá kho tộ",
   "secs": 10
+ },
+ {
+  "idx": 28,
+  "id": "banh_tet",
+  "name": "Bánh tét",
+  "secs": 30
  }
 ]

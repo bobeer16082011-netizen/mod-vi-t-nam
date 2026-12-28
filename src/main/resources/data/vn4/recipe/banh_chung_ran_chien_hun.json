@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smoking",
+ "category": "food",
+ "ingredient": "vn4:banh_chung_mieng",
+ "result": {
+  "id": "vn4:banh_chung_ran"
+ },
+ "experience": 0.35,
+ "cookingtime": 100
+}

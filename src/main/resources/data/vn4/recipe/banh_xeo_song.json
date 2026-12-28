@@ -2,8 +2,8 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "vn4:bot_gao",
-  "vn4:bot_gao",
+  "#c:foods/dough",
+  "#c:foods/dough",
   "minecraft:egg",
   "vn4:nuoc_mam"
  ],

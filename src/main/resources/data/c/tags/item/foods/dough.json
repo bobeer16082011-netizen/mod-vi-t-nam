@@ -1,0 +1,18 @@
+{
+ "replace": false,
+ "values": [
+  "vn4:bot_gao",
+  {
+   "id": "farmersdelight:wheat_dough",
+   "required": false
+  },
+  {
+   "id": "kaleidoscope_cookery:flour",
+   "required": false
+  },
+  {
+   "id": "kaleidoscope_cookery:raw_dough",
+   "required": false
+  }
+ ]
+}

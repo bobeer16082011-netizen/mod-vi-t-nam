@@ -48,7 +48,7 @@ def dishes():
 
 
 def gen_recipes():
-    names = [n for n in dishes() if n not in SEASONAL]
+    names = [n for n in dishes() if n not in SEASONAL and n not in ('nem_ran', 'banh_xeo')]  # món chiên: dùng lửa trại/chảo
     for n in names:
         secs = SECS.get(n, 10)
         jwrite(os.path.join(DATA, 'recipe/fd/%s.json' % n), {

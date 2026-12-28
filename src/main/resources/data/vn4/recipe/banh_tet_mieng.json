@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  "vn4:banh_tet",
+  "minecraft:string"
+ ],
+ "result": {
+  "id": "vn4:banh_tet_mieng",
+  "count": 4
+ }
+}

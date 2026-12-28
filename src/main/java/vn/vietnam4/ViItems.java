@@ -186,9 +186,15 @@ public final class ViItems {
     }
 
     /** Nếu là món SỐNG (xxx_song) của một món nấu được thì trả món đó. */
+    /** Món chiên không nấu ở Nồi nấu mà chiên trên chảo, lửa trại hoặc lò. */
+    static boolean isFried(ItemStack s) {
+        String id = idOf(s);
+        return "nem_ran_song".equals(id) || "banh_xeo_song".equals(id);
+    }
+
     static Dishes.Dish rawDish(ItemStack s) {
         String id = idOf(s);
-        if (id == null || !id.endsWith("_song")) {
+        if (id == null || !id.endsWith("_song") || isFried(s)) {
             return null;
         }
         return Dishes.byId(id.substring(0, id.length() - 5));

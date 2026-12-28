@@ -138,7 +138,20 @@
    "vn4:hat_dua",
    "vn4:hat_dua_dat",
    "vn4:hat_huong_duong",
-   "vn4:hat_huong_duong_dat"
+   "vn4:hat_huong_duong_dat",
+   "vn4:banh_tet_song",
+   "vn4:banh_tet_mieng",
+   "vn4:banh_tro_song_bot",
+   "vn4:nem_ran_song_bot",
+   "vn4:nem_ran_chien_lua",
+   "vn4:nem_ran_chien_hun",
+   "vn4:nem_ran_chien_lo",
+   "vn4:banh_xeo_chien_lua",
+   "vn4:banh_xeo_chien_hun",
+   "vn4:banh_xeo_chien_lo",
+   "vn4:banh_chung_ran_chien_lua",
+   "vn4:banh_chung_ran_chien_hun",
+   "vn4:banh_chung_ran_chien_lo"
   ]
  }
 }

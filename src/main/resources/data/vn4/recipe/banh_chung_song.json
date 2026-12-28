@@ -2,13 +2,14 @@
  "type": "minecraft:crafting_shapeless",
  "category": "misc",
  "ingredients": [
-  "vn4:gao_nep",
-  "vn4:gao_nep",
-  "vn4:gao_nep",
-  "vn4:dau_xanh",
-  "vn4:dau_xanh",
   "vn4:la_dong",
-  "vn4:la_dong"
+  "vn4:la_dong",
+  "#c:foods/rice",
+  "#c:foods/rice",
+  "#c:foods/rice",
+  "vn4:dau_xanh",
+  "vn4:dau_xanh",
+  "#c:foods/raw_pork"
  ],
  "result": {
   "id": "vn4:banh_chung_song",

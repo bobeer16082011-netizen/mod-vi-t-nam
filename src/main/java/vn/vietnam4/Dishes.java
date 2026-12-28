@@ -31,7 +31,8 @@ final class Dishes {
         new Dish(24, "suong_sao", "Sương sáo", 8),
         new Dish(25, "com_xanh", "Cốm xanh", 12),
         new Dish(26, "khoai_nuong", "Khoai nướng", 10),
-        new Dish(27, "ca_kho", "Cá kho tộ", 10)
+        new Dish(27, "ca_kho", "Cá kho tộ", 10),
+        new Dish(28, "banh_tet", "Bánh tét", 30)
     };
 
     private Dishes() {}

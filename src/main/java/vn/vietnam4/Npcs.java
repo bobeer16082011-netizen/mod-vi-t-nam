@@ -546,6 +546,8 @@ final class Npcs {
             new Trade("lich", "emerald", 1, null, 0),
         };
         static final Trade[] THUONG_TRADES = {
+            new Trade("la_dong", "emerald", 1, null, 0),
+            new Trade("dau_xanh", "emerald", 1, null, 0),
             new Trade("ro_tre", "emerald", 1, null, 0),
             new Trade("am_chen", "emerald", 1, null, 0),
             new Trade("den_dau", "emerald", 1, null, 0),
@@ -587,7 +589,8 @@ final class Npcs {
         static MerchantOffers offers(int kind) {
             MerchantOffers list = new MerchantOffers();
             for (Trade t : kind == ODO ? ODO_TRADES : THUONG_TRADES) {
-                ItemStack result = ViItems.stack(t.result(), 1);
+                ItemStack result = ViItems.stack(t.result(),
+                        t.result().equals("la_dong") || t.result().equals("dau_xanh") ? 8 : 1);
                 if (result.isEmpty()) {
                     VietNam.LOGGER.error("Cua hang thieu vat pham: {}", t.result());
                     continue;

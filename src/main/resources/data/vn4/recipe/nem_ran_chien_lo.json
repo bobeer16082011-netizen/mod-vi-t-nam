@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "food",
+ "ingredient": "vn4:nem_ran_song",
+ "result": {
+  "id": "vn4:nem_ran"
+ },
+ "experience": 0.35,
+ "cookingtime": 200
+}

@@ -443,7 +443,7 @@
      "color": "black"
     },
     {
-     "text": "Cần: 3 gạo nếp, 2 đậu xanh, 2 lá dong\n\n",
+     "text": "Cần: 3 gạo, 2 đậu xanh, 2 lá dong, 1 thịt lợn sống\n\n",
      "color": "black"
     },
     {
@@ -589,7 +589,7 @@
      "bold": true
     },
     {
-     "text": " ×1",
+     "text": " ×1 · chiên",
      "color": "dark_gray"
     },
     {
@@ -897,7 +897,7 @@
      "bold": true
     },
     {
-     "text": " ×3",
+     "text": " ×3 · chiên",
      "color": "dark_gray"
     },
     {
@@ -1424,6 +1424,59 @@
     },
     {
      "text": "\n",
+     "color": "black"
+    },
+    {
+     "text": "[Mục lục]",
+     "color": "dark_blue",
+     "click_event": {
+      "action": "change_page",
+      "page": 1
+     },
+     "hover_event": {
+      "action": "show_text",
+      "value": "Mở trang 1"
+     }
+    }
+   ]
+  },
+  {
+   "text": "",
+   "extra": [
+    {
+     "text": "Bánh tét và món chiên\n",
+     "color": "dark_green",
+     "bold": true
+    },
+    {
+     "text": "Bánh tét (luộc)\n",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": "2 gạo, 1 đậu xanh, 2 lá dong, 1 thịt lợn sống, 1 dây\n",
+     "color": "black"
+    },
+    {
+     "text": "Cắt 4 lát\n",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": "bánh tét + 1 dây, hoặc thớt của mod bếp\n",
+     "color": "black"
+    },
+    {
+     "text": "Món chiên\n",
+     "color": "dark_red",
+     "bold": true
+    },
+    {
+     "text": "nem rán, bánh xèo, bánh chưng rán (từ miếng bánh chưng): chảo, lửa trại hoặc lò\n",
+     "color": "black"
+    },
+    {
+     "text": "Lá dong, đậu xanh: mua ở ông bán hàng\n",
      "color": "black"
     },
     {
