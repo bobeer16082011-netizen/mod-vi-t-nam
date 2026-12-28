@@ -6,7 +6,10 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.client.CameraType;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.item.ItemStack;
+import vn.vietnam4.item.BatComItem;
 
 /** Chạy thử trong máy khách thật: dựng cảnh, thao tác như người chơi, chụp hình để kiểm bằng mắt. */
 public class ClientShots implements FabricClientGameTest {
@@ -35,6 +38,7 @@ public class ClientShots implements FabricClientGameTest {
             decor(context, server);
             npcs(context, server);
             noiThat(context, server);
+            comBat(context, server);
         }
     }
 
@@ -141,6 +145,70 @@ public class ClientShots implements FabricClientGameTest {
         server.runCommand("tp @a 5.0 100.6 3.6 180 38");
         context.waitTicks(30);
         context.takeScreenshot("22_ro_trong_bat");
+    }
+
+    /** Đôi đũa gắp món lên bát cơm rồi ăn: bấm chuột thật, chụp tay cầm và kiểm dữ liệu trên máy chủ. */
+    private static void comBat(ClientGameTestContext context, TestServerContext server) {
+        for (String c : new String[] {
+                "fill -10 100 -10 14 106 10 minecraft:air",
+                "kill @e[type=!minecraft:player]",
+                "setblock 0 100 2 vn4:ban_tre",
+                "setblock 0 101 2 vn4:gio_cha_dat[drop=4]",
+                "gamemode survival @a",
+                "item replace entity @p hotbar.0 with vn4:doi_dua",
+                "item replace entity @p hotbar.1 with vn4:dia_su",
+                "item replace entity @p weapon.offhand with vn4:bat_com",
+                "tp @a 0.5 100 4.4 180 20"}) {
+            server.runCommand(c);
+        }
+        context.getInput().pressKey(KEY_F1);
+        context.runOnClient(mc -> mc.player.getInventory().setSelectedSlot(0));
+        context.waitTicks(40);
+        context.takeScreenshot("30_dua_va_bat");
+        context.getInput().pressKey(options -> options.keyUse);
+        context.waitTicks(5);
+        context.takeScreenshot("31_gap");
+        for (int i = 0; i < 2; i++) {
+            context.waitTicks(16);
+            context.getInput().pressKey(options -> options.keyUse);
+        }
+        context.waitTicks(30);
+        context.takeScreenshot("32_bat_ba_mieng");
+        context.runOnClient(mc -> mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT));
+        context.waitTicks(10);
+        context.takeScreenshot("33_ngoi_thu_ba");
+        context.runOnClient(mc -> mc.options.setCameraType(CameraType.FIRST_PERSON));
+        String pieces = server.computeOnServer(s -> String.valueOf(
+                BatComItem.pieces(s.getPlayerList().getPlayers().get(0).getOffhandItem())));
+        System.out.println("CLIENT_TEST_BOWL " + pieces);
+
+        // chuyển bát sang tay chính, nhìn lên trời rồi giữ chuột phải để ăn
+        server.runOnServer(s -> {
+            ServerPlayer p = s.getPlayerList().getPlayers().get(0);
+            ItemStack bowl = p.getOffhandItem().copy();
+            p.setItemInHand(InteractionHand.OFF_HAND, ItemStack.EMPTY);
+            p.getInventory().setItem(0, bowl);
+        });
+        server.runCommand("tp @a 0.5 100 4.4 180 -5");
+        context.waitTicks(20);
+        context.takeScreenshot("34_cam_bat");
+        context.getInput().holdKey(options -> options.keyUse);
+        context.waitTicks(8);
+        context.takeScreenshot("35_dang_an_dau");
+        context.waitTicks(40);
+        context.takeScreenshot("36_dang_an_giua");
+        context.waitTicks(45);
+        context.getInput().releaseKey(options -> options.keyUse);
+        context.waitTicks(10);
+        context.takeScreenshot("37_an_xong");
+        String after = server.computeOnServer(s -> String.valueOf(
+                s.getPlayerList().getPlayers().get(0).getInventory().getItem(0).getItem()));
+        System.out.println("CLIENT_TEST_BOWL_AFTER " + after);
+        context.getInput().pressKey(KEY_F1);
+        server.runCommand("gamemode creative @a");
+        if (!pieces.equals("[gio_cha, gio_cha, gio_cha]") || !after.equals("minecraft:bowl")) {
+            throw new AssertionError("Bat com sai: " + pieces + " / " + after);
+        }
     }
 
     private static void decor(ClientGameTestContext context, TestServerContext server) {
