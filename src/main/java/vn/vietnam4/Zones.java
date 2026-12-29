@@ -11,12 +11,10 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobCategory;
-import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,11 +24,10 @@ import net.minecraft.world.phys.AABB;
  * Vùng ảnh hưởng quanh người chơi, quét mỗi 2 giây quanh từng người (không lưu gì vào thế giới):
  * - Bàn thờ đang cháy nhang + mâm ngũ quả bày cạnh: "Gia Tiên Phù Hộ" trong 16 ô (Vận may, quái vật mới sinh bị đuổi bớt).
  * - Cờ Tổ Quốc trong 8 ô: chạy nhanh, hết Bóng tối/Buồn nôn.
- * - Khay mứt đầy đặt trên bàn có dân làng ghé: dân làng mừng tuổi bao lì xì cho người chơi gần đó.
+ * - Đĩa bánh mứt còn đầy: giao cho TetGreet gọi dân làng đến chúc Tết.
  */
 final class Zones {
     private static final int RANGE = 16;
-    private static final Map<Long, Integer> TRAY_NEXT = new HashMap<>();
     private static final Map<String, Integer> DUE = new HashMap<>();
 
     private Zones() {}
@@ -63,8 +60,7 @@ final class Zones {
     private static void scan(ServerLevel level, ServerPlayer p, int now) {
         Block altar = DecorBlocks.BLOCKS.get("ban_tho");
         Block flag = DecorBlocks.BLOCKS.get("co_dat");
-        Block tray = DecorBlocks.BLOCKS.get("mut_tet_dat");
-        if (altar == null || flag == null || tray == null) {
+        if (altar == null || flag == null) {
             return;
         }
         BlockPos c = p.blockPosition();
@@ -90,7 +86,7 @@ final class Zones {
                         if (dx * dx + dz * dz <= 64) {
                             flagNear = true;
                         }
-                    } else if (b == tray && s.getValue(FoodDatBlock.BITES) == 0) {
+                    } else if (s.getOptionalValue(FoodDatBlock.BITES).orElse(-1) == 0 && TetGreet.isSweetTray(b)) {
                         trays.add(m.immutable());
                     }
                 }
@@ -115,9 +111,7 @@ final class Zones {
                 Fx.bar(p, "Cờ Tổ Quốc tung bay: tinh thần phấn chấn, bước chân nhẹ hơn", ChatFormatting.RED);
             }
         }
-        for (BlockPos t : trays) {
-            greet(level, p, t, now);
-        }
+        TetGreet.visit(level, p, trays, now);
     }
 
     /** Quanh bàn thờ có mâm ngũ quả (trong 2 ô ngang, từ 1 ô dưới đến 2 ô trên). */
@@ -148,34 +142,6 @@ final class Zones {
                 mob.discard();
             }
         }
-    }
-
-    /** Khay mứt đầy trên bàn: dân làng ghé xơi mứt và mừng tuổi người chơi gần đó. */
-    private static void greet(ServerLevel level, ServerPlayer p, BlockPos t, int now) {
-        Block below = level.getBlockState(t.below()).getBlock();
-        if (below != DecorBlocks.BLOCKS.get("ban_tra") && below != DecorBlocks.BLOCKS.get("ban_go")
-                && below != DecorBlocks.BLOCKS.get("ban_tre")) {
-            return;
-        }
-        Integer next = TRAY_NEXT.get(t.asLong());
-        if (next != null && next > now) {
-            return;
-        }
-        if (p.distanceToSqr(t.getX() + 0.5, t.getY() + 0.5, t.getZ() + 0.5) > 144.0) {
-            return;
-        }
-        List<AbstractVillager> vs = level.getEntitiesOfClass(AbstractVillager.class, new AABB(t).inflate(5.0));
-        if (vs.isEmpty()) {
-            return;
-        }
-        TRAY_NEXT.put(t.asLong(), now + 2400);
-        AbstractVillager v = vs.get(0);
-        Fx.particles(level, ParticleTypes.HEART, v.getX(), v.getY() + 2.0, v.getZ(), 5, 0.3, 0.0);
-        Fx.particles(level, ParticleTypes.HAPPY_VILLAGER, v.getX(), v.getY() + 1.6, v.getZ(), 6, 0.4, 0.0);
-        Fx.sound(level, t, SoundEvents.VILLAGER_YES, 1.0f, 1.0f);
-        LiXiItem.give(p, ViItems.stack("li_xi", 1));
-        PhucLoc.add(level, p, 1);
-        Fx.say(p, "Dân làng ghé chơi, thấy khay mứt đầy liền xơi một miếng và mừng tuổi bạn một bao lì xì đỏ!", ChatFormatting.GOLD);
     }
 
     /** Đánh trống: hoa đào, hoa mai trong 8 ô rung rinh rụng cánh. */

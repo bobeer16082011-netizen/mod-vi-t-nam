@@ -91,6 +91,7 @@ public class PerkBlock extends DecorBlock {
                 Fx.sound(sl, pos, SoundEvents.NOTE_BLOCK_BASS, 2.5f, 0.5f);
                 Fx.particles(sl, ParticleTypes.NOTE, x, pos.getY() + 1.2, z, 3, 0.4, 0.0);
                 Zones.shake(sl, pos);
+                NpcActs.drum(sl, pos);
             }
         }
         return InteractionResult.SUCCESS_SERVER;

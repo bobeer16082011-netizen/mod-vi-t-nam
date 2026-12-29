@@ -91,22 +91,33 @@ public class ClientShots implements FabricClientGameTest {
         }
     }
 
-    /** Ông đồ, ông bán hàng và đoàn múa lân: gọi bằng đúng lệnh người chơi dùng. */
+    /** Ông đồ, ông bán hàng (sạp hàng, đi dạo) và đoàn múa lân (đứng rồi múa). */
     private static void npcs(ClientGameTestContext context, TestServerContext server) {
         for (String c : new String[] {"vn4 donsach", "time of minecraft:overworld set day",
-                "fill -10 100 -10 14 106 10 minecraft:air"}) {
+                "fill -10 100 -10 14 106 10 minecraft:air", "tp @a 1.5 101 8.5 180 14"}) {
             server.runCommand(c);
         }
-        String[] kinds = {"odo", "thuong", "lan"};
-        for (int i = 0; i < kinds.length; i++) {
-            server.runCommand("tp @a 1.5 100 8.0 180 5");
-            context.waitTicks(10);
-            server.runCommand("execute as @p at @s run " + kinds[i]);
-            context.waitTicks(30);
-            context.takeScreenshot("1" + i + "_" + kinds[i] + "_a");
-            context.waitTicks(5);
-            context.takeScreenshot("1" + i + "_" + kinds[i] + "_b");
-            server.runCommand("execute as @p at @s run " + kinds[i] + " ve");
+        for (String k : new String[] {"odo", "thuong", "lan"}) {
+            server.runCommand("execute as @p at @s run " + k + " ve");
+        }
+        context.waitTicks(20);
+        String[] names = {"odo", "thuong", "lan"};
+        for (int i = 0; i < names.length; i++) {
+            server.runCommand("execute positioned 1.5 100 2.5 run vn4test npc " + (i + 1));
+            context.waitTicks(60);
+            context.takeScreenshot("1" + i + "_" + names[i] + "_a");
+            if (i < 2) {
+                // hết 15 giây ngồi sạp thì đứng dậy đi dạo
+                context.waitTicks(300);
+                context.takeScreenshot("1" + i + "_" + names[i] + "_b_di_dao");
+            } else {
+                server.runCommand("execute positioned 1.5 100 2.5 run vn4test dance");
+                context.waitTicks(70);
+                context.takeScreenshot("12_lan_b_mua");
+                context.waitTicks(50);
+                context.takeScreenshot("12_lan_c_mua");
+            }
+            server.runCommand("vn4test leave " + (i + 1));
             context.waitTicks(10);
         }
     }

@@ -298,6 +298,8 @@ final class VnCommands {
                             return 1;
                         })))
                 .then(Commands.literal("figs").executes(c -> Npcs.figureFrame()))
+                .then(Commands.literal("dance").executes(c -> NpcActs.drum(c.getSource().getLevel(),
+                        BlockPos.containing(c.getSource().getPosition()))))
                 .then(Commands.literal("welcome").executes(c -> {
                     FakePlayer fp = FakePlayer.get(c.getSource().getLevel());
                     fp.getInventory().clearContent();

@@ -63,16 +63,29 @@ final class Npcs {
                 return InteractionResult.PASS;
             }
             var tags = entity.entityTags();
+            ItemStack held = sp.getItemInHand(hand);
             if (tags.contains("vn_odo")) {
-                Shops.open(sp, entity, ODO);
+                // cầm giấy: ông viết tặng (mỗi ngày một lần); còn lại mở hàng
+                if (!NpcActs.askCalligraphy(sl, sp, entity, held)) {
+                    Shops.open(sp, entity, ODO);
+                }
                 return InteractionResult.SUCCESS;
             }
             if (tags.contains("vn_thuong")) {
+                NpcActs.offerTea(sl, sp, held);
                 Shops.open(sp, entity, THUONG);
                 return InteractionResult.SUCCESS;
             }
             if (tags.contains("vn_lan")) {
-                lanClick(sl, sp);
+                if ("li_xi".equals(ViItems.idOf(held)) && !NpcActs.dancing(entity)) {
+                    if (!sp.hasInfiniteMaterials()) {
+                        held.shrink(1);
+                    }
+                    Fx.say(sp, "Lân ngậm bao lì xì, gật đầu cảm ơn rồi múa!", ChatFormatting.GOLD);
+                    NpcActs.startDance(sl, entity);
+                } else {
+                    lanClick(sl, sp);
+                }
                 return InteractionResult.SUCCESS;
             }
             return InteractionResult.PASS;
@@ -83,6 +96,9 @@ final class Npcs {
 
     /** Mỗi tick (t = 0..19 trong giây): hoạt hình + nhịp trống múa lân. */
     static void tick(MinecraftServer server, int t) {
+        if (t % 2 == 0) {
+            NpcActs.move(server.overworld());
+        }
         if (t % 5 != 0) {
             return;
         }
@@ -261,10 +277,11 @@ final class Npcs {
                 e.addTag("vn_life_" + (life - 1));
             }
         }
-        // hình không còn chủ thì xóa
-        orphans(odoD, odo, 4);
-        orphans(thuongD, thuong, 4);
-        orphans(lanD, lan, 6);
+        // hình không còn chủ thì xóa (chủ có thể đang đi dạo hay đang múa nên tính rộng ra)
+        orphans(odoD, odo, 8);
+        orphans(thuongD, thuong, 8);
+        orphans(lanD, lan, 10);
+        NpcActs.collect(odo, odoD, thuong, thuongD, lan, lanD);
     }
 
     private static void orphans(List<Entity> displays, List<Entity> owners, double r) {
@@ -403,18 +420,19 @@ final class Npcs {
 
     private static String display(String tags, String id, double x, double y, double z, float yaw, double scale, double ty) {
         return String.format(Locale.ROOT,
-                "summon minecraft:item_display %s %s %s {Rotation:[%sf,0f],Tags:[%s],item_display:\"none\","
+                "summon minecraft:item_display %s %s %s {Rotation:[%sf,0f],Tags:[%s],teleport_duration:3,item_display:\"none\","
                         + "transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],scale:[%sf,%sf,%sf],"
                         + "translation:[0f,%sf,0f]},item:{id:\"vn4:%s\",count:1}}",
                 num(x), num(y), num(z), num(yaw), tags, num(scale), num(scale), num(scale), num(ty), id);
     }
 
-    private static String label(String group, String text, String color, double x, double y, double z) {
+    private static String label(String group, String crew, String text, String color, double x, double y, double z) {
         return String.format(Locale.ROOT,
-                "summon minecraft:text_display %s %s %s {Tags:[\"vn_%s_d\"],billboard:\"center\",background:0,shadow:1b,"
+                "summon minecraft:text_display %s %s %s {Tags:[\"vn_%s_d\",\"%s\",\"vn_move\",\"vn_lbl\"],teleport_duration:3,"
+                        + "billboard:\"center\",background:0,shadow:1b,"
                         + "text:{text:\"%s\",color:\"%s\",bold:true},transformation:{left_rotation:[0f,0f,0f,1f],"
                         + "right_rotation:[0f,0f,0f,1f],scale:[1.3f,1.3f,1.3f],translation:[0f,0f,0f]}}",
-                num(x), num(y), num(z), group, text, color);
+                num(x), num(y), num(z), group, crew, text, color);
     }
 
     /** Tạo nhóm NPC tại vị trí (x, y, z) quay mặt theo yaw. Không kiểm tra chỗ đứng (dùng cho thử nghiệm). */
@@ -424,16 +442,20 @@ final class Npcs {
         double fz = Math.cos(rad);
         double lx = Math.cos(rad);
         double lz = Math.sin(rad);
+        // mỗi lần gọi là một nhóm riêng: thẻ nhóm để dời hình theo người, thẻ chỗ đứng để biết đường về
+        String crew = "vn_g_" + Integer.toHexString(level.getRandom().nextInt(Integer.MAX_VALUE));
+        String home = NpcActs.homeTag(x, y, z, yaw);
+        String move = "\"" + crew + "\",\"vn_move\",";
         if (kind == LAN) {
             run(level, String.format(Locale.ROOT,
-                    "summon minecraft:interaction %s %s %s {Tags:[\"vn_lan\",\"vn_life_180\"],width:2.6f,height:2.8f,response:1b}",
-                    num(x), num(y), num(z)));
-            run(level, display("\"vn_lan_d\",\"vn_fig\",\"vn_fig_lan\"", "lan_dance", x, y, z, yaw, 1.45, 1.45));
-            run(level, label("lan", "Đoàn múa lân", "gold", x, y + 3.3, z));
+                    "summon minecraft:interaction %s %s %s {Tags:[\"vn_lan\",\"vn_life_180\",\"%s\",\"%s\"],width:2.6f,height:2.8f,response:1b}",
+                    num(x), num(y), num(z), crew, home));
+            run(level, display(move + "\"vn_lan_d\",\"vn_fig\",\"vn_fig_lan\"", "lan_dance", x, y, z, yaw, 1.45, 1.45));
+            run(level, label("lan", crew, "Đoàn múa lân", "gold", x, y + 3.3, z));
             run(level, display("\"vn_lan_d\",\"vn_fig\",\"vn_fig_lan2\"", "lan_nhac",
                     x + lx * 2.9 + fx * -0.2, y, z + lz * 2.9 + fz * -0.2, yaw, 0.9375, 0.9961));
             // Ông Địa bụng phệ cầm quạt mo múa dẫn lân ở bên kia
-            run(level, display("\"vn_lan_d\",\"vn_fig\",\"vn_fig_dia\"", "lan_dia",
+            run(level, display(move + "\"vn_lan_d\",\"vn_fig\",\"vn_fig_dia\"", "lan_dia",
                     x - lx * 2.4 + fx * 0.6, y, z - lz * 2.4 + fz * 0.6, yaw, 0.9375, 1.084));
             return;
         }
@@ -442,19 +464,29 @@ final class Npcs {
         String name = odo ? "Ông đồ" : "Ông bán hàng";
         String color = odo ? "gold" : "green";
         run(level, String.format(Locale.ROOT,
-                "summon minecraft:villager %s %s %s {Rotation:[%sf,0f],Tags:[\"%s\"],NoAI:1b,Silent:1b,PersistenceRequired:1b,"
+                "summon minecraft:villager %s %s %s {Rotation:[%sf,0f],Tags:[\"%s\",\"%s\",\"%s\"],NoAI:1b,Silent:1b,PersistenceRequired:1b,"
                         + "Xp:0,VillagerData:{type:\"minecraft:plains\",profession:\"minecraft:none\",level:1},"
                         + "active_effects:[{id:\"minecraft:invisibility\",amplifier:0b,duration:-1,show_particles:0b,show_icon:0b}],"
                         + "Invulnerable:1b,CustomName:{text:\"%s\",color:\"%s\"},attributes:[{id:\"minecraft:scale\",base:1.3d}]}",
-                num(x), num(y), num(z), num(yaw), tag, name, color));
+                num(x), num(y), num(z), num(yaw), tag, crew, home, name, color));
         String dtag = "\"" + tag + "_d\"";
         run(level, display(dtag, "chieu", x, y + 0.5, z, yaw, 1.0, 0));
-        run(level, display(dtag + ",\"vn_fig\",\"vn_fig_" + (odo ? "odo" : "thuong") + "\"",
+        run(level, display(move + dtag + ",\"vn_fig\",\"vn_fig_" + (odo ? "odo" : "thuong") + "\"",
                 odo ? "npc_odo" : "npc_thuong", x, y, z, yaw, 0.9375, odo ? 1.0591 : 1.142));
-        run(level, label(odo ? "odo" : "thuong", name, color, x, y + 2.55, z));
+        run(level, label(odo ? "odo" : "thuong", crew, name, color, x, y + 2.55, z));
         double side = odo ? 1.3 : 1.8;
         run(level, display(dtag, odo ? "chu_phuc" : "am_chen", x + lx * side + fx * 0.3, y + 0.5, z + lz * side + fz * 0.3, yaw, 1.0, 0));
         run(level, display(dtag, odo ? "chu_loc" : "ro_tre", x - lx * side + fx * 0.3, y + 0.5, z - lz * side + fz * 0.3, yaw, 1.0, 0));
+        // sạp hàng: chỉ là hình trưng bày nên không đè lên khối của người chơi, khách về là dọn sạch
+        if (odo) {
+            run(level, display(dtag, "ban_tra", x - lx * 1.5 - fx * 0.3, y + 0.5, z - lz * 1.5 - fz * 0.3, yaw, 1.0, 0));
+            run(level, display(dtag, "cau_doi", x - fx * 0.9, y + 1.2, z - fz * 0.9, yaw, 1.6, 0));
+        } else {
+            double sx = x - lx * 0.6 - fx * 1.2;
+            double sz = z - lz * 0.6 - fz * 1.2;
+            run(level, display(dtag, "choung_tre", sx, y + 0.5, sz, yaw, 1.0, 0));
+            run(level, display(dtag, "mut_tet_dat", sx, y + 1.0, sz, yaw, 1.0, 0));
+        }
     }
 
     private static void bye(ServerLevel level, Entity e, String msg, ChatFormatting color) {
@@ -574,7 +606,32 @@ final class Npcs {
             new Trade("vong_hoa", "emerald", 3, null, 0),
             new Trade("vong_la", "emerald", 3, null, 0),
             new Trade("vong_luoi", "emerald", 3, null, 0),
+            // bánh kẹo Tết, cá chép, đũa, bát cơm
+            new Trade("mut_dua", "emerald", 2, null, 0),
+            new Trade("mut_gung", "emerald", 2, null, 0),
+            new Trade("mut_bi", "emerald", 2, null, 0),
+            new Trade("mut_sen", "emerald", 2, null, 0),
+            new Trade("mut_tet", "emerald", 2, null, 0),
+            new Trade("hat_huong_duong", "emerald", 2, null, 0),
+            new Trade("banh_com", "emerald", 2, null, 0),
+            new Trade("keo_lac", "emerald", 2, null, 0),
+            new Trade("keo_me_xung", "emerald", 2, null, 0),
+            new Trade("banh_dau_xanh", "emerald", 2, null, 0),
+            new Trade("ca_chep", "emerald", 2, null, 0),
+            new Trade("doi_dua", "emerald", 2, null, 0),
+            new Trade("bat_com", "emerald", 2, null, 0),
         };
+
+        /** Số món mỗi lần mua. */
+        static int count(String id) {
+            return switch (id) {
+                case "la_dong", "dau_xanh" -> 8;
+                case "mut_dua", "mut_gung", "mut_bi", "mut_sen", "mut_tet", "banh_com", "keo_lac", "keo_me_xung",
+                        "banh_dau_xanh" -> 4;
+                case "hat_huong_duong" -> 8;
+                default -> 1;
+            };
+        }
 
         private Shops() {}
 
@@ -589,8 +646,7 @@ final class Npcs {
         static MerchantOffers offers(int kind) {
             MerchantOffers list = new MerchantOffers();
             for (Trade t : kind == ODO ? ODO_TRADES : THUONG_TRADES) {
-                ItemStack result = ViItems.stack(t.result(),
-                        t.result().equals("la_dong") || t.result().equals("dau_xanh") ? 8 : 1);
+                ItemStack result = ViItems.stack(t.result(), count(t.result()));
                 if (result.isEmpty()) {
                     VietNam.LOGGER.error("Cua hang thieu vat pham: {}", t.result());
                     continue;
@@ -603,7 +659,13 @@ final class Npcs {
         }
 
         static void open(ServerPlayer p, Entity npc, int kind) {
-            ShopMerchant m = new ShopMerchant(npc, offers(kind));
+            MerchantOffers list = offers(kind);
+            if (kind == THUONG && NpcActs.hasTea(p)) {
+                for (MerchantOffer o : list) {
+                    o.addToSpecialPriceDiff(-1); // giá 1 ngọc thì không giảm thêm được
+                }
+            }
+            ShopMerchant m = new ShopMerchant(npc, list);
             m.setTradingPlayer(p);
             Component title = kind == ODO
                     ? Component.literal("Ông đồ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
