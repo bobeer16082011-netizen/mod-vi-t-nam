@@ -12,7 +12,7 @@ import re
 BASE = {'gom', 'xanh', 'xanh_vien', 'kinh', 'sanh', 'sanh_toi', 'sanh_dai', 'noidat', 'noidat_d', 'noidat_vien',
         'khay_do', 'la_than', 'khaygo', 'lachuoi', 'nhom', 'nhom_toi', 'de_a', 'de_b'}
 
-BITE = {'banh_chung', 'banh_tro', 'banh_trung_thu', 'banh_mi', 'gio_cha', 'thit_dong', 'banh_flan', 'banh_day',
+BITE = {'banh_chung', 'banh_tro', 'banh_trung_thu', 'banh_mi', 'gio_cha', 'thit_dong', 'bun_dau', 'banh_day',
         'xoi', 'com_xanh', 'banh_xeo', 'banh_cuon', 'goi_cuon', 'nem_ran', 'khoai_nuong', 'com_tam', 'banh_com'}
 
 # mon bite: phan tu nao giu nguyen (dia, la, khay), ghi de BASE mac dinh
@@ -25,7 +25,7 @@ KEEP = {'banh_chung': set(), 'banh_tro': {'lachuoi'}, 'banh_trung_thu': set(), '
 INSIDE = {'banh_chung': ({'la_than', 'la_nep'}, 'chung'), 'banh_tro': ({'matmia', 'hophach'}, 'tro'),
           'banh_trung_thu': ({'banhnuong', 'banhnuong_toi', 'banhnuong_hoa'}, 'trungthu'),
           'banh_mi': ({'vobanhmi'}, 'mi'), 'gio_cha': ({'giolua'}, 'gio'), 'thit_dong': ({'thitdong'}, 'dong'),
-          'banh_flan': ({'flan'}, 'flan'), 'banh_day': ({'banhday'}, 'day'),
+          'bun_dau': ({'flan'}, 'flan'), 'banh_day': ({'banhday'}, 'day'),
           'banh_com': ({'com_duoi', 'com_nhan', 'com_tren'}, 'com'), 'goi_cuon': ({'banhtrang'}, 'goi'),
           'nem_ran': ({'nemran'}, 'nem'), 'banh_cuon': ({'banhcuon'}, 'cuon'),
           'khoai_nuong': ({'vokhoai', 'ruotkhoai'}, 'khoai')}

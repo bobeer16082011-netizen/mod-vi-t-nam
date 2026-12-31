@@ -30,7 +30,7 @@ record FeastFoodProperties(int maxServings, int nutritionPerServing, float satur
 
     /** Món cắt được bằng dao: có vật phẩm miếng "xxx_mieng". */
     static final Set<String> SLICEABLE = Set.of("banh_chung", "banh_tro", "banh_trung_thu", "gio_cha", "thit_dong",
-            "banh_flan", "banh_day", "banh_mi");
+            "bun_dau", "banh_day", "banh_mi");
 
     private static final Map<String, FeastFoodProperties> CACHE = new HashMap<>();
 

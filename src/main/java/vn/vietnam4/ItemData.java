@@ -13,8 +13,8 @@ final class ItemData {
         new Def("banh_cuon_song", "Bánh cuốn (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Cầm trên tay, chuột phải vào Nồi nấu để nấu chín"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
         new Def("banh_day", "Bánh dày giò", "AQUA", new String[]{"Món mùa Xuân: bánh dày dẻo ăn kèm giò"}, 0, 10, 12.0f, false, 3.0f, "eat", "", false, 0, false, ""),
         new Def("banh_day_song", "Bánh dày giò (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Cầm trên tay, chuột phải vào Nồi nấu để nấu chín"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
-        new Def("banh_flan", "Bánh flan", "YELLOW", new String[]{"Bánh trứng mềm mịn phủ caramel"}, 0, 6, 8.0f, false, 3.0f, "eat", "", false, 0, false, ""),
-        new Def("banh_flan_song", "Bánh flan (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Cầm trên tay, chuột phải vào Nồi nấu để nấu chín"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
+        new Def("bun_dau", "Bún đậu mắm tôm", "YELLOW", new String[]{"Đậu rán giòn, bún lá, chả cốm chấm mắm tôm"}, 0, 6, 8.0f, false, 3.0f, "eat", "", false, 0, false, ""),
+        new Def("bun_dau_song", "Bún đậu mắm tôm (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Cầm trên tay, chuột phải vào Nồi nấu để nấu chín"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
         new Def("banh_mi", "Bánh mì", "GOLD", new String[]{"Giòn rụm, kẹp thịt, đồ chua và rau"}, 0, 8, 10.0f, false, 3.0f, "eat", "", false, 0, false, ""),
         new Def("banh_mi_song", "Bánh mì (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Cầm trên tay, chuột phải vào Nồi nấu để nấu chín"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
         new Def("banh_trang", "Bánh tráng", "YELLOW", new String[]{"Bánh tráng mỏng để cuốn, rán", "Nguyên liệu: dùng ở bàn chế tạo"}, 1, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
@@ -89,7 +89,7 @@ final class ItemData {
         new Def("banh_trung_thu_mieng", "Miếng bánh Trung Thu", "YELLOW", new String[]{"Cắt từ món bày trên bàn bằng dao", "Ăn ngay: chuột phải"}, 1, 3, 4.0f, false, 1.6f, "eat", "", false, 0, false, ""),
         new Def("gio_cha_mieng", "Miếng giò chả", "GOLD", new String[]{"Cắt từ món bày trên bàn bằng dao", "Ăn ngay: chuột phải"}, 1, 3, 3.7f, false, 1.6f, "eat", "", false, 0, false, ""),
         new Def("thit_dong_mieng", "Miếng thịt đông", "GOLD", new String[]{"Cắt từ món bày trên bàn bằng dao", "Ăn ngay: chuột phải"}, 1, 3, 3.7f, false, 1.6f, "eat", "", false, 0, false, ""),
-        new Def("banh_flan_mieng", "Miếng bánh flan", "YELLOW", new String[]{"Cắt từ món bày trên bàn bằng dao", "Ăn ngay: chuột phải"}, 1, 2, 2.7f, false, 1.6f, "eat", "", false, 0, false, ""),
+        new Def("bun_dau_mieng", "Đậu rán", "YELLOW", new String[]{"Cắt từ món bày trên bàn bằng dao", "Ăn ngay: chuột phải"}, 1, 2, 2.7f, false, 1.6f, "eat", "", false, 0, false, ""),
         new Def("banh_day_mieng", "Miếng bánh dày giò", "AQUA", new String[]{"Cắt từ món bày trên bàn bằng dao", "Ăn ngay: chuột phải"}, 1, 4, 4.0f, false, 1.6f, "eat", "", false, 0, false, ""),
         new Def("banh_mi_mieng", "Miếng bánh mì", "GOLD", new String[]{"Cắt từ món bày trên bàn bằng dao", "Ăn ngay: chuột phải"}, 1, 3, 3.3f, false, 1.6f, "eat", "", false, 0, false, ""),
         new Def("doi_dua", "Đôi đũa", "GOLD", new String[]{"Chuột phải vào món bày trên bàn để gắp", "Tay kia cầm Bát cơm: gắp món lên cơm"}, 1, -1, 0.0f, false, 0.0f, "", "", false, 1, false, "doidua"),
@@ -105,7 +105,7 @@ final class ItemData {
         new Def("hat_huong_duong", "Hạt hướng dương", "GRAY", new String[]{"Hạt hướng dương rang thơm", "Ăn rất nhanh"}, 1, 1, 0.5f, true, 0.5f, "eat", "", false, 0, false, "")
     };
 
-    static final String[] RAW = {"banh_chung_song", "banh_tet_song", "banh_cuon_song", "banh_day_song", "banh_flan_song", "banh_mi_song", "banh_tro_song", "banh_trung_thu_song", "banh_xeo_song", "bun_bo_hue_song", "bun_cha_song", "ca_phe_song", "cao_lau_song", "che_ba_mau_song", "com_tam_song", "com_xanh_song", "gio_cha_song", "goi_cuon_song", "khoai_nuong_song", "mut_tet_song", "nem_ran_song", "nuoc_mia_song", "pho_song", "ruou_nep_song", "suong_sao_song", "thit_dong_song", "xoi_song"};
+    static final String[] RAW = {"banh_chung_song", "banh_tet_song", "banh_cuon_song", "banh_day_song", "bun_dau_song", "banh_mi_song", "banh_tro_song", "banh_trung_thu_song", "banh_xeo_song", "bun_bo_hue_song", "bun_cha_song", "ca_phe_song", "cao_lau_song", "che_ba_mau_song", "com_tam_song", "com_xanh_song", "gio_cha_song", "goi_cuon_song", "khoai_nuong_song", "mut_tet_song", "nem_ran_song", "nuoc_mia_song", "pho_song", "ruou_nep_song", "suong_sao_song", "thit_dong_song", "xoi_song"};
 
     private ItemData() {}
 }

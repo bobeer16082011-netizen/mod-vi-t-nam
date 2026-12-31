@@ -9,7 +9,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, 'src/main/resources')
 JAVA = os.path.join(ROOT, 'src/main/java/vn/vietnam4')
-SLICEABLE = ['banh_chung', 'banh_tro', 'banh_trung_thu', 'gio_cha', 'thit_dong', 'banh_flan', 'banh_day', 'banh_mi']
+SLICEABLE = ['banh_chung', 'banh_tro', 'banh_trung_thu', 'gio_cha', 'thit_dong', 'bun_dau', 'banh_day', 'banh_mi']
 DEF_RE = re.compile(r'new Def\("(\w+)", "([^"]*)", "(\w+)", new String\[\]\{[^}]*\}, \d+, (-?\d+), ([\d.]+)f,')
 
 

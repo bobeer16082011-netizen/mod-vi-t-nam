@@ -85,8 +85,8 @@ def gen_extra():
               'vn4:pho_song', 2)
     shapeless('bun_bo_hue_song_xuong', fd, ['vn4:soi_bun', 'vn4:soi_bun', '#vn4:bo_chin', 'farmersdelight:bone_broth'],
               'vn4:bun_bo_hue_song', 2)
-    shapeless('banh_flan_song_sua', fd, ['minecraft:egg', 'minecraft:egg', '#vn4:sua', 'minecraft:sugar'],
-              'vn4:banh_flan_song', 4)
+    shapeless('bun_dau_song_sua', fd, ['minecraft:egg', 'minecraft:egg', '#vn4:sua', 'minecraft:sugar'],
+              'vn4:bun_dau_song', 4)
 
 
 def tag(name, have, opt):

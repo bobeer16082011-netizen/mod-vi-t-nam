@@ -146,8 +146,8 @@ jobs:
               "execute if score #r t matches 1 if block 8 101 20 vn4:gio_cha_dat[bites=1] run say TEST_FEAST_CHOP_OK" \
               "setblock 4 100 20 minecraft:air destroy" \
               "execute if block 4 101 20 minecraft:air run say TEST_FEAST_CRUMBLE_OK" \
-              "execute store result score #r t run vn4test dish 0 100 20 banh_flan" \
-              "execute if score #r t matches 5 if block 0 101 20 vn4:banh_flan_dat[bites=0,drop=4] run say TEST_FEAST_REPLACE_OK" \
+              "execute store result score #r t run vn4test dish 0 100 20 bun_dau" \
+              "execute if score #r t matches 5 if block 0 101 20 vn4:bun_dau_dat[bites=0,drop=4] run say TEST_FEAST_REPLACE_OK" \
               "setblock 0 100 20 minecraft:air destroy" \
               "execute if block 0 101 20 minecraft:air run say TEST_FEAST_DROP_OK" \
               "setblock 12 100 20 minecraft:stone_slab[type=bottom]" \

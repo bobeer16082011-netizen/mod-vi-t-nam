@@ -26,7 +26,7 @@ final class Dishes {
         new Dish(19, "banh_cuon", "Bánh cuốn", 12),
         new Dish(20, "cao_lau", "Cao lầu", 15),
         new Dish(21, "che_ba_mau", "Chè ba màu", 8),
-        new Dish(22, "banh_flan", "Bánh flan", 10),
+        new Dish(22, "bun_dau", "Bún đậu mắm tôm", 10),
         new Dish(23, "banh_day", "Bánh dày giò", 15),
         new Dish(24, "suong_sao", "Sương sáo", 8),
         new Dish(25, "com_xanh", "Cốm xanh", 12),

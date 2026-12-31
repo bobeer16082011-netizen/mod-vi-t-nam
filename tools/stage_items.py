@@ -24,7 +24,7 @@ A = os.path.join(ROOT, 'src/main/resources/assets/vn4')
 # mieng cat lay nguyen mot lat co san trong mo hinh
 PICK = {'gio_cha': lambda e: e['name'] in ('giolua27', 'giolua8', 'giolua9'),
         'banh_day': lambda e: e['name'].startswith('banhday') and (e['from'][0] + e['to'][0]) / 2 > 8,
-        'banh_flan': lambda e: (e['from'][0] + e['to'][0]) / 2 > 8}
+        'bun_dau': lambda e: (e['from'][0] + e['to'][0]) / 2 > 8}
 DEF_RE = re.compile(r'new Def\("(\w+)", "[^"]*", "\w+", new String\[\]\{[^}]*\}, \d+, (-?\d+), [\d.]+f, \w+, ([\d.]+)f,')
 
 
