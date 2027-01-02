@@ -1,0 +1,471 @@
+[10:03:37] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.3 with Fabric Loader 0.20.1
+[10:03:37] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[10:03:37] [main/INFO] (FabricLoader) Loading 45 mods:
+	- fabric-advancement-api-v1 1.0.4+12f409e25d
+	- fabric-api 0.169.0+26.3
+	- fabric-api-base 2.1.1+83db0abb5d
+	- fabric-api-lookup-api-v1 2.0.27+3434d6d95d
+	- fabric-biome-api-v1 20.2.3+423307765d
+	- fabric-block-api-v1 3.1.3+12f409e25d
+	- fabric-block-getter-api-v2 2.0.12+ac417a8a5d
+	- fabric-command-api-v2 3.1.5+12f409e25d
+	- fabric-content-registries-v0 15.0.10+74ed1ea55d
+	- fabric-convention-tags-v2 4.10.8+187b64905d
+	- fabric-crash-report-info-v1 1.0.9+fcdff87f5d
+	- fabric-creative-tab-api-v1 5.0.25+12f409e25d
+	- fabric-data-attachment-api-v1 2.2.38+af2d4d095d
+	- fabric-data-generation-api-v1 27.4.6+187b64905d
+	- fabric-debug-api-v1 1.0.8+5af7744b5d
+	- fabric-dimensions-v1 5.1.23+12f409e25d
+	- fabric-entity-events-v1 6.0.7+12f409e25d
+	- fabric-events-interaction-v0 5.3.13+12f409e25d
+	- fabric-game-rule-api-v1 4.0.13+3434d6d95d
+	- fabric-gametest-api-v1 4.0.39+3434d6d95d
+	- fabric-item-api-v1 14.8.4+12f409e25d
+	- fabric-lifecycle-events-v1 4.1.12+12f409e25d
+	- fabric-loot-api-v3 4.0.12+12f409e25d
+	- fabric-menu-api-v1 2.0.34+ed66f0a35d
+	- fabric-message-api-v1 7.1.3+12f409e25d
+	- fabric-mod-protocol-api-v1 1.0.2+35b73b605d
+	- fabric-networking-api-v1 6.4.4+12f409e25d
+	- fabric-object-builder-api-v1 24.1.16+12f409e25d
+	- fabric-particles-v1 5.0.31+12f409e25d
+	- fabric-permission-api-v1 1.0.11+fcdff87f5d
+	- fabric-recipe-api-v1 10.0.15+12f409e25d
+	- fabric-registry-sync-v0 8.0.8+12f409e25d
+	- fabric-rendering-fluids-v1 6.0.9+3434d6d95d
+	- fabric-resource-conditions-api-v1 6.2.3+fd3b1d565d
+	- fabric-resource-loader-v0 3.3.30+4fc5413f5d
+	- fabric-resource-loader-v1 3.1.3+67333dbc5d
+	- fabric-serialization-api-v1 2.0.10+bb0d41e65d
+	- fabric-tag-api-v1 2.1.14+fcdff87f5d
+	- fabric-transfer-api-v1 8.0.30+c8357e785d
+	- fabric-transitive-access-wideners-v1 8.1.19+e2f63d3e5d
+	- fabricloader 0.20.1
+	- java 25
+	- minecraft 26.3
+	- mixinextras 0.5.5
+	- vietnam4 9.19.0
+[10:03:37] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[10:03:38] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[10:03:43] [main/INFO] (vietnam4) Da dang ky 95 vat pham Java
+[10:03:43] [main/INFO] (vietnam4) Da dang ky 82 khoi trang tri that
+[10:03:43] [main/INFO] (vietnam4) Viet Nam (Java) da nap - toan bo bang Java, khong con ham datapack.
+[10:03:44] [main/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[10:03:44] [Worker-Main-2/INFO] (Minecraft) No existing world data, creating new world
+[10:03:45] [Worker-Main-3/INFO] (Minecraft) Loaded 1867 advancements
+[10:03:45] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 67 new biomes in 979.3 μs
+[10:03:45] [Server thread/INFO] (Minecraft) Starting minecraft server version 26.3
+[10:03:45] [Server thread/INFO] (Minecraft) Loading properties
+[10:03:45] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[10:03:45] [Server thread/INFO] (Minecraft) Generating keypair
+[10:03:45] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25565
+[10:03:45] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[10:03:45] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[10:03:45] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[10:03:45] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[10:03:45] [Server thread/INFO] (Minecraft) Preparing level "world"
+[10:03:46] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[10:03:48] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[10:03:48] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[10:03:48] [Server thread/INFO] (Minecraft) Time elapsed: 2631 ms
+[10:03:48] [Server thread/INFO] (Minecraft) Done (2.867s)! For help, type "help"
+[10:03:48] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10:03:48] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10:03:48] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[10:03:48] [Server thread/WARN] (TranslationConventionLogWarnings) 
+	Dev warning - Untranslated Item Tags detected. Please translate your item tags so other mods such as recipe viewers can properly display your tag's name.
+	The format desired is tag.item.<namespace>.<path> for the translation key with slashes in path turned into periods.
+	To disable this message, set this system property in your runs: `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=SILENCED`.
+	To see individual untranslated item tags found, set the system property to `-Dfabric-tag-conventions-v2.missingTagTranslationWarning=VERBOSE`.
+	Default is `SHORT`.
+
+[10:03:54] [Server thread/INFO] (Minecraft) System chat: Created new objective [t]
+[10:03:56] [Server thread/INFO] (Minecraft) System chat: Clock minecraft:overworld is at 158 tick(s)
+[10:03:58] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:day
+[10:04:00] [Server thread/INFO] (Minecraft) System chat: Đã bật: mọi người cùng nằm võng ban đêm thì qua đêm.
+[10:04:02] [Server thread/INFO] (Minecraft) System chat: Đã tắt: nằm võng ban đêm không qua đêm.
+[10:04:04] [Server thread/INFO] (Minecraft) System chat: Set the weather to clear
+[10:04:07] [Server thread/INFO] (Minecraft) System chat: Marked 4 chunks in minecraft:overworld from [0, 0] to [1, 1] to be force loaded
+[10:04:08] [Server thread/INFO] (Minecraft) System chat: There are 0 of a max of 20 players online: 
+[10:04:10] [Server thread/INFO] (Minecraft) System chat: There are 0 of a max of 20 players online: 
+[10:04:12] [Server thread/INFO] (Minecraft) System chat: Changed the block at 0, 100, 0
+[10:04:14] [Server thread/INFO] (Minecraft) System chat: Changed the block at 3, 100, 0
+[10:04:16] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BLOCK_OK_cay_dao
+[10:04:18] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BLOCK_OK_chu_phuc
+[10:04:20] [Server thread/INFO] (Minecraft) System chat: Changed the block at 0, 100, 0
+[10:04:22] [Server thread/INFO] (Minecraft) System chat: No player was found
+[10:04:24] [Server thread/INFO] (Minecraft) System chat: Dropped 1 [Cây đào]
+[10:04:26] [Server thread/INFO] (Minecraft) System chat: Cây đào has the following entity data: {count: 1, id: "vn4:cay_dao"}
+[10:04:28] [Server thread/INFO] (Minecraft) System chat: Changed the block at 8, 100, 0
+[10:04:30] [Server thread/INFO] (Minecraft) System chat: Changed the block at 10, 100, 0
+[10:04:32] [Server thread/INFO] (Minecraft) System chat: Changed the block at 12, 100, 0
+[10:04:34] [Server thread/INFO] (Minecraft) System chat: Changed the block at 14, 100, 0
+[10:04:36] [Server thread/INFO] (Minecraft) System chat: Changed the block at 16, 100, 0
+[10:04:38] [Server thread/INFO] (Minecraft) System chat: Changed the block at 18, 100, 0
+[10:04:40] [Server thread/INFO] (Minecraft) System chat: Changed the block at 20, 100, 0
+[10:04:42] [Server thread/INFO] (Minecraft) System chat: Changed the block at 22, 100, 0
+[10:04:44] [Server thread/INFO] (Minecraft) System chat: Changed the block at 24, 100, 0
+[10:04:46] [Server thread/INFO] (Minecraft) System chat: Changed the block at 26, 100, 0
+[10:04:48] [Server thread/INFO] (Minecraft) System chat: Changed the block at 28, 100, 0
+[10:04:50] [Server thread/INFO] (Minecraft) System chat: Changed the block at 30, 100, 0
+[10:04:52] [Server thread/INFO] (Minecraft) System chat: Changed the block at 28, 99, 0
+[10:04:54] [Server thread/INFO] (Minecraft) System chat: Changed the block at 30, 99, 0
+[10:04:56] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CLAYPOT_TRIVET_OK
+[10:04:58] [Server thread/INFO] (Minecraft) System chat: Changed the block at 0, 100, 8
+[10:05:00] [Server thread/INFO] (Minecraft) System chat: Changed the block at 1, 100, 8
+[10:05:02] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, 100, 8
+[10:05:04] [Server thread/INFO] (Minecraft) System chat: Changed the block at 3, 100, 8
+[10:05:06] [Server thread/INFO] (Minecraft) System chat: Changed the block at 4, 100, 8
+[10:05:08] [Server thread/INFO] (Minecraft) System chat: Changed the block at 5, 100, 8
+[10:05:10] [Server thread/INFO] (Minecraft) System chat: Changed the block at 6, 100, 8
+[10:05:12] [Server thread/INFO] (Minecraft) System chat: Changed the block at 10, 100, 8
+[10:05:14] [Server thread/INFO] (Minecraft) System chat: Changed the block at 11, 100, 8
+[10:05:16] [Server thread/INFO] (Minecraft) System chat: Changed the block at 12, 99, 8
+[10:05:18] [Server thread/INFO] (Minecraft) System chat: Changed the block at 12, 100, 8
+[10:05:20] [Server thread/INFO] (Minecraft) System chat: Changed the block at 13, 100, 8
+[10:05:22] [Server thread/INFO] (Minecraft) System chat: Changed the block at 14, 100, 8
+[10:05:24] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FURN_OK
+[10:05:26] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_NO_ENTITY_OK
+[10:05:28] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAMP_DEFAULT_OK
+[10:05:30] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_POT_IDLE_OK
+[10:05:34] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_USE_SEAT_OK
+[10:05:38] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_USE_MEAL_OK
+[10:05:42] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_USE_TEA_OK
+[10:05:46] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_USE_RABBIT_OK
+[10:05:50] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_USE_STOOL_OK
+[10:05:54] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_USE_BENCH_OK
+[10:05:58] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAMP_HINT_OK
+[10:06:02] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAMP_LIT_OK
+[10:06:06] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAMP_ALREADY_OK
+[10:06:10] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAMP_OFF_OK
+[10:06:14] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAMP_TORCH_OK
+[10:06:18] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAMP_RANDTICK_OK
+[10:06:22] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAMP_OFF2_OK
+[10:06:26] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAMP_NORANDTICK_OK
+[10:06:28] [Server thread/INFO] (Minecraft) System chat: Changed the block at 0, 100, 20
+[10:06:30] [Server thread/INFO] (Minecraft) System chat: Changed the block at 4, 100, 20
+[10:06:32] [Server thread/INFO] (Minecraft) System chat: Changed the block at 8, 100, 20
+[10:06:36] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_DISH_PLACE_OK
+[10:06:40] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_DISH_BITE1_OK
+[10:06:46] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_DISH_BITE3_OK
+[10:06:50] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FEAST_PLATE_KEPT_OK
+[10:06:54] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_DISH_CLEAR_OK
+[10:06:58] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_DISH_TEA_OK
+[10:07:02] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_DISH_MAMCOM_OK
+[10:07:06] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FEAST_SLICE_OK
+[10:07:10] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FEAST_CHOP_OK
+[10:07:12] [Server thread/INFO] (Minecraft) System chat: Changed the block at 4, 100, 20
+[10:07:14] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FEAST_CRUMBLE_OK
+[10:07:18] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FEAST_REPLACE_OK
+[10:07:20] [Server thread/INFO] (Minecraft) System chat: Changed the block at 0, 100, 20
+[10:07:22] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FEAST_DROP_OK
+[10:07:24] [Server thread/INFO] (Minecraft) System chat: Changed the block at 12, 100, 20
+[10:07:28] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FEAST_SLAB_OK
+[10:07:32] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_DISH_NOTFOOD_OK
+[10:07:34] [Server thread/INFO] (Minecraft) System chat: Changed the block at 0, 100, 24
+[10:07:36] [Server thread/INFO] (Minecraft) System chat: Changed the block at 4, 100, 24
+[10:07:40] [Server thread/INFO] (Minecraft) System chat: #r has 1000 [t]
+[10:07:42] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_NAP_NOPILLOW_OK
+[10:07:44] [Server thread/INFO] (Minecraft) System chat: Changed the block at 1, 100, 24
+[10:07:48] [Server thread/INFO] (Minecraft) System chat: #r has 1010 [t]
+[10:07:50] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_NAP_OK
+[10:07:52] [Server thread/INFO] (Minecraft) System chat: Changed the block at 12, 99, 8
+[10:07:54] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LUGOM_FALL_OK
+[10:07:56] [Server thread/INFO] (Minecraft) System chat: Changed the block at 0, 99, 16
+[10:08:00] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_TWO_PUT_OK
+[10:08:04] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_TWO_DISH_OK
+[10:08:08] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_TWO_SIT_OK
+[10:08:10] [Server thread/INFO] (Minecraft) System chat: Changed the block at 0, 100, 17
+[10:08:12] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_TWO_BREAK_OK
+[10:08:14] [Server thread/INFO] (Minecraft) System chat: Changed the block at 8, 99, 16
+[10:08:18] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BED_PUT_OK
+[10:08:22] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BED_USE_OK
+[10:08:26] [Server thread/INFO] (Minecraft) System chat: #r has 11 [t]
+[10:08:28] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BED_SLEEP_OK
+[10:08:30] [Server thread/INFO] (Minecraft) System chat: Changed the block at 12, 99, 16
+[10:08:34] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_TRAY_DROP_OK
+[10:08:36] [Server thread/INFO] (Minecraft) System chat: Changed the block at 12, 99, 16
+[10:08:38] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_TRAY_POPOFF_OK
+[10:08:42] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LICH_TEAR_OK
+[10:08:46] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_ALTAR_HINT_OK
+[10:08:50] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_ALTAR_LIT_OK
+[10:08:54] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_POT_SEASON_OK
+[10:08:58] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_POT_BEGIN_OK
+[10:09:02] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_POTBUSY_OK
+[10:09:06] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_POT_WAIT_OK
+[10:09:10] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_ITEMS_OK
+[10:09:14] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LIXI_OK
+[10:09:18] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_KHO_OK
+[10:09:22] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_TO_LAU_OK
+[10:09:26] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAU_EAT_OK
+[10:09:28] [Server thread/INFO] (Minecraft) System chat: Changed the block at 8, 100, 28
+[10:09:32] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_L2_PLACE_OK
+[10:09:36] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_L2_BITE_OK
+[10:09:38] [Server thread/INFO] (Minecraft) System chat: Changed the block at 10, 100, 28
+[10:09:40] [Server thread/INFO] (Minecraft) System chat: Changed the block at 10, 101, 28
+[10:09:42] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_L2_SEED_OK
+[10:09:44] [Server thread/INFO] (Minecraft) System chat: Changed the block at 16, 100, 28
+[10:09:46] [Server thread/INFO] (Minecraft) System chat: Changed the block at 16, 101, 28
+[10:09:56] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CAKHO_4_SERVINGS_OK
+[10:09:58] [Server thread/INFO] (Minecraft) System chat: Changed the block at 18, 99, 28
+[10:10:02] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CLAYPOT_REFUSED_OK
+[10:10:04] [Server thread/INFO] (Minecraft) System chat: Changed the block at 20, 99, 28
+[10:10:08] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CLAYPOT_PUT_OK
+[10:10:10] [Server thread/INFO] (Minecraft) System chat: Changed the block at 20, 99, 28
+[10:10:12] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CLAYPOT_POPOFF_OK
+[10:10:14] [Server thread/INFO] (Minecraft) System chat: Changed the block at 22, 100, 28
+[10:10:16] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FLAG_BE_OK
+[10:10:18] [Server thread/INFO] (Minecraft) System chat: Changed the block at 24, 99, 28
+[10:10:23] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LANTERN_PUT_OK
+[10:10:25] [Server thread/INFO] (Minecraft) System chat: Changed the block at 24, 99, 28
+[10:10:27] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LANTERN_DROP_OK
+[10:10:29] [Server thread/INFO] (Minecraft) System chat: No player was found
+[10:10:31] [Server thread/INFO] (Minecraft) System chat: No player was found
+[10:10:33] [Server thread/INFO] (Minecraft) System chat: No player was found
+[10:10:35] [Server thread/INFO] (Minecraft) System chat: No player was found
+[10:10:37] [Server thread/INFO] (Minecraft) System chat: Changed the block at 0, 100, 4
+[10:10:39] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, 100, 4
+[10:10:41] [Server thread/INFO] (Minecraft) System chat: Changed the block at 4, 100, 4
+[10:10:43] [Server thread/INFO] (Minecraft) System chat: Changed the block at 6, 100, 4
+[10:10:45] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BLOCK4_OK
+[10:10:49] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LANTERN_LIGHT_OK
+[10:10:53] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CUI_DARK_OK
+[10:10:57] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CUI_HINT_OK
+[10:11:01] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CUI_LIT_OK
+[10:11:05] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CUI_LIGHT_OK
+[10:11:09] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LICH_OK
+[10:11:15] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_TABLE_MENU_OK
+[10:11:17] [Server thread/INFO] (vietnam4) TEST craftlock mode=0 cleared=true kept=false
+[10:11:19] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CRAFTLOCK_OK
+[10:11:21] [Server thread/INFO] (vietnam4) TEST craftlock mode=1 cleared=false kept=true
+[10:11:23] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CRAFTBOOK_OK
+[10:11:25] [Server thread/INFO] (vietnam4) TEST craftlock mode=2 cleared=false kept=true
+[10:11:27] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CRAFTTABLE_OK
+[10:11:29] [Server thread/INFO] (vietnam4) TEST craftlock mode=3 cleared=true kept=false
+[10:11:31] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CRAFTNORMAL_OK
+[10:11:33] [Server thread/INFO] (vietnam4) TEST craftlock mode=4 cleared=false kept=true
+[10:11:35] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CRAFTNORMALBOOK_OK
+[10:11:37] [Server thread/INFO] (vietnam4) TEST craftlock mode=5 cleared=false kept=true
+[10:11:39] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CRAFTOTHER_OK
+[10:11:43] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FEST_TET_OK
+[10:11:45] [Server thread/INFO] (Minecraft) System chat: Đã bật lễ hội thử cho mọi người. Quà sẽ phát trong vài giây. Tắt: /lehoi tat
+[10:11:49] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FEST_FORCE_OK
+[10:11:51] [Server thread/INFO] (Minecraft) System chat: Đã tắt lễ hội thử.
+[10:11:55] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FEST_OFF_OK
+[10:11:59] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_UNTIL_OK
+[10:12:03] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_INFO_OK
+[10:12:07] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_GIFT_TET_OK
+[10:12:11] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_GIFT_TRUNGTHU_OK
+[10:12:15] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_GIFT_GIAOTHUA_OK
+[10:12:19] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_AMBIENT_OK
+[10:12:23] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_WELCOME_OK
+[10:12:27] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_SHOP_ODO_OK
+[10:12:31] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_SHOP_THUONG_OK
+[10:12:35] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAN_CLICK_OK
+[10:12:37] [Server thread/INFO] (vietnam4) TEST npc kind=1 tai=6.5 100.0 12.5 dem=8
+[10:12:39] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_NPC_ODO_OK
+[10:12:41] [Server thread/INFO] (vietnam4) TEST npc kind=2 tai=6.5 100.0 12.5 dem=8
+[10:12:43] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_NPC_THUONG_OK
+[10:12:45] [Server thread/INFO] (vietnam4) TEST npc kind=3 tai=6.5 100.0 12.5 dem=5
+[10:12:47] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_NPC_LAN_OK
+[10:12:54] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_FIGS_OK
+[10:12:58] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAN_DANCE_OK
+[10:13:09] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_ODO_LEAVE_OK
+[10:13:13] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_THUONG_LEAVE_OK
+[10:13:15] [Server thread/INFO] (vietnam4) TEST npc kind=1 tai=6.5 100.0 12.5 dem=8
+[10:13:17] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_NPC_ODO2_OK
+[10:13:19] [Server thread/INFO] (Minecraft) System chat: Set [t] for #r to -1
+[10:13:21] [Server thread/INFO] (Minecraft) System chat: A player is required to run this command here
+[10:13:23] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CMD_viet_OK
+[10:13:25] [Server thread/INFO] (Minecraft) System chat: Set [t] for #r to -1
+[10:13:27] [Server thread/INFO] (Minecraft) System chat: A player is required to run this command here
+[10:13:29] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CMD_lich_OK
+[10:13:31] [Server thread/INFO] (Minecraft) System chat: Set [t] for #r to -1
+[10:13:33] [Server thread/INFO] (Minecraft) System chat: A player is required to run this command here
+[10:13:35] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CMD_quale_OK
+[10:13:37] [Server thread/INFO] (Minecraft) System chat: Set [t] for #r to -1
+[10:13:39] [Server thread/INFO] (Minecraft) System chat: A player is required to run this command here
+[10:13:41] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CMD_lixi_OK
+[10:13:43] [Server thread/INFO] (Minecraft) System chat: Set [t] for #r to -1
+[10:13:45] [Server thread/INFO] (Minecraft) System chat: A player is required to run this command here
+[10:13:47] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CMD_sotay_OK
+[10:13:49] [Server thread/INFO] (Minecraft) System chat: Set [t] for #r to -1
+[10:13:51] [Server thread/INFO] (Minecraft) System chat: A player is required to run this command here
+[10:13:53] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CMD_sachct_OK
+[10:13:55] [Server thread/INFO] (Minecraft) System chat: Set [t] for #r to -1
+[10:13:57] [Server thread/INFO] (Minecraft) System chat: A player is required to run this command here
+[10:13:59] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CMD_chetao_OK
+[10:14:01] [Server thread/INFO] (Minecraft) System chat: Set [t] for #r to -1
+[10:14:03] [Server thread/INFO] (Minecraft) System chat: A player is required to run this command here
+[10:14:05] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CMD_odo_OK
+[10:14:07] [Server thread/INFO] (Minecraft) System chat: Set [t] for #r to -1
+[10:14:09] [Server thread/INFO] (Minecraft) System chat: A player is required to run this command here
+[10:14:11] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CMD_thuong_OK
+[10:14:13] [Server thread/INFO] (Minecraft) System chat: Set [t] for #r to -1
+[10:14:15] [Server thread/INFO] (Minecraft) System chat: A player is required to run this command here
+[10:14:17] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CMD_lan_OK
+[10:14:19] [Server thread/INFO] (Minecraft) System chat: Summoned new Pig
+[10:14:23] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_SEAT_COUNT_OK
+[10:14:25] [Server thread/INFO] (Minecraft) [Not Secure] [Item Display] TEST_SEAT_RIDE_OK
+[10:14:27] [Server thread/INFO] (Minecraft) System chat: Killed Pig
+[10:14:29] [Server thread/INFO] (Minecraft) System chat: Changed the block at 19, 100, 0
+[10:14:31] [Server thread/INFO] (Minecraft) System chat: Changed the block at 21, 100, 0
+[10:14:33] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_POSTS_GONE_OK
+[10:14:35] [Server thread/INFO] (Minecraft) System chat: Changed the block at 19, 100, 0
+[10:14:37] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_POST_BACK_OK
+[10:14:39] [Server thread/INFO] (Minecraft) System chat: Changed the block at 20, 100, 8
+[10:14:41] [Server thread/INFO] (Minecraft) System chat: Changed the block at 20, 100, 9
+[10:14:43] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_POST_ROT_OK
+[10:14:45] [Server thread/INFO] (Minecraft) System chat: Changed the block at 10, 100, 24
+[10:14:47] [Server thread/INFO] (Minecraft) System chat: Changed the block at 8, 100, 24
+[10:14:49] [Server thread/INFO] (Minecraft) System chat: Changed the block at 12, 100, 24
+[10:14:54] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_VONG_FAR_OK
+[10:14:56] [Server thread/INFO] (Minecraft) System chat: Changed the block at 8, 100, 24
+[10:15:01] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_VONG_FAR_BACK_OK
+[10:15:03] [Server thread/INFO] (Minecraft) System chat: Changed the block at 9, 100, 24
+[10:15:05] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_VONG_FENCE_OK
+[10:15:07] [Server thread/INFO] (Minecraft) System chat: Successfully filled 3 block(s)
+[10:15:09] [Server thread/INFO] (Minecraft) System chat: Changed the block at 20, 100, 8
+[10:15:11] [Server thread/INFO] (Minecraft) System chat: Changed the block at 26, 99, 12
+[10:15:15] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CARP_PLACE_OK
+[10:15:17] [Server thread/INFO] (Minecraft) System chat: Changed the block at 28, 99, 12
+[10:15:21] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CARP_ALTAR_PASS_OK
+[10:15:25] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CARP_ALTAR_OK
+[10:15:27] [Server thread/INFO] (Minecraft) System chat: Changed the block at 30, 99, 12
+[10:15:31] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CARP_TABLE_OK
+[10:15:35] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_RITUAL_START_OK
+[10:15:39] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CARP_REFILL_OK
+[10:15:43] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CARP_PICKUP_OK
+[10:15:45] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to time marker minecraft:day
+[10:15:47] [Server thread/INFO] (Minecraft) System chat: The game is sprinting
+[10:15:47] [Server thread/INFO] (Minecraft) System chat: Sprint completed with 29478 ticks per second, or 0.03 ms per tick
+[10:16:29] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_POT_READY_OK
+[10:16:31] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_KHO_READY_OK
+[10:16:33] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_CUI_ASH_OK
+[10:16:37] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAN_BYE_OK
+[10:16:41] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_ODO_ALIVE_OK
+[10:16:43] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_ALTAR_OUT_OK
+[10:16:47] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_SEAT_SWEEP_OK
+[10:16:51] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_POT_COLLECT_OK
+[10:16:55] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_POT_ITEMS_OK
+[10:16:57] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, 99, 22
+[10:16:59] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, 100, 22
+[10:17:03] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BIGPOT_NOBRICK_OK
+[10:17:07] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BRICK_SHORT_OK
+[10:17:11] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BRICK_ADD_OK
+[10:17:15] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BIGPOT_ON_BRICK_OK
+[10:17:19] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BIGPOT_COOK_OK
+[10:17:21] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, 100, 22
+[10:17:23] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BIGPOT_POPOFF_OK
+[10:17:25] [Server thread/INFO] (Minecraft) System chat: Bó củi has the following entity data: {count: 1, id: "vn4:cui"}
+[10:17:29] [Server thread/INFO] (Minecraft) System chat: Changed the block at 6, 99, 22
+[10:17:31] [Server thread/INFO] (Minecraft) System chat: Changed the block at 6, 100, 22
+[10:17:33] [Server thread/INFO] (Minecraft) System chat: Changed the block at 6, 101, 22
+[10:17:35] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BIGPOT_AUTOLOW_OK
+[10:17:39] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_PERCH_LOW_OK
+[10:17:41] [Server thread/INFO] (Minecraft) System chat: Changed the block at 6, 102, 22
+[10:17:45] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BIGPOT_FORWARD_OK
+[10:17:47] [Server thread/INFO] (Minecraft) System chat: Changed the block at 10, 99, 22
+[10:17:49] [Server thread/INFO] (Minecraft) System chat: Changed the block at 10, 100, 22
+[10:17:53] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_PERCH_HIGH_OK
+[10:17:57] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LID_BLOCKS_COOK_OK
+[10:17:59] [Server thread/INFO] (Minecraft) System chat: Changed the block at 10, 101, 22
+[10:18:05] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_PERCH_BUSY_REFUSED_OK
+[10:18:07] [Server thread/INFO] (Minecraft) System chat: Changed the block at 14, 99, 22
+[10:18:09] [Server thread/INFO] (Minecraft) System chat: Changed the block at 14, 100, 22
+[10:18:13] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_NIEU_CUI_OK
+[10:18:15] [Server thread/INFO] (Minecraft) System chat: Changed the block at 18, 99, 22
+[10:18:19] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_NIEU_GROUND_OK
+[10:18:21] [Server thread/INFO] (Minecraft) System chat: Changed the block at 30, 100, 0
+[10:18:25] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_LAU_END_OK
+[10:18:27] [Server thread/INFO] (Minecraft) System chat: Summoned new Pig
+[10:18:31] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_SEAT_BLOCK_SIT_OK
+[10:18:33] [Server thread/INFO] (Minecraft) System chat: Changed the block at 10, 100, 0
+[10:18:37] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_SEAT_BLOCK_GONE_OK
+[10:18:39] [Server thread/INFO] (Minecraft) System chat: Killed Pig
+[10:18:41] [Server thread/INFO] (Minecraft) System chat: Summoned new Pig
+[10:18:45] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_HAMMOCK_SIT_OK
+[10:18:47] [Server thread/INFO] (Minecraft) System chat: Changed the block at 19, 100, 0
+[10:18:51] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_HAMMOCK_SEAT_KEEP_OK
+[10:18:53] [Server thread/INFO] (Minecraft) System chat: Changed the block at 20, 100, 0
+[10:18:57] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_HAMMOCK_SEAT_GONE_OK
+[10:18:59] [Server thread/INFO] (Minecraft) System chat: Killed Pig
+[10:19:01] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_RITUAL_END_OK
+[10:19:03] [Server thread/INFO] (Minecraft) System chat: Set minecraft:overworld to 11600 tick(s)
+[10:19:05] [Server thread/INFO] (Minecraft) System chat: The game is sprinting
+[10:19:05] [Server thread/INFO] (Minecraft) System chat: Sprint completed with 20050 ticks per second, or 0.05 ms per tick
+[10:19:10] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_DUSK_OK
+[10:19:12] [Server thread/INFO] (Minecraft) System chat: Đã dọn 0 thực thể của bản datapack cũ và các bảng điểm cũ.
+[10:19:14] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_DONSACH_OK
+[10:19:16] [Server thread/INFO] (Minecraft) System chat: Successfully filled 158 block(s)
+[10:19:18] [Server thread/INFO] (Minecraft) System chat: Successfully filled 7 block(s)
+[10:19:20] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, 100, 28
+[10:19:22] [Server thread/INFO] (Minecraft) System chat: Changed the block at 3, 100, 28
+[10:19:24] [Server thread/INFO] (Minecraft) System chat: Changed the block at 2, 100, 29
+[10:19:26] [Server thread/INFO] (Minecraft) System chat: Changed the block at 3, 100, 29
+[10:19:28] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_TABLE_JOIN_OK
+[10:19:30] [Server thread/INFO] (Minecraft) System chat: Changed the block at 3, 100, 28
+[10:19:32] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_TABLE_SPLIT_OK
+[10:19:34] [Server thread/INFO] (Minecraft) System chat: Killed 15 entities
+[10:19:40] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_M3_PUT_phan_go_FOOT_OK
+[10:19:42] [Server thread/INFO] (Minecraft) System chat: Changed the block at 6, 100, 28
+[10:19:44] [Server thread/INFO] (Minecraft) System chat: Test passed. Count: 2
+[10:19:48] [Server thread/INFO] (Minecraft) System chat: Phản gỗ has the following entity data: {Motion: [1.939658171633321E-9d, 0.0d, -1.538693547576997E-9d], Health: 5s, Invulnerable: 0b, fall_distance: 0.0d, Air: 300s, OnGround: 1b, PortalCooldown: 0, Rotation: [138.51329f, 0.0f], Item: {count: 1, id: "vn4:phan_go"}, Pos: [7.67126356777025d, 100.0d, 27.464291980770575d], PickupDelay: 0s, Fire: 0s, UUID: [I; 1953376964, -686077162, -1802761808, -151874809], Age: 120s}
+[10:19:48] [Server thread/INFO] (Minecraft) System chat: Phản gỗ has the following entity data: {Motion: [2.9445556094119603E-9d, -0.04d, 4.029138143966355E-10d], Health: 5s, Invulnerable: 0b, fall_distance: 0.0d, Air: 300s, OnGround: 1b, PortalCooldown: 0, Rotation: [11.513908f, 0.0f], Item: {count: 1, id: "vn4:phan_go"}, Pos: [7.372091278249379d, 100.0d, 29.549270547568586d], PickupDelay: 0s, Fire: 0s, UUID: [I; 1033855656, -2126951391, -2098417745, 1420346232], Age: 120s}
+[10:19:50] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[10:19:56] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_M3_PUT_phan_go_HEAD_OK
+[10:19:58] [Server thread/INFO] (Minecraft) System chat: Changed the block at 6, 100, 29
+[10:20:00] [Server thread/INFO] (Minecraft) System chat: Test passed. Count: 2
+[10:20:04] [Server thread/INFO] (Minecraft) System chat: Phản gỗ has the following entity data: {Motion: [-6.792188221264179E-10d, -0.08d, 1.91804932498748E-9d], Health: 5s, Invulnerable: 0b, fall_distance: 0.0d, Air: 300s, OnGround: 1b, PortalCooldown: 0, Rotation: [274.6998f, 0.0f], Item: {count: 1, id: "vn4:phan_go"}, Pos: [6.309230069177047d, 100.0d, 30.70194114769213d], PickupDelay: 0s, Fire: 0s, UUID: [I; -175622373, 2075476561, -1384581917, 2048195569], Age: 120s}
+[10:20:04] [Server thread/INFO] (Minecraft) System chat: Phản gỗ has the following entity data: {Motion: [3.27119184588215E-9d, -0.12d, 1.583498166761479E-9d], Health: 5s, Invulnerable: 0b, fall_distance: 0.0d, Air: 300s, OnGround: 1b, PortalCooldown: 0, Rotation: [180.07187f, 0.0f], Item: {count: 1, id: "vn4:phan_go"}, Pos: [7.732586852645885d, 100.0d, 28.962235696451923d], PickupDelay: 0s, Fire: 0s, UUID: [I; 217409174, 1783319055, -1563695075, 2108312956], Age: 120s}
+[10:20:06] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[10:20:12] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_M3_PUT_choung_tre_FOOT_OK
+[10:20:14] [Server thread/INFO] (Minecraft) System chat: Changed the block at 10, 100, 28
+[10:20:16] [Server thread/INFO] (Minecraft) System chat: Test passed. Count: 2
+[10:20:20] [Server thread/INFO] (Minecraft) System chat: Chõng tre has the following entity data: {Motion: [1.055503080721985E-9d, 0.0d, 1.604044280308217E-9d], Health: 5s, Invulnerable: 0b, fall_distance: 0.0d, Air: 300s, OnGround: 1b, PortalCooldown: 0, Rotation: [325.58362f, 0.0f], Item: {count: 1, id: "vn4:choung_tre"}, Pos: [10.837368970812287d, 100.0d, 29.200084213310074d], PickupDelay: 0s, Fire: 0s, UUID: [I; 1072895390, 1754809604, -1861383356, -155072377], Age: 120s}
+[10:20:20] [Server thread/INFO] (Minecraft) System chat: Chõng tre has the following entity data: {Motion: [1.974335188994592E-9d, -0.04d, 1.1140848139808144E-9d], Health: 5s, Invulnerable: 0b, fall_distance: 0.0d, Air: 300s, OnGround: 1b, PortalCooldown: 0, Rotation: [291.85068f, 0.0f], Item: {count: 1, id: "vn4:choung_tre"}, Pos: [11.24052873617506d, 100.0d, 30.101585765523147d], PickupDelay: 0s, Fire: 0s, UUID: [I; 1400143340, 1051738451, -1747708757, -848441254], Age: 120s}
+[10:20:22] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[10:20:28] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_M3_PUT_choung_tre_HEAD_OK
+[10:20:30] [Server thread/INFO] (Minecraft) System chat: Changed the block at 10, 100, 29
+[10:20:32] [Server thread/INFO] (Minecraft) System chat: Test passed. Count: 2
+[10:20:36] [Server thread/INFO] (Minecraft) System chat: Chõng tre has the following entity data: {Motion: [9.0189860280672E-10d, -0.12d, 1.748293068375115E-9d], Health: 5s, Invulnerable: 0b, fall_distance: 0.0d, Air: 300s, OnGround: 1b, PortalCooldown: 0, Rotation: [142.13246f, 0.0f], Item: {count: 1, id: "vn4:choung_tre"}, Pos: [11.240901659407264d, 100.0d, 30.48405695365033d], PickupDelay: 0s, Fire: 0s, UUID: [I; 1919240321, 634342980, -1161585467, 153293437], Age: 121s}
+[10:20:36] [Server thread/INFO] (Minecraft) System chat: Chõng tre has the following entity data: {Motion: [-9.840188402420397E-10d, 0.0d, 1.0779178585815533E-9d], Health: 5s, Invulnerable: 0b, fall_distance: 0.0d, Air: 300s, OnGround: 1b, PortalCooldown: 0, Rotation: [10.041311f, 0.0f], Item: {count: 1, id: "vn4:choung_tre"}, Pos: [10.226877948962809d, 100.0d, 28.782102386079163d], PickupDelay: 0s, Fire: 0s, UUID: [I; -1380902436, 753749533, -1641852041, -1233247525], Age: 121s}
+[10:20:38] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[10:20:42] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_M3_PUT_bo_ban_ghe_FOOT_OK
+[10:20:44] [Server thread/INFO] (Minecraft) System chat: Changed the block at 14, 100, 28
+[10:20:46] [Server thread/INFO] (Minecraft) System chat: Test passed. Count: 2
+[10:20:50] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[10:20:54] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_M3_PUT_bo_ban_ghe_HEAD_OK
+[10:20:56] [Server thread/INFO] (Minecraft) System chat: Changed the block at 14, 100, 29
+[10:20:58] [Server thread/INFO] (Minecraft) System chat: Test passed. Count: 2
+[10:21:02] [Server thread/INFO] (Minecraft) System chat: Killed 2 entities
+[10:21:08] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_M3_PUT_ban_tho_FOOT_OK
+[10:21:10] [Server thread/INFO] (Minecraft) System chat: Changed the block at 18, 100, 28
+[10:21:12] [Server thread/INFO] (Minecraft) System chat: Test passed. Count: 1
+[10:21:14] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_M3_DROP_ban_tho_FOOT_OK
+[10:21:16] [Server thread/INFO] (Minecraft) System chat: Bàn thờ has the following entity data: {Motion: [7.93836185857646E-10d, 0.0d, -1.5433417247904608E-9d], Health: 5s, Invulnerable: 0b, fall_distance: 0.0d, Air: 300s, OnGround: 1b, PortalCooldown: 0, Rotation: [288.49863f, 0.0f], Item: {count: 2, id: "vn4:ban_tho"}, Pos: [18.924911848644356d, 100.0d, 27.86307751963682d], PickupDelay: 0s, Fire: 0s, UUID: [I; 117078992, -2077539669, -1239341253, 33110113], Age: 119s}
+[10:21:18] [Server thread/INFO] (Minecraft) System chat: Killed Bàn thờ
+[10:21:24] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_M3_PUT_ban_tho_HEAD_OK
+[10:21:26] [Server thread/INFO] (Minecraft) System chat: Changed the block at 19, 100, 28
+[10:21:28] [Server thread/INFO] (Minecraft) System chat: Test passed. Count: 2
+[10:21:32] [Server thread/INFO] (Minecraft) System chat: Egg has the following entity data: {Motion: [6.476424894963134E-16d, -0.12d, 0.0d], Health: 5s, Invulnerable: 0b, fall_distance: 0.0d, Air: 300s, OnGround: 1b, PortalCooldown: 0, Rotation: [9.4161415f, 0.0f], Item: {count: 1, id: "minecraft:egg"}, Pos: [9.962539217401691d, 79.0d, 11.875d], PickupDelay: 0s, Fire: 0s, UUID: [I; -413180466, -246266808, -1376388231, 561979324], Age: 233s}
+[10:21:32] [Server thread/INFO] (Minecraft) System chat: Bàn thờ has the following entity data: {Motion: [9.80169563094619E-10d, -0.12d, 2.1487285728331258E-9d], Health: 5s, Invulnerable: 0b, fall_distance: 0.0d, Air: 300s, OnGround: 1b, PortalCooldown: 0, Rotation: [276.69254f, 0.0f], Item: {count: 1, id: "vn4:ban_tho"}, Pos: [19.597610932860963d, 100.0d, 29.399005224431946d], PickupDelay: 0s, Fire: 0s, UUID: [I; -581748380, -630308654, -1855620726, -839300804], Age: 120s}
+[10:21:32] [Server thread/INFO] (Minecraft) System chat: Bàn thờ has the following entity data: {Motion: [-1.8046995760928258E-9d, 0.0d, 1.5129586109123944E-9d], Health: 5s, Invulnerable: 0b, fall_distance: 0.0d, Air: 300s, OnGround: 1b, PortalCooldown: 0, Rotation: [266.3487f, 0.0f], Item: {count: 1, id: "vn4:ban_tho"}, Pos: [17.319641241462037d, 100.0d, 29.534923531667918d], PickupDelay: 0s, Fire: 0s, UUID: [I; 56435410, 1580944547, -1665415235, -1277893036], Age: 120s}
+[10:21:38] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_ALTAR_WIDE_LIT_OK
+[10:21:40] [Server thread/INFO] (Minecraft) System chat: Changed the block at 29, 100, 28
+[10:21:46] [Server thread/INFO] (Minecraft) System chat: Test passed. Count: 2
+[10:21:48] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BASKET_PUT_OK
+[10:21:52] [Server thread/INFO] (Minecraft) System chat: Test passed. Count: 1
+[10:21:54] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BASKET_TAKE_OK
+[10:21:56] [Server thread/INFO] (Minecraft) System chat: Killed 3 entities
+[10:21:58] [Server thread/INFO] (Minecraft) System chat: Changed the block at 29, 100, 28
+[10:22:00] [Server thread/INFO] (Minecraft) [Not Secure] [Server] TEST_BASKET_BREAK_OK
+[10:22:02] [Server thread/INFO] (Minecraft) System chat: There are 0 of a max of 20 players online: 
+[10:22:07] [Server thread/INFO] (Minecraft) System chat: Stopping the server
+[10:22:07] [Server thread/INFO] (Minecraft) Stopping server
+[10:22:07] [Server thread/INFO] (Minecraft) Saving players
+[10:22:07] [Server thread/INFO] (Minecraft) Saving worlds
+[10:22:07] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10:22:07] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10:22:07] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
