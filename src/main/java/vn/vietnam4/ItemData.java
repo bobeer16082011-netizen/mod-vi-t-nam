@@ -57,7 +57,6 @@ final class ItemData {
         new Def("nem_ran", "Nem rán", "GOLD", new String[]{"Chả giò vàng giòn"}, 0, 8, 10.0f, false, 3.0f, "eat", "", false, 0, false, ""),
         new Def("nem_ran_song", "Nem rán (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Chiên trên chảo, lửa trại hoặc lò cho vàng giòn"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
         new Def("non_la", "Nón lá", "YELLOW", new String[]{"Chuột phải để đội lên đầu"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, true, ""),
-        new Def("nuoc_mam", "Nước mắm", "GOLD", new String[]{"Chai nước mắm đậm đà", "Nguyên liệu: dùng ở bàn chế tạo"}, 1, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
         new Def("nuoc_mia", "Nước mía", "YELLOW", new String[]{"Mát lạnh, giúp chạy nhanh 1 phút"}, 0, 0, 0.0f, true, 3.0f, "drink", "speed:1200:0", false, 0, false, ""),
         new Def("nuoc_mia_song", "Nước mía (chưa nấu)", "GRAY", new String[]{"Còn sống, CHƯA ĂN ĐƯỢC", "Cầm trên tay, chuột phải vào Nồi nấu để nấu chín"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, ""),
         new Def("phao_hoa", "Pháo hoa Tết", "RED", new String[]{"Pháo hoa ngày Tết"}, 0, -1, 0.0f, false, 0.0f, "", "", false, 0, false, "firework"),

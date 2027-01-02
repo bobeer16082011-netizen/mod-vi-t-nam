@@ -24,7 +24,7 @@ final class Decor {
         new Entry("canh_mai", 1.2, 0.0, 3.15, 15.61, 16.0, 12.85),
         new Entry("co_dat", 4.0, 0.0, 4.0, 15.6, 16.0, 12.0),
         new Entry("den_dau", 3.9, 0.0, 3.9, 12.1, 15.4, 12.1),
-        new Entry("mam_ngu_qua", 0.6, 0.0, 0.6, 15.4, 9.3, 15.4),
+        new Entry("mam_ngu_qua", 2.0, 0.0, 2.0, 14.0, 9.0, 14.0),
         new Entry("noi_dat", 2.0, 0.0, 2.0, 14.0, 8.0, 14.0),
         new Entry("pho_dat", 0.1, 0.0, 0.1, 15.9, 6.1, 15.9),
         new Entry("trong_ech", 0.5, 0.0, 0.5, 15.5, 14.0, 15.5),

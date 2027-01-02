@@ -12,7 +12,7 @@ OUT = os.environ.get('MONAN_OUT', HERE)
 BASE = 'src/main/resources/assets/vn4/'
 A = REPO + '/' + BASE
 OLD = '09fedf8'
-DISHES = 'banh_mi suong_sao gio_cha goi_cuon nem_ran nuoc_mia ruou_nep thit_dong xoi bun_bo_hue pho banh_day mut_tet banh_tet mam_com bat_com doi_dua ca_kho canh_kho_qua banh_cuon banh_tro banh_xeo bun_cha thot_gio thot_dong banh_chung banh_chung_ran bun_dau khoai_nuong mam_ngu_qua nuoc_mam thot_chung'.split()
+DISHES = 'banh_mi suong_sao gio_cha goi_cuon nem_ran nuoc_mia ruou_nep thit_dong xoi bun_bo_hue pho banh_day mut_tet banh_tet mam_com bat_com doi_dua ca_kho canh_kho_qua banh_cuon banh_tro banh_xeo bun_cha thot_gio thot_dong banh_chung banh_chung_ran bun_dau khoai_nuong thot_chung'.split()
 ONLY = [a for a in sys.argv[2:] if not a.startswith('--')] or DISHES
 NAMES = dict(re.findall(r'new Dish\(\d+, "(\w+)", "([^"]+)"', open(REPO + '/src/main/java/vn/vietnam4/Dishes.java', encoding='utf-8').read()))
 dec = lambda u: base64.b64decode(u.split(',')[1])
