@@ -1158,5 +1158,240 @@ Object.assign(MIENG, {
     return [...slice(8, 6.0, 7.8, 1), ...slice(8.6, 8.4, 10.2, 0)];
   },
 });
+
+// ---------- dot 3: banh chung, bun dau, khoai nuong, mam ngu qua, nuoc mam ----------
+const ball = (m, x, y, z, r) => {
+  const a = r * .68, o = { c: [x, z, r] };
+  return [B(m, [x - r, y + r - a, z - a], [x + r, y + r + a, z + a], o), B(m, [x - a, y, z - a + .012], [x + a, y + 2 * r, z + a - .012], o), B(m, [x - a + .012, y + r - a + .012, z - r], [x + a - .012, y + r + a - .012, z + r], o)];
+};
+const qua = (hi, mid, lo, spec) => c => c.face == 'up' ? (c.i == 1 && c.j == 1 && c.w > 3 ? C(spec) : grain(c, hi)) : c.h > 2 && c.j == c.h - 1 ? C(lo) : c.h > 3 && c.j == 0 ? grain(c, hi) : grain(c, mid);
+const side = c => c.face == 'east' || c.face == 'west';
+const ruotBC = (c, u, v, la) => {
+  if (v < .5 || v > 4.1 || u > la) return C('2c5c1e');
+  if (v < 1.0 || v > 3.6 || u > la - .5) return grain(c, 'a8c06c b4cc78 c0d484');
+  if (u < la * .68 && v > 1.4 && v < 3.15) {
+    if (u < la * .45 && v > 1.9 && v < 2.75) return grain(c, mod(F(u * 2 + v), 3) == 0 ? 'f4d8c8 fae8dc fff4ea' : 'b4645a c47466 d48878');
+    return grain(c, 'dcac24 ecc030 f8d248');
+  }
+  return grain(c, 'dce4bc e8eecc f6f8e2');
+};
+const plate2 = (m, rim, cx, cz, r, y0, h) => [...disc(m, cx, cz, r - .3, y0, y0 + .45), ...ring(rim, cx, cz, r, y0, y0 + h, .7)];
+const mid2 = (c, a) => (c.e.f[a] + c.e.t[a]) / 2;
+Object.assign(M, {
+  bcquay: c => ruotBC(c, Math.abs(side(c) ? c.lz - mid2(c, 2) : c.lx - mid2(c, 0)), c.ly - .45, 3.4),
+  thanhlong: qua('ec3c84 f4509a fc68ac', 'd4246c dc2c74 e43880', '8c1044', 'ffc0dc'),
+  vaytl: c => C(c.face == 'up' ? 'a8dc50' : c.j == 0 ? '8cc83c' : '589428'),
+  bcvo: c => {
+    if (c.j == 0) return C('5c9c3a');
+    if (c.j == c.h - 1) return C('1a4014');
+    return mod(F((side(c) ? c.lz : c.lx) * 2), 5) == 0 ? C('4c8c30') : grain(c, '2a601e 326e24 3a7a28');
+  },
+  bcmat: c => mod(F((c.lx + c.lz) * 1.5), 5) == 0 ? C('62a23e') : grain(c, '306a22 3a7828 44862e'),
+  bcruot: c => { const o = c.e.o || [0, 0]; return ruotBC(c, Math.abs((side(c) ? c.lz - o[1] : c.lx - o[0]) - 8), c.ly - .45, 4.35); },
+  bcmieng: c => ruotBC(c, Math.abs((side(c) ? c.lz : c.lx) - 8), c.ly, side(c) ? 3.9 : 4.6),
+  bcran: c => {
+    const [cx, cz] = c.e.c, d = Math.max(Math.abs(c.lx - cx), Math.abs(c.lz - cz));
+    if (c.face == 'up') {
+      if (d > 3.1) return grain(c, 'a4580a b46a10 c47a18');
+      if (N(c, 2, 61) > .87) return C('ffe494');
+      if (d < .9) return grain(c, '8c4420 a05428 b86c36');
+      if (d < 1.8) return grain(c, 'e4ac10 f4c01c ffd030');
+      return grain(c, 'd08c22 e0a22e f0b844');
+    }
+    return c.j == 0 ? grain(c, 'e09c2c ecae3c f8c454') : c.j == c.h - 1 ? C('884408') : grain(c, 'b46812 c4781a d48c26');
+  },
+  kieu: c => c.face == 'up' ? grain(c, 'f0ecd8 faf8ec ffffff') : C(c.j == c.h - 1 ? 'b4b094' : 'dcd8c0'),
+  bunla: c => {
+    if (c.face == 'up') return mod(F(c.lz * 2.4 + Math.sin(c.lx * 2) * .8), 3) == 0 ? C('dcd8ca') : grain(c, 'f0ede2 faf8f0 ffffff');
+    return c.j == c.h - 1 ? C('c4c0b0') : mod(c.i + c.j, 3) == 0 ? C('dedacc') : C('f2efe4');
+  },
+  dauran: c => {
+    if (c.face == 'up') return E(c) ? C('b86c0c') : N(c, 2, 31) > .8 ? C('ffd868') : grain(c, 'e49c1c f0ac28 fabc3c');
+    return c.j == 0 ? C('f4b434') : c.j == c.h - 1 ? C('90500a') : grain(c, 'bc7010 cc8018 dc9422');
+  },
+  dautrong: c => E(c) ? C('d89018') : grain(c, 'ece4c4 f8f2da fffbec'),
+  chacom: c => c.face == 'up' ? (N(c, 2, 41) > .68 ? C('a4b434') : grain(c, 'b87c14 cc9420 dca82c')) : c.j == c.h - 1 ? C('7c500c') : N(c, 2, 41) > .7 ? C('8c9828') : C('ac7414'),
+  thitluoc: c => {
+    if (c.face != 'up') return C(c.j == 0 ? 'f4e4d4' : 'b88874');
+    const t = (c.lz - c.e.f[2]) / (c.e.t[2] - c.e.f[2]);
+    if (c.i == 0) return C('a87860');
+    return t < .16 ? C('b8783c') : t < .42 ? grain(c, 'f4e8da faf2e8 fffaf2') : mod(F((c.lz + c.lx * .5) * 2), 4) == 0 ? C('f0d8c8') : grain(c, 'c89080 d6a090 e0b0a0');
+  },
+  mamtom: c => c.face == 'up' ? (N(c, 2, 77) > .72 ? C('dcbccc') : grain(c, '8a5670 9a6680 ac7890')) : C('7a4a64'),
+  khoaivo: c => {
+    if (c.e.yh == null) return c.j == 0 ? C('b04854') : c.j == c.h - 1 ? C('641422') : grain(c, '8c2434 9c3040 a83a4a');
+    const t = (c.y - c.e.yb) / c.e.yh;
+    if (N(c, 2, 88) > .91) return C('64141e');
+    if (c.face == 'up' || t > .72) return grain(c, 'b44452 bc4c58 c45660');
+    return t > .34 ? grain(c, '9c3242 a43848 ac3e4e') : grain(c, '782030 802434 88283a');
+  },
+  khoaingang: c => {
+    const e = Math.min(c.i, c.j, c.w - 1 - c.i, c.h - 1 - c.j);
+    return e == 0 ? C('8c2434') : e == 1 ? C('dc9420') : grain(c, 'fcc830 ffd850 ffea80');
+  },
+  khoairuot: c => {
+    if (c.j == 0 || c.j == c.h - 1) return C(N(c, 2, 5) > .5 ? 'b8680c' : 'd0841a');
+    const mid = (c.e.f[2] + c.e.t[2]) / 2;
+    if (N(c, 1.6, 9) > .84) return C('fff09c');
+    return Math.abs(c.lz - mid) < .45 ? grain(c, 'fcd448 ffdc58 ffe474') : grain(c, 'eca41c f8b828 fcc838');
+  },
+  sondo: c => c.face == 'up' ? grain(c, 'a8140e b41c12 c02618') : C(c.j == c.h - 1 ? '640804' : c.i == 1 ? 'd8402c' : '940e08'),
+  sonvang: c => c.face == 'up' ? grain(c, 'd09c24 e4b434 f4cc50') : C(c.j == 0 ? 'f8d868' : c.j == c.h - 1 ? '8c600c' : 'c89420'),
+  sonvien: c => c.face == 'up' ? C(mod(F((c.x + c.z) * 1.5), 3) == 0 ? 'fce07c' : 'dca828') : C(c.j == 0 ? 'f4c848' : c.j == c.h - 1 ? '6c0a06' : mod(F((c.x + c.z) * 2), 6) == 0 ? 'e8b830' : 'a4120c'),
+  chuoi: c => c.face == 'up' ? (c.i == 0 ? C('b8dc50') : grain(c, '78ac24 86bc2c 98c838')) : C(c.j == c.h - 1 ? '3c6010' : c.j == 0 ? '84b42c' : '5c8c1c'),
+  chuoinum: c => C(c.face == 'up' ? '6c5418' : '3c2c0c'),
+  buoi: qua('e8d830 f0e040 f8ea54', 'd4c018 dcc820 e4d02c', 'a08c0c', 'fffcc0'),
+  cam: qua('fc9414 ffa420 ffb436', 'ec7a08 f48410 fa9018', 'b45004', 'ffe0a0'),
+  hong: qua('ec4814 f8581c ff6c2c', 'd0300c dc3a10 e84616', '901c04', 'ffc0a0'),
+  xoai: qua('fccc18 ffd828 ffe444', 'eab008 f4bc10 fac818', 'b47c04', 'fff4b0'),
+  quat: c => C(c.face == 'up' ? 'ffb428' : c.j == c.h - 1 ? 'b86004' : 'f08c0c'),
+  na: c => { const k = mod(F((c.x + c.y) * 1.5) + F((c.z - c.y) * 1.5), 2); return c.face == 'up' ? C(k ? 'a4c45c' : '80a440') : C(k ? '7c9c3c' : '5c7c2c'); },
+  cuong: c => C(c.face == 'up' ? 'a08040' : '64481c'),
+  chai: c => {
+    if (c.face == 'up') return E(c) ? C('e49c48') : grain(c, '9c4a0c ac5610 bc6416');
+    if (c.i == 1) return C('f4b45c');
+    if (c.i == 0 || c.i == c.w - 1) return C('582204');
+    return grain(c, '8c3a06 983f08 a4480c');
+  },
+  chaico: c => C(c.face == 'up' ? 'c88840' : c.i == 1 ? 'f4b45c' : c.i == 0 || c.i == c.w - 1 ? '6c2c04' : 'a85010'),
+  napdo: c => C(c.face == 'up' ? (E(c) ? 'f4584c' : 'd8281c') : c.j == 0 ? 'f04838' : mod(c.i, 2) ? 'b41408' : 'cc2012'),
+  nhanmam: c => {
+    if (c.face == 'up') return C(E(c) ? 'c42014' : 'f4e8c4');
+    const art = ['RRRRRRRRRRRRRR', 'R............R', 'R....BBBB....R', 'R..BBBBBBB.B.R', 'R.BWBBBBBBBB.R', 'R..BBBBBBB.B.R', 'R....BBBB....R', 'R............R', 'R.rr.rrr.rr..R', 'RRRRRRRRRRRRRR'];
+    const ch = (art[Math.min(9, F(c.j * 10 / c.h))] || '')[Math.min(13, F(c.i * 14 / c.w))];
+    return C({ R: 'c42014', B: '1c5ca8', W: 'ffffff', r: 'b84a34' }[ch] || 'f8ecc8');
+  },
+});
+
+Object.assign(D, {
+  banh_chung(o) {
+    const out = [...plate2('dianet', 'dianet', 8, 8, 7.9, 0, .9)];
+    [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([sx, sz], g) => {
+      const slid = g == 0 && !o.k, dx = slid ? -1.3 : 0, dz = slid ? 1.2 : 0;
+      const x0 = 8 + dx + (sx < 0 ? -4.4 : .06), x1 = 8 + dx + (sx < 0 ? -.06 : 4.4);
+      const z0 = 8 + dz + (sz < 0 ? -4.4 : .06), z1 = 8 + dz + (sz < 0 ? -.06 : 4.4);
+      const fm = slid ? { up: 'bcmat', south: 'bcquay', west: 'bcquay' } : { up: 'bcmat', [sx < 0 ? 'east' : 'west']: 'bcruot', [sz < 0 ? 'south' : 'north']: 'bcruot' };
+      const seg = [B('bcvo', [x0, .45, z0], [x1, 5.05, z1], { fm, o: [dx, dz] })];
+      const lx = 8 + dx + sx * 2.1, lz = 8 + dz + sz * 2.1;
+      seg.push(B('lat', [x0, 5.05, lz - .3], [x1, 5.3, lz + .3]), B('lat', [lx - .3, 5.05, z0], [lx + .3, 5.29, z1]), B('lat', [lx - .55, 5.06, lz - .55], [lx + .55, 5.55, lz + .55]));
+      const ox = (sx < 0) != slid ? x0 - .16 : x1, oz = (sz < 0) != slid ? z0 - .16 : z1;
+      seg.push(B('lat', [ox, .46, lz - .3], [ox + .16, 5.27, lz + .3]), B('lat', [lx - .3, .46, oz], [lx + .3, 5.27, oz + .16]));
+      if (slid) seg.forEach(e => e.r = ry(-22.5, (x0 + x1) / 2, (z0 + z1) / 2));
+      out.push(...G(g, seg));
+    });
+    return out;
+  },
+  banh_chung_ran() {
+    const out = [...plate2('trangsu', 'viencobalt', 8, 8, 7.8, 0, .9)];
+    const lat = (cx, cz, y, a, g0) => {
+      const r = ry(a, cx, cz);
+      [1, -1].forEach((s, n) => {
+        const x0 = s > 0 ? cx : cx - 3.65;
+        const seg = [B('bcran', [x0, y, cz - 3.65], [x0 + 3.65, y + 1.8, cz + 3.65], { r, c: [cx, cz] })];
+        seg.push(B('hanhxanh', [x0 + .7, y + 1.8, cz - 1.6 + n], [x0 + 1.5, y + 2.05, cz - 1.0 + n], { r }), B('hanhxanh', [x0 + 1.8, y + 1.8, cz + 1.2 - n], [x0 + 2.4, y + 2.04, cz + 1.9 - n], { r }));
+        out.push(...G(g0 + n, seg));
+      });
+    };
+    lat(7.0, 7.0, .45, -22.5, 2);
+    lat(7.8, 7.8, 2.25, 22.5, 0);
+    [[12.8, 10.6, .45], [11.6, 12.2, .45], [13.2, 8.8, .45], [12.2, 11.4, 1.5]].forEach(([x, z, y], i) => out.push(box('kieu', x, y, z, 1.4, 1.1, 1.4, ANG[i])));
+    [[10.6, 13.0, 22.5], [13.4, 11.9, -22.5], [12.6, 9.8, 45]].forEach(([x, z, a], i) => out.push(box('carot', x, .45 + i * .05, z, 1.9, .45, .8, a)));
+    return out;
+  },
+  bun_dau() {
+    const rnd = rng('bundau'), out = [...tray(8, 8, 7.9), ...disc('lachuoi', 8, 8, 7.0, .6, .8)];
+    [[4.9, 4.4, 22.5, .8], [8.0, 3.0, 0, .8], [3.5, 7.2, 67.5 - 90, .8], [5.9, 4.2, -22.5, 1.9]].forEach(([x, z, a, y]) => out.push(...G(3, [box('bunla', x, y, z, 3.0, 1.1, 2.1, a)])));
+    [[10.4, 4.2, 0, .8], [12.5, 6.1, 22.5, .8], [10.3, 6.5, -22.5, .81], [11.4, 5.0, 45, 2.7]].forEach(([x, z, a, y], i) => out.push(...G(0, [box('dauran', x, y, z, 2.1, 1.9, 2.1, a, i == 3 ? { fm: { up: 'dautrong' } } : {})])));
+    [[12.5, 9.2, 22.5, .8], [11.0, 11.0, -22.5, .8], [11.9, 10.0, 0, 1.75]].forEach(([x, z, a, y]) => out.push(...G(1, [box('chacom', x, y, z, 2.8, .95, 1.8, a), box('chacom', x, y + .012, z, 1.8, .93, 2.8, a)])));
+    for (let i = 0; i < 4; i++) out.push(...G(2, [box('thitluoc', 2.9 + i * .95, .8 + i * .2, 9.6 + i * .25, 1.7, .6, 3.4, -22.5)]));
+    out.push(...leaves(rnd, ['la', 'tiato', 'xalach', 'la'], 7.6, 7.9, .8, 20, 1.7));
+    out.push(...sauce('su', 'mamtom', 8.1, 11.9, 2.5, .8));
+    out.push(box('otdai', 7.5, 2.1, 11.6, 1.1, .3, .45, 22.5), box('otdai', 8.7, 2.1, 12.4, 1.0, .3, .45, -45), box('otdai', 8.6, 2.1, 11.1, .45, .3, .45, 0));
+    out.push(...disc('chanh', 5.4, 12.6, 1.15, .8, 1.5), ...disc('dualeo', 13.0, 7.9, 1.0, 1.75, 2.2));
+    return out;
+  },
+  khoai_nuong() {
+    const out = [...tray(8, 8, 7.9), box('giay', 8, .6, 8, 10.6, .15, 10.6, 22.5)];
+    const cu = (cx, cz, y, len, th, cao, fm, cong) => {
+      const h = len / 2, out = [];
+      [[-h, -h + .7, .38], [-h + .7, -h + 2.0, .74], [-h + 2.0, h - 2.0, 1], [h - 2.0, h - .7, .72], [h - .7, h, .36]].forEach(([a0, a1, k], i) => {
+        const z = cz + cong * Math.pow((a0 + a1) / len, 2), w = th * k, d = (i % 2) * .012;
+        if (fm) out.push(B('khoaivo', [cx + a0, y, z - w / 2], [cx + a1, y + cao - d, z + w / 2], { fm }));
+        else {
+          const hg = cao * (.4 + .6 * k), base = y + (cao - hg) * .4;
+          out.push(B('khoaivo', [cx + a0, base, z - w / 2], [cx + a1, base + hg - d, z + w / 2], { yb: y, yh: cao }));
+        }
+      });
+      if (!fm) out.push(B('khoaivo', [cx - h * .48, y + cao - .05, cz - th * .28], [cx + h * .36, y + cao + .4, cz + th * .28], { yb: y, yh: cao }));
+      return out;
+    };
+    const xoay = (list, a, cx, cz) => list.map(e => Object.assign(e, { r: ry(a, cx, cz) }));
+    out.push(...G(3, xoay(cu(6.4, 4.8, .75, 8.6, 3.2, 2.9, null, .5), 22.5, 6.4, 4.8)));
+    const be = [[-2.4, -.4, 1, 'khoaingang'], [-.4, 1.0, .82], [1.0, 2.0, .58], [2.0, 2.6, .32]].map(([a0, a1, k, m], i) => {
+      const w = 3.3 * k, hg = 3.0 * (.4 + .6 * k), base = .75 + (3.0 - hg) * .4;
+      return B('khoaivo', [11.4 + a0, base, 7.0 - w / 2], [11.4 + a1, base + hg - (i % 2) * .012, 7.0 + w / 2], { yb: .75, yh: 3.0, fm: m ? { west: m } : {} });
+    });
+    out.push(...G(2, xoay(be, 45, 11.4, 7.0)));
+    out.push(...G(0, cu(7.3, 9.9, .75, 8.6, 2.8, 1.7, { up: 'khoairuot' }, .45)));
+    out.push(...G(1, cu(8.6, 12.7, .75, 7.6, 2.5, 1.6, { up: 'khoairuot' }, -.4)));
+    return out;
+  },
+  mam_ngu_qua() {
+    const out = [...disc('sonvang', 8, 8, 3.6, 0, .6), ...disc('sondo', 8, 8, 2.6, .6, 1.7), ...disc('sondo', 8, 8, 7.0, 1.7, 2.3), ...ring('sonvien', 8, 8, 7.4, 1.7, 3.1, .6)];
+    const Y = 2.3;
+    const chuoi = (a, dir, n) => {
+      const r = ry(a, 8, 8), q = (m, x0, y0, z0, x1, y1, z1) => dir == 0 ? B(m, [8 + x0, y0, 8 + z0], [8 + x1, y1, 8 + z1], { r }) : B(m, [dir > 0 ? 8 + z0 : 8 - z1, y0, 8 + x0], [dir > 0 ? 8 + z1 : 8 - z0, y1, 8 + x1], { r });
+      const d = (n % 2) * .06;
+      return [q('chuoi', -.7, Y + d, 2.6, .7, Y + 1.3 + d, 5.8), q('chuoi', -.6, Y + .6 + d, 5.4, .6, Y + 2.0 + d, 6.8), q('chuoi', -.45, Y + 1.5 + d, 6.3, .45, Y + 2.6 + d, 7.0), q('chuoinum', -.2, Y + 2.6 + d, 6.5, .2, Y + 2.95 + d, 6.85)];
+    };
+    [-45, -22.5, 0, 22.5, 45].forEach((a, i) => out.push(...chuoi(a, 0, i)));
+    [[22.5, -1], [0, -1], [-22.5, 1], [0, 1]].forEach(([a, dir], i) => out.push(...chuoi(a, dir, i + 1)));
+    [[1.8, 0, .7], [2.55, .7, 1.6], [2.9, 1.6, 3.9], [2.55, 3.9, 4.8], [1.8, 4.8, 5.5]].forEach(([r, a, b]) => out.push(...disc('buoi', 8, 6.8, r, Y + .6 + a, Y + .6 + b)));
+    out.push(box('cuong', 8, Y + 6.1, 6.8, .8, .9, .8), box('la', 9.3, Y + 6.15, 6.5, 2.2, .3, 1.2, 22.5), box('la', 6.9, Y + 6.16, 7.5, 1.9, .3, 1.1, -45));
+    out.push(...ball('cam', 4.7, Y, 9.0, 1.65), ...ball('cam', 11.3, Y, 9.1, 1.65), ...ball('na', 4.5, Y, 5.0, 1.8), ...ball('thanhlong', 11.6, Y + .3, 5.0, 1.75));
+    out.push(box('vaytl', 11.6, Y + 3.8, 5.0, 1.0, .9, .4, 22.5), box('vaytl', 10.6, Y + 3.1, 5.9, .9, 1.0, .35, -45), box('vaytl', 12.6, Y + 3.0, 5.6, .9, 1.0, .35, 45), box('vaytl', 11.4, Y + 2.0, 6.75, 1.1, .9, .35, 0), box('vaytl', 13.35, Y + 1.8, 4.9, .35, 1.0, 1.0, 22.5));
+    [[8.0, 10.6, 1.4], [6.4, 3.4, 1.3]].forEach(([x, z, r]) => out.push(...ball('hong', x, Y + .5, z, r), box('la', x, Y + .5 + 2 * r, z, 1.3, .22, 1.3, 22.5), box('cuong', x, Y + .72 + 2 * r, z, .4, .45, .4)));
+    [[6.2, 11.2], [9.9, 11.3], [9.8, 3.3], [8.2, 2.6], [12.6, 7.2], [3.4, 7.2]].forEach(([x, z], i) => out.push(box('quat', x, Y + (i % 2) * .05, z, 1.2, 1.2, 1.2, ANG[i % 5])));
+    return out;
+  },
+  nuoc_mam() {
+    return [B('chai', [5.0, 0, 5.0], [11.0, .7, 11.0]), B('chai', [4.6, .7, 4.6], [11.4, 8.2, 11.4]), B('chai', [5.1, 8.2, 5.1], [10.9, 9.2, 10.9]), B('chai', [5.9, 9.2, 5.9], [10.1, 10.1, 10.1]),
+      B('chaico', [6.7, 10.1, 6.7], [9.3, 12.2, 9.3]), B('napdo', [6.4, 12.2, 6.4], [9.6, 14.4, 9.6]), B('napdo', [6.2, 12.2, 6.2], [9.8, 12.7, 9.8]),
+      B('nhanmam', [4.45, 1.9, 4.45], [11.55, 6.9, 11.55])];
+  },
+});
+Object.assign(MIENG, {
+  banh_chung() {
+    const out = [];
+    for (let i = 0; i < 3; i++) {
+      const x0 = 4.4 + i * 2.4, x1 = x0 + 2.4;
+      const seg = [B('bcvo', [x0, 0, 5.3], [x1, 4.6, 10.7], { fm: { up: 'bcmat', south: 'bcmieng', west: 'bcmieng', east: i == 2 ? 'bcvo' : 'bcmieng' } }), B('lat', [x0, 4.6, 7.7], [x1, 4.85, 8.3])];
+      if (i == 2) seg.push(B('lat', [9.7, 4.6, 5.3], [10.3, 4.84, 10.7]), B('lat', [9.45, 4.61, 7.45], [10.55, 5.15, 8.55]), B('lat', [9.7, 0, 5.14], [10.3, 4.82, 5.3]));
+      out.push(...G(i, seg));
+    }
+    return out;
+  },
+  bun_dau() {
+    const out = [box('lachuoi', 8, 0, 8, 11, .25, 8, 22.5)];
+    [[5.9, .25, 7.4, -22.5, 2], [10.2, .26, 8.4, 22.5, 1]].forEach(([x, y, z, a, g]) => out.push(...G(g, [box('dauran', x, y, z, 3.5, 2.9, 3.5, a)])));
+    const q = (x0, y0, z0, x1, y1, z1, fm) => B('dauran', [x0, y0, z0], [x1, y1, z1], { r: ry(22.5, 7.8, 8.0), fm });
+    out.push(...G(0, [q(6.05, 3.15, 6.25, 9.55, 4.65, 9.75, { up: 'dautrong' }), q(7.5, 4.65, 6.25, 9.55, 6.05, 9.75, { west: 'dautrong' }), q(6.05, 4.65, 6.25, 7.5, 6.04, 7.9, { south: 'dautrong' })]));
+    out.push(box('tiato', 11.6, .25, 5.6, 2.4, .35, 1.5, -22.5), box('la', 4.6, .26, 10.6, 2.6, .35, 1.6, 45));
+    return out;
+  },
+});
+M.bcthot = c => { const o = c.e.o || [0, 0]; return ruotBC(c, Math.abs((side(c) ? c.lz - o[1] : c.lx - o[0]) - 8) * 1.17, c.ly * 1.35, 4.35); };
+D.thot_chung = o => {
+  const k = o.k || 0, gx = [0, .35, .35, .5, .85][k], gz = [0, 0, .35, .5, .85][k], out = [], H = 3.4, R = 3.75;
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const dx = sx * gx, dz = sz * gz, x0 = 8 + dx + (sx < 0 ? -R : 0), x1 = x0 + R, z0 = 8 + dz + (sz < 0 ? -R : 0), z1 = z0 + R, o2 = [dx, dz];
+    const lx = 8 + dx + sx * 1.8, lz = 8 + dz + sz * 1.8;
+    out.push(B('bcvo', [x0, 0, z0], [x1, H, z1], { o: o2, fm: { up: 'bcmat', [sx < 0 ? 'east' : 'west']: 'bcthot', [sz < 0 ? 'south' : 'north']: 'bcthot' } }));
+    out.push(B('lat', [x0, H, lz - .28], [x1, H + .22, lz + .28]), B('lat', [lx - .28, H, z0], [lx + .28, H + .21, z1]));
+    const ox = sx < 0 ? x0 - .14 : x1, oz = sz < 0 ? z0 - .14 : z1;
+    out.push(B('lat', [ox, .02, lz - .28], [ox + .14, H + .2, lz + .28]), B('lat', [lx - .28, .02, oz], [lx + .28, H + .2, oz + .14]));
+  }
+  return out;
+};
 return { names: Object.keys(D), mieng: Object.keys(MIENG), dish };
 })();

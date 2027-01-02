@@ -12,7 +12,7 @@ OUT = os.environ.get('MONAN_OUT', HERE)
 BASE = 'src/main/resources/assets/vn4/'
 A = REPO + '/' + BASE
 OLD = '09fedf8'
-DISHES = 'banh_mi suong_sao gio_cha goi_cuon nem_ran nuoc_mia ruou_nep thit_dong xoi bun_bo_hue pho banh_day mut_tet banh_tet mam_com bat_com doi_dua ca_kho canh_kho_qua banh_cuon banh_tro banh_xeo bun_cha thot_gio thot_dong'.split()
+DISHES = 'banh_mi suong_sao gio_cha goi_cuon nem_ran nuoc_mia ruou_nep thit_dong xoi bun_bo_hue pho banh_day mut_tet banh_tet mam_com bat_com doi_dua ca_kho canh_kho_qua banh_cuon banh_tro banh_xeo bun_cha thot_gio thot_dong banh_chung banh_chung_ran bun_dau khoai_nuong mam_ngu_qua nuoc_mam thot_chung'.split()
 ONLY = [a for a in sys.argv[2:] if not a.startswith('--')] or DISHES
 NAMES = dict(re.findall(r'new Dish\(\d+, "(\w+)", "([^"]+)"', open(REPO + '/src/main/java/vn/vietnam4/Dishes.java', encoding='utf-8').read()))
 dec = lambda u: base64.b64decode(u.split(',')[1])
@@ -27,16 +27,20 @@ DROP = {d: round(y0(f'banh_mi_dat_d{d}') - y0('banh_mi_dat'), 3) for d in range(
 def names(folder, pattern):
     return sorted(os.path.basename(p)[:-5] for p in glob.glob(f'{A}models/{folder}/*.json') if re.fullmatch(pattern, os.path.basename(p)[:-5]))
 
-OWNDP = {'mam_com', 'bat_com', 'doi_dua', 'nuoc_mia', 'ruou_nep'}
-THOT = {'thot_gio': 'gio_cha', 'thot_dong': 'thit_dong'}
+OWNDP = {'mam_ngu_qua', 'nuoc_mam', 'mam_com', 'bat_com', 'doi_dua', 'nuoc_mia', 'ruou_nep'}
+THOT = {'thot_gio': 'gio_cha', 'thot_dong': 'thit_dong', 'thot_chung': 'banh_chung'}
 
 def plan(dish):
     files, drops = [], []
     if dish in THOT:
         return [dict(key=f'item/chopping_board/{THOT[dish]}/{k}', k=k, max=4, raw=True, shot=k in (0, 3)) for k in range(5)], []
+    if dish == 'mam_ngu_qua':
+        return [dict(key='block/mam_ngu_qua', k=0, max=3, shot=True, bbmodel=True, raw=True), dict(key='item/mam_ngu_qua', k=0, max=3, raw=True, item=True, shot=True)], []
+    if dish == 'nuoc_mam':
+        return [dict(key='item/nuoc_mam', k=0, max=3, raw=True, item=True, shot=True, bbmodel=True)], []
     if dish == 'mam_com':
         return [dict(key='block/mam_com', k=0, max=3, shot=True, bbmodel=True, raw=True), dict(key='item/mam_com', k=0, max=3, raw=True, item=True, shot=True)], []
-    if dish in ('bat_com', 'doi_dua'):
+    if dish in ('bat_com', 'doi_dua', 'banh_tet'):
         return [dict(key='item/' + dish, k=0, max=3, raw=True, item=True, shot=True, bbmodel=True)], []
     for n in names('block', dish + r'_dat(_drip)?(_d\d)?(_b\d)?'):
         if re.search(r'_d\d', n):
@@ -116,6 +120,13 @@ with sync_playwright() as p:
                     m['textures']['s'] = 'vn4:block/food/hoi'
                     for q, (x0, z0, x1, z1, fs) in enumerate([(4.0, 7.0, 10.0, 7.0, ('north', 'south')), (6.5, 9.5, 12.5, 9.5, ('north', 'south')), (9.0, 4.0, 9.0, 10.0, ('west', 'east'))]):
                         m['elements'].append({'from': [x0, 4.8, z0], 'to': [x1, 12.8, z1], 'shade': False, 'faces': {d: {'uv': [0, 0, 16, 16], 'texture': '#s'} for d in fs}})
+        if dish == 'khoai_nuong':
+            for f in files:
+                if f['key'].startswith('block/') and f['k'] < 3:
+                    m = models[f['key']]
+                    m['textures']['s'] = 'vn4:block/food/hoi'
+                    for x0, z0, x1, z1, fs in [(4.0, 9.5, 10.0, 9.5, ('north', 'south')), (7.5, 5.0, 13.5, 5.0, ('north', 'south')), (8.0, 8.0, 8.0, 13.0, ('west', 'east'))]:
+                        m['elements'].append({'from': [x0, 3.2, z0], 'to': [x1, 11.2, z1], 'shade': False, 'faces': {d: {'uv': [0, 0, 16, 16], 'texture': '#s'} for d in fs}})
         for n in drops:
             m = json.loads(json.dumps(models['block/' + re.sub(r'_d\d', '', n)]))
             dy = DROP[int(re.search(r'_d(\d)', n)[1])]
@@ -138,7 +149,7 @@ with sync_playwright() as p:
                 if re.fullmatch('item/' + stem + r'(_b\d)?', key):
                     icons[key[5:]] = icon(s, side)
             cards.append((stem, shots['item/' + stem], icons[stem]))
-        bname = 'mam_com' if dish == 'mam_com' else dish + '_dat'
+        bname = dish if dish in ('mam_com', 'mam_ngu_qua') else dish + '_dat'
         els = [e for e in models.get('block/' + bname, {}).get('elements', []) if '#s' not in str(e['faces'])]
         if not els:
             bname = None
