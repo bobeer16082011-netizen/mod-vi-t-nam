@@ -89,7 +89,7 @@ with sync_playwright() as p:
     pg = br.new_page(viewport={'width': 1500, 'height': 1000})
     pg.goto('http://127.0.0.1:8765/index.html')
     pg.wait_for_function('window.Blockbench && window.Formats && window.Formats.java_block && window.Preview && Preview.selected', timeout=90000)
-    pg.add_script_tag(path=f'{HERE}/mc4.js')
+    pg.add_script_tag(path=f'{HERE}/theo_anh2.js')
     for dish in ONLY:
         files, drops = plan(dish)
         res = pg.evaluate('a => DOT3.dish(a[0], a[1])', [dish, files])
