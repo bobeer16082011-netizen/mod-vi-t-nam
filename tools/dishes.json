@@ -121,8 +121,8 @@
  },
  {
   "idx": 21,
-  "id": "che_ba_mau",
-  "name": "Chè ba màu",
+  "id": "canh_kho_qua",
+  "name": "Canh khổ qua",
   "secs": 8
  },
  {
@@ -140,7 +140,7 @@
  {
   "idx": 24,
   "id": "suong_sao",
-  "name": "Sương sáo",
+  "name": "Chè sương sáo",
   "secs": 8
  },
  {

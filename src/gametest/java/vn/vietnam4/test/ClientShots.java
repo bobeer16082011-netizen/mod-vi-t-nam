@@ -226,7 +226,7 @@ public class ClientShots implements FabricClientGameTest {
     /** Ly thủy tinh trong suốt trên bàn: đầy, vơi, cạn và phin đang nhỏ giọt. */
     private static void doUong(ClientGameTestContext context, TestServerContext server) {
         server.runCommand("fill -10 100 -10 14 106 10 minecraft:air");
-        String[] drinks = {"nuoc_mia", "ca_phe", "che_ba_mau", "suong_sao", "ruou_nep"};
+        String[] drinks = {"nuoc_mia", "ca_phe", "suong_sao", "ruou_nep"};
         for (int i = 0; i < drinks.length; i++) {
             server.runCommand("setblock " + (i - 2) + " 100 1 vn4:ban_tre");
             server.runCommand("setblock " + (i - 2) + " 100 2 vn4:ban_tre");
